@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lesson Butler - Lesson Selection</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'nurture-surface': '#fff8f9',
+            'nurture-surface-dim': '#dfd8d9',
+            'nurture-accent': '#ff8c9e',
+            'nurture-text': '#4a4a4a',
+            'nurture-highlight': '#c8bcb0', // Based on the visual selection color in the image
+            'nurture-list-bg': '#f3e9dc', // Warm background for the list
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans SC"', 'sans-serif'],
+          },
+          borderRadius: {
+            'custom': '8px',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="scrollbar-styling">
+    /* Custom scrollbar for a cleaner mobile look */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #ccc1b5;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 font-sans flex justify-center items-center min-h-screen">
+<!-- BEGIN: Mobile Container (iOS Emulation) -->
+<div class="w-[375px] h-[812px] bg-nurture-surface relative overflow-hidden shadow-2xl rounded-[40px] border-[8px] border-black flex flex-col">
+<!-- BEGIN: Top Status Bar -->
+<div class="h-11 w-full flex justify-between items-center px-8 z-20">
+<span class="text-sm font-semibold">9:41</span>
+<div class="flex gap-1">
+<div class="w-4 h-4 rounded-full bg-black/10"></div>
+<div class="w-4 h-4 rounded-full bg-black/10"></div>
+</div>
+</div>
+<!-- END: Top Status Bar -->
+<!-- BEGIN: Header Overlay -->
+<header class="pt-4 pb-2 px-6 flex items-center justify-between z-10">
+<div class="flex items-center gap-3">
+<!-- Calendar Icon Placeholder -->
+<div class="w-10 h-10 bg-[#c8a165] rounded-xl flex items-center justify-center text-white">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h1 class="text-xl font-bold text-nurture-text">课次变更</h1>
+</div>
+</header>
+<!-- END: Header Overlay -->
+<!-- BEGIN: Lesson List Container -->
+<main class="flex-1 overflow-hidden relative mx-4 mb-2 bg-nurture-list-bg rounded-t-3xl shadow-inner border-x border-t border-[#e5d8cc]">
+<div class="h-full overflow-y-auto custom-scrollbar pt-4 pb-20">
+<!-- List Item Component -->
+<div class="px-6 py-4 border-b border-[#e5d8cc]/50 active:bg-nurture-highlight/30 transition-colors">
+<span class="text-lg font-bold text-nurture-text">6月16日 (周二) 18:30</span>
+</div>
+<!-- Selected Item -->
+<div class="px-6 py-4 border-b border-[#e5d8cc]/50 bg-nurture-highlight/60 shadow-sm">
+<span class="text-lg font-bold text-nurture-text">6月18日 (周四) 17:30</span>
+</div>
+<div class="px-6 py-4 border-b border-[#e5d8cc]/50">
+<span class="text-lg font-bold text-nurture-text">6月22日 (周一) 16:30</span>
+</div>
+<div class="px-6 py-4 border-b border-[#e5d8cc]/50">
+<span class="text-lg font-bold text-nurture-text">6月23日 (周二) 18:30</span>
+</div>
+<div class="px-6 py-4 border-b border-[#e5d8cc]/50">
+<span class="text-lg font-bold text-nurture-text">6月24日 (周三) 16:10</span>
+</div>
+<div class="px-6 py-4 border-b border-[#e5d8cc]/50">
+<span class="text-lg font-bold text-nurture-text">6月25日 (周四) 17:30</span>
+</div>
+<div class="px-6 py-4 border-b border-[#e5d8cc]/50">
+<span class="text-lg font-bold text-nurture-text">6月29日 (周一) 16:30</span>
+</div>
+<div class="px-6 py-4 border-b border-[#e5d8cc]/50">
+<span class="text-lg font-bold text-nurture-text">6月30日 (周二) 18:30</span>
+</div>
+<div class="px-6 py-4 border-b border-[#e5d8cc]/50">
+<span class="text-lg font-bold text-nurture-text">7月1日 (周三) 16:10</span>
+</div>
+<div class="px-6 py-4 border-b border-[#e5d8cc]/50">
+<span class="text-lg font-bold text-nurture-text">7月2日 (周四) 17:30</span>
+</div>
+<div class="px-6 py-4 border-b border-[#e5d8cc]/50">
+<span class="text-lg font-bold text-nurture-text">7月6日 (周一) 16:30</span>
+</div>
+<div class="px-6 py-4 border-b border-[#e5d8cc]/50">
+<span class="text-lg font-bold text-nurture-text">7月7日 (周二) 18:30</span>
+</div>
+<div class="px-6 py-4 border-b border-[#e5d8cc]/50">
+<span class="text-lg font-bold text-nurture-text">7月8日 (周三) 16:10</span>
+</div>
+<div class="px-6 py-4 border-b border-[#e5d8cc]/50">
+<span class="text-lg font-bold text-nurture-text">7月9日 (周四) 17:30</span>
+</div>
+</div>
+</main>
+<!-- END: Lesson List Container -->
+<!-- BEGIN: Footer Buttons -->
+<footer class="px-4 pb-8 pt-2 bg-nurture-list-bg border-t border-[#e5d8cc] flex gap-3 z-30">
+<!-- Cancel Button -->
+<button class="flex-1 py-3 px-4 rounded-xl border border-[#c8a165] text-[#c8a165] font-bold text-center active:scale-95 transition-transform">
+        取消
+      </button>
+<!-- Confirm Button -->
+<button class="flex-[1.5] py-3 px-4 rounded-xl bg-[#c8a165] text-white font-bold text-center active:scale-95 transition-transform">
+        确认变更
+      </button>
+</footer>
+<!-- END: Footer Buttons -->
+<!-- Dynamic Island Placeholder for iOS aesthetic -->
+<div class="absolute top-2 left-1/2 -translate-x-1/2 w-32 h-8 bg-black rounded-full z-50"></div>
+<!-- Home Indicator -->
+<div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-black/20 rounded-full"></div>
+</div>
+<!-- END: Mobile Container -->
+</body></html>

@@ -1,0 +1,16 @@
+@font-face {
+  font-family: 'Lucide';
+  src: url('../../assets/fonts/Lucide.ttf') format('truetype');
+}
+
+.lucide-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Lucide';
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+}

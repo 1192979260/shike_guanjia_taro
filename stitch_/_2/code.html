@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lesson Change - Lesson Butler</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'surface': '#fff8f9',
+            'surface-container': '#f1e7e4',
+            'accent-coral': '#cc704b',
+            'text-primary': '#4a3728',
+            'text-secondary': '#8c7e73',
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          borderRadius: {
+            '2xl': '24px',
+            '3xl': '32px',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-styling">
+    body {
+      background-color: #f7ede2; /* Slightly darker than surface for the outer area if needed, but surface matches the app */
+      color: #4a3728;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .custom-shadow {
+      box-shadow: 0 4px 12px rgba(74, 55, 40, 0.05);
+    }
+    input::placeholder {
+      color: #8c7e73;
+      opacity: 0.6;
+    }
+    /* Hide scrollbar for cleaner look */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-surface font-sans min-h-screen flex flex-col items-center">
+<!-- BEGIN: Main Container -->
+<main class="w-full max-w-md bg-surface min-h-screen px-5 pt-8 pb-10 flex flex-col gap-6">
+<!-- BEGIN: Header -->
+<header class="relative" data-purpose="page-header">
+<div class="flex items-center gap-3">
+<div class="bg-[#cc704b]/20 p-2 rounded-2xl">
+<!-- Calendar Icon -->
+<svg class="h-6 w-6 text-accent-coral" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h1 class="text-2xl font-bold text-text-primary">课次变更</h1>
+</div>
+<p class="text-text-secondary text-sm mt-2 ml-1">请假或临时调课后，新课次会参与提醒和打卡。</p>
+</header>
+<!-- END: Header -->
+<!-- BEGIN: Current Class Card -->
+<section class="bg-surface-container rounded-3xl p-5 flex items-start gap-4" data-purpose="current-lesson-info">
+<div class="bg-[#cc704b] p-2 rounded-xl mt-1">
+<!-- Palette Icon -->
+<svg class="h-5 w-5 text-white" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 8 6.5 8 8 8.67 8 9.5 7.33 11 6.5 11zm3-4C8.67 7 8 6.33 8 5.5S8.67 4 9.5 4s1.5.67 1.5 1.5S10.33 7 9.5 7zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 4 14.5 4s1.5.67 1.5 1.5S15.33 7 14.5 7zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 8 17.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"></path>
+</svg>
+</div>
+<div>
+<p class="font-bold text-lg text-text-primary">启蒙班</p>
+<p class="text-text-primary font-medium mt-1">原课次：6月18日 (周四) 17:30-18:30</p>
+</div>
+</section>
+<!-- END: Current Class Card -->
+<!-- BEGIN: Select Original Lesson -->
+<section data-purpose="lesson-selector">
+<label class="block text-lg font-bold text-text-primary mb-3">选择原课次</label>
+<div class="relative">
+<select class="w-full appearance-none bg-transparent border-2 border-accent-coral/40 rounded-3xl py-4 px-6 text-lg font-bold text-text-primary focus:outline-none focus:border-accent-coral transition-colors cursor-pointer">
+<option selected="">6月18日 (周四) 17:30</option>
+</select>
+<div class="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none">
+<svg class="h-5 w-5 text-text-secondary" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+</svg>
+</div>
+</div>
+</section>
+<!-- END: Select Original Lesson -->
+<!-- BEGIN: Change Type -->
+<section data-purpose="change-type-selection">
+<label class="block text-lg font-bold text-text-primary mb-3">变更类型</label>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 bg-accent-coral text-white py-3 px-6 rounded-3xl font-bold shadow-md">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+</svg>
+          孩子请假
+        </button>
+<button class="bg-surface-container text-text-primary py-3 px-6 rounded-3xl font-bold border border-transparent">
+          临时调课
+        </button>
+</div>
+</section>
+<!-- END: Change Type -->
+<!-- BEGIN: Reason Category -->
+<section data-purpose="reason-chips">
+<label class="block text-lg font-bold text-text-primary mb-3">原因归因</label>
+<div class="flex flex-wrap gap-3">
+<!-- Selected Chip -->
+<button class="flex items-center gap-2 bg-accent-coral text-white py-3 px-6 rounded-3xl font-bold shadow-md">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+</svg>
+          孩子原因
+        </button>
+<!-- Unselected Chips -->
+<button class="bg-surface-container text-text-primary py-3 px-6 rounded-3xl font-bold">老师原因</button>
+<button class="bg-surface-container text-text-primary py-3 px-6 rounded-3xl font-bold">机构调课</button>
+<button class="bg-surface-container text-text-primary py-3 px-6 rounded-3xl font-bold">节假日</button>
+<button class="bg-surface-container text-text-primary py-3 px-6 rounded-3xl font-bold">其他</button>
+</div>
+</section>
+<!-- END: Reason Category -->
+<!-- BEGIN: New Lesson Time -->
+<section class="flex flex-col gap-3" data-purpose="new-lesson-setup">
+<label class="block text-lg font-bold text-text-primary mb-1">新上课时段</label>
+<!-- Date Pick -->
+<div class="w-full bg-surface-container/50 border border-accent-coral/20 rounded-3xl py-4 px-6 flex items-center justify-center gap-3 cursor-pointer">
+<svg class="h-5 w-5 text-accent-coral" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-lg font-bold text-text-primary">6月25日 (周四)</span>
+</div>
+<!-- Start Time -->
+<div class="w-full bg-surface-container/50 border border-accent-coral/20 rounded-3xl py-4 px-6 flex items-center justify-center gap-3 cursor-pointer">
+<svg class="h-4 w-4 text-accent-coral" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+<span class="text-lg font-bold text-text-primary">17:30</span>
+</div>
+<!-- End Time -->
+<div class="w-full bg-surface-container/50 border border-accent-coral/20 rounded-3xl py-4 px-6 flex items-center justify-center gap-3 cursor-pointer">
+<rect class="h-4 w-4 fill-accent-coral" height="12" width="12" x="6" y="6">
+<svg class="h-4 w-4 text-accent-coral" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<rect height="12" rx="1" width="12" x="6" y="6"></rect>
+</svg>
+<span class="text-lg font-bold text-text-primary">18:30</span>
+</rect></div>
+</section>
+<!-- END: New Lesson Time -->
+<!-- BEGIN: Reason Description -->
+<section data-purpose="optional-description">
+<input class="w-full bg-surface-container/50 border border-accent-coral/20 rounded-3xl py-5 px-6 text-lg text-text-primary focus:outline-none focus:ring-1 focus:ring-accent-coral/40" placeholder="原因说明（可选）" type="text"/>
+</section>
+<!-- END: Reason Description -->
+<!-- BEGIN: Action Buttons -->
+<section class="flex gap-4 mt-auto pt-6" data-purpose="footer-actions">
+<button class="flex-1 border-2 border-accent-coral/30 text-accent-coral py-5 rounded-3xl font-bold text-lg active:bg-accent-coral/5 transition-colors">
+        取消
+      </button>
+<button class="flex-1 bg-accent-coral text-white py-5 rounded-3xl font-bold text-lg shadow-lg active:brightness-95 transition-all">
+        确认变更
+      </button>
+</section>
+<!-- END: Action Buttons -->
+</main>
+<!-- END: Main Container -->
+</body></html>

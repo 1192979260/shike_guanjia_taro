@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Lesson Butler - Class Detail</title>
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Plus Jakarta Sans Font -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                'nurture-bg': '#E6DCC3', // Warm cream background from image
+                'nurture-surface': '#FFF8F9',
+                'nurture-green': '#92A68A', // Muted green from progress card
+                'nurture-coral': '#CB7248', // Coral orange from button
+                'nurture-text-dark': '#3D3429',
+                'nurture-text-muted': '#7D7569',
+                'nurture-card-white': '#FDF9F1', // Light card background
+              },
+              fontFamily: {
+                sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+              },
+              borderRadius: {
+                '3xl': '24px',
+                '4xl': '32px',
+              }
+            }
+          }
+        }
+      </script>
+    <style data-purpose="custom-layout">
+        body {
+          background-color: #E6DCC3;
+          font-family: 'Plus Jakarta Sans', sans-serif;
+          color: #3D3429;
+          -webkit-font-smoothing: antialiased;
+        }
+        .status-bar-safe {
+          padding-top: env(safe-area-inset-top, 44px);
+        }
+        .bottom-bar-safe {
+          padding-bottom: env(safe-area-inset-bottom, 34px);
+        }
+        .progress-bar-bg {
+          background: rgba(0, 0, 0, 0.1);
+        }
+        .progress-bar-fill {
+          width: 2.3%; /* 1/42 */
+          height: 100%;
+          background-color: #D69E4B;
+          border-radius: 999px;
+        }
+      </style>
+    </head>
+    <body class="min-h-screen">
+    <!-- BEGIN: MainContainer -->
+    <main class="max-w-md mx-auto min-h-screen flex flex-col px-5 status-bar-safe">
+    <!-- BEGIN: Header -->
+    <header class="flex items-center justify-between py-6" data-purpose="navigation-header">
+    <div class="flex items-center gap-4">
+    <button aria-label="Go back" class="p-2 -ml-2">
+    <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" width="24">
+    <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+    </button>
+    <h1 class="text-2xl font-bold tracking-tight">启蒙班</h1>
+    </div>
+    <button class="bg-nurture-coral/20 p-2 rounded-full" data-purpose="more-options">
+    <svg fill="none" height="20" stroke="#CB7248" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" width="20">
+    <circle cx="12" cy="12" r="1"></circle>
+    <circle cx="19" cy="12" r="1"></circle>
+    <circle cx="5" cy="12" r="1"></circle>
+    </svg>
+    </button>
+    </header>
+    <!-- END: Header -->
+    <!-- BEGIN: ProgressSection -->
+    <section class="mb-6" data-purpose="lesson-progress-card">
+    <div class="bg-nurture-green rounded-4xl p-6 text-white shadow-sm">
+    <div class="flex items-center gap-4 mb-4">
+    <div class="w-14 h-14 bg-[#D69E4B] rounded-full flex items-center justify-center">
+    <svg fill="white" height="28" viewBox="0 0 24 24" width="28">
+    <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.5 6a1.5 1.5 0 1 1-1.5 1.5A1.5 1.5 0 0 1 16.5 8zM12 5a1.5 1.5 0 1 1-1.5 1.5A1.5 1.5 0 0 1 12 5zM7.5 8a1.5 1.5 0 1 1-1.5 1.5A1.5 1.5 0 0 1 7.5 8zM6 14.5a1.5 1.5 0 1 1 1.5-1.5 1.5 1.5 0 0 1-1.5 1.5zM12 19a7 7 0 0 1-7-7c0-.38.04-.74.1-1.1a1 1 0 0 1 1.94.41c-.02.23-.04.46-.04.69a5 5 0 0 0 10 0 1 1 0 0 1 2 0 7 7 0 0 1-7 7z"></path>
+    </svg>
+    </div>
+    <div>
+    <p class="text-white/80 text-sm font-medium">课时进度</p>
+    <div class="flex items-baseline gap-1">
+    <span class="text-3xl font-bold">1 / 42</span>
+    <span class="text-xl">课时</span>
+    </div>
+    </div>
+    </div>
+    <div class="w-full h-2.5 progress-bar-bg rounded-full mb-3 overflow-hidden">
+    <div class="progress-bar-fill"></div>
+    </div>
+    <p class="text-sm font-medium">剩余 41 课时</p>
+    </div>
+    </section>
+    <!-- END: ProgressSection -->
+    <!-- BEGIN: DetailsCards -->
+    <section class="space-y-4 mb-8" data-purpose="lesson-logistics">
+    <div class="bg-nurture-card-white rounded-3xl p-5 flex items-start gap-4 shadow-sm">
+    <div class="w-10 h-10 bg-[#E8DCC4] rounded-xl flex items-center justify-center flex-shrink-0">
+    <svg fill="none" height="20" stroke="#CB7248" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20">
+    <rect height="18" rx="2" ry="2" width="18" x="3" y="4"></rect>
+    <line x1="16" x2="16" y1="2" y2="6"></line>
+    <line x1="8" x2="8" y1="2" y2="6"></line>
+    <line x1="3" x2="21" y1="10" y2="10"></line>
+    </svg>
+    </div>
+    <div class="flex-1">
+    <h3 class="font-bold text-lg mb-1">下次上课时间</h3>
+    <p class="text-nurture-text-muted">17:30 - 18:30</p>
+    <p class="text-nurture-text-muted">6月18日 (周四)</p>
+    </div>
+    </div>
+    <div class="bg-nurture-card-white rounded-3xl p-5 flex items-start gap-4 shadow-sm">
+    <div class="w-10 h-10 bg-[#E8DCC4] rounded-xl flex items-center justify-center flex-shrink-0">
+    <svg fill="none" height="20" stroke="#CB7248" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20">
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+    <circle cx="12" cy="10" r="3"></circle>
+    </svg>
+    </div>
+    <div class="flex-1 flex justify-between items-center">
+    <div>
+    <h3 class="font-bold text-lg mb-1">上课地点</h3>
+    <p class="text-nurture-text-muted">小蓝星</p>
+    </div>
+    <a class="text-[#8B5E3C] font-bold text-sm" href="#">在地图中查看</a>
+    </div>
+    </div>
+    </section>
+    <!-- END: DetailsCards -->
+    <!-- BEGIN: FeeSummary -->
+    <section class="mb-8" data-purpose="billing-summary">
+    <h2 class="text-xl font-bold mb-4">费用信息摘要</h2>
+    <div class="bg-nurture-card-white rounded-3xl p-6 flex divide-x divide-nurture-bg shadow-sm">
+    <div class="flex-1 pr-4">
+    <p class="text-xs text-nurture-text-muted mb-2">剩余课时价值</p>
+    <p class="text-2xl font-bold">¥1268</p>
+    </div>
+    <div class="flex-1 pl-6">
+    <p class="text-xs text-nurture-text-muted mb-2">已缴总费</p>
+    <div class="flex items-baseline gap-1">
+    <span class="text-2xl font-bold">¥1299</span>
+    <span class="text-xs text-nurture-text-muted font-bold">(42课时)</span>
+    </div>
+    </div>
+    </div>
+    </section>
+    <!-- END: FeeSummary -->
+    <!-- BEGIN: ChangeLog -->
+    <section class="mb-20" data-purpose="history-log">
+    <h2 class="text-xl font-bold mb-4">课次变更记录</h2>
+    <div class="bg-nurture-card-white rounded-3xl p-5 flex items-start gap-4 shadow-sm">
+      <div class="w-10 h-10 bg-nurture-coral/20 rounded-xl flex items-center justify-center flex-shrink-0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#CB7248" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+          <line x1="9" y1="14" x2="15" y2="20"></line>
+          <line x1="15" y1="14" x2="9" y2="20"></line>
+        </svg>
+      </div>
+      <div class="flex-1">
+        <div class="flex justify-between items-start mb-1">
+          <h3 class="font-bold text-base">孩子请假 · 孩子原因 · 生效中</h3>
+          <button class="text-nurture-coral font-bold text-sm">撤销</button>
+        </div>
+        <div class="space-y-0.5">
+          <p class="text-nurture-text-muted text-sm">原: 6月18日 (周四) 17:30</p>
+          <p class="text-nurture-text-muted text-sm">新: 6月25日 (周四) 17:30-18:30</p>
+        </div>
+      </div>
+    </div>
+    </section>
+    <!-- END: ChangeLog -->
+    <!-- BEGIN: BottomActionBar -->
+    <div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto p-5 bg-nurture-bg/80 backdrop-blur-md bottom-bar-safe" data-purpose="action-buttons">
+    <div class="flex gap-4">
+    <button class="flex-1 py-4 border-2 border-nurture-coral rounded-3xl flex items-center justify-center gap-2 text-nurture-coral font-bold text-lg bg-nurture-card-white/50">
+    <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" width="20">
+    <rect height="18" rx="2" ry="2" width="18" x="3" y="4"></rect>
+    <line x1="16" x2="16" y1="2" y2="6"></line>
+    <line x1="8" x2="8" y1="2" y2="6"></line>
+    <line x1="3" x2="21" y1="10" y2="10"></line>
+    </svg>
+              课次变更
+            </button>
+    <button class="flex-1 py-4 bg-nurture-coral rounded-3xl flex items-center justify-center gap-2 text-white font-bold text-lg shadow-lg">
+    <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24" width="20">
+    <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+              上课打卡
+            </button>
+    </div>
+    </div>
+    <!-- END: BottomActionBar -->
+    </main>
+    <!-- END: MainContainer -->
+    
+    
+    </body></html>

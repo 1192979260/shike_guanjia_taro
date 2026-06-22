@@ -1,0 +1,58 @@
+@import '../family-sharing/index.scss';
+
+.reminder-actions {
+  margin-top: 4px;
+}
+
+.save-button,
+.reminder-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.save-button::after,
+.reminder-primary-button::after {
+  border: 0;
+}
+
+.save-button {
+  min-width: 168px;
+  color: #fff;
+  background: linear-gradient(135deg, #d5824b 0%, #be6b45 100%);
+  box-shadow: 0 12px 24px rgba(190, 107, 69, 0.22);
+}
+
+.save-button.button-hover,
+.save-button:active,
+.reminder-primary-button.button-hover,
+.reminder-primary-button:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: 0 8px 18px rgba(190, 107, 69, 0.18);
+}
+
+.subscription-summary {
+  margin-bottom: 16px;
+}
+
+.reminder-primary-button {
+  width: 100%;
+  color: #fff;
+  background: linear-gradient(135deg, #d5824b 0%, #be6b45 100%);
+  box-shadow: 0 14px 28px rgba(190, 107, 69, 0.24);
+}
+
+.reminder-primary-button[disabled] {
+  color: rgba(255, 255, 255, 0.82);
+  background: linear-gradient(135deg, #dcc4b4 0%, #cdb59f 100%);
+  box-shadow: none;
+  opacity: 1;
+}

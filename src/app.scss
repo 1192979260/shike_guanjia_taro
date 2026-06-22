@@ -1,0 +1,105 @@
+@import './theme/tokens.scss';
+
+page {
+  min-height: 100%;
+  color: var(--text-primary, #{$text-primary});
+  background: var(--page-bg, #{$sand});
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.app-theme {
+  min-height: 100vh;
+  --primary: #BE6B45;
+  --accent: #C49A42;
+  --sage: #91A185;
+  --moss: #6F7F62;
+  --sand: #E8DCC7;
+  --surface: #F8F0E2;
+  --text-primary: #332A22;
+  --text-secondary: #8A7A68;
+  --text-inverse: #FFFFFF;
+  --border: rgba(139, 122, 98, 0.26);
+  --page-bg: var(--sand);
+  --card-bg: rgba(248, 240, 226, 0.9);
+  --field-bg: rgba(248, 240, 226, 0.72);
+}
+
+.app-theme-fresh {
+  --primary: #4F9E8E;
+  --accent: #7BB7A5;
+  --sage: #A7D8C9;
+  --moss: #47766B;
+  --sand: #E6F4EE;
+  --surface: #F2FBF6;
+  --text-primary: #263E38;
+  --text-secondary: #6B8780;
+  --border: rgba(79, 158, 142, 0.24);
+  --card-bg: rgba(242, 251, 246, 0.94);
+  --field-bg: rgba(242, 251, 246, 0.78);
+}
+
+.app-theme-classic {
+  --primary: #3F3428;
+  --accent: #B08B6E;
+  --sage: #9B8170;
+  --moss: #5D5147;
+  --sand: #EEE5D5;
+  --surface: #F8F0E2;
+  --text-primary: #2F2924;
+  --text-secondary: #76695D;
+  --border: rgba(63, 52, 40, 0.24);
+  --card-bg: rgba(248, 240, 226, 0.94);
+  --field-bg: rgba(248, 240, 226, 0.8);
+}
+
+view,
+text,
+button,
+input,
+textarea,
+picker {
+  box-sizing: border-box;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--text-inverse, #{$text-inverse});
+  background: var(--primary, #{$primary});
+  line-height: 1;
+  text-align: center;
+  vertical-align: middle;
+}
+
+button text,
+button .lucide-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+button::after {
+  border: 0;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--border, rgba(139, 122, 98, 0.34));
+  border-radius: 24px;
+  color: var(--text-primary, #{$text-primary});
+  background: var(--field-bg, rgba(248, 240, 226, 0.72));
+}
+
+textarea {
+  min-height: 88px;
+  padding-top: 12px;
+}

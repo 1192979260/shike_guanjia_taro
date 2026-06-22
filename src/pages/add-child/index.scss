@@ -1,0 +1,67 @@
+@import '../../theme/tokens.scss';
+
+.add-child-card {
+  padding: 20px;
+  border: 1px solid rgba(139, 122, 98, 0.18);
+  border-radius: 28px;
+  background: rgba(248, 240, 226, 0.9);
+  box-shadow: 0 16px 28px rgba(86, 72, 54, 0.08);
+}
+
+.add-child-hero {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.add-child-badge {
+  display: flex;
+  width: 56px;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: $text-inverse;
+  background: $primary;
+}
+
+.add-child-title,
+.add-child-copy {
+  display: block;
+}
+
+.add-child-title {
+  color: $text-primary;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.add-child-copy {
+  margin-top: 4px;
+  color: $text-secondary;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.add-child-input {
+  margin-bottom: 4px;
+}
+
+.add-child-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+  border-radius: 999px;
+  background: $primary;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.add-child-submit::after {
+  border: 0;
+}
