@@ -2,7 +2,7 @@ import Taro from '@tarojs/taro'
 import { create } from 'zustand'
 import type { Family, User } from '@/models'
 import { authService } from '@/services/auth-service'
-import { ApiError, setAuthToken } from '@/services/api-client'
+import { ApiError, registerUnauthorizedHandler, setAuthToken } from '@/services/api-client'
 import { clearSession, getBool, getString, saveSession, setBool, storageKeys } from '@/utils/storage'
 
 interface AuthState {
@@ -30,6 +30,28 @@ const goLogin = () => {
     Taro.reLaunch({ url: '/pages/login/index' })
   }
 }
+
+// Register a single global 401 handler so data endpoints (not just /me) bounce
+// the user to login when the session dies. Guards against re-entrancy.
+let handlingUnauthorized = false
+registerUnauthorizedHandler(() => {
+  if (handlingUnauthorized) return
+  handlingUnauthorized = true
+  try {
+    // Clearing is already done by the client; just reset store state + navigate.
+    useAuthStore.setState({
+      isLoggedIn: false,
+      user: undefined,
+      family: undefined,
+      phone: undefined,
+      familyId: undefined,
+      error: '登录已失效，请重新登录'
+    })
+    goLogin()
+  } finally {
+    handlingUnauthorized = false
+  }
+})
 
 export const useAuthStore = create<AuthState>((set, get) => ({
   isInitialized: false,

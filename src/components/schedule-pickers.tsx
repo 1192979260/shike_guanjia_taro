@@ -1,7 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Taro from '@tarojs/taro'
-import { Input, Text, View } from '@tarojs/components'
+import { Input, Text, View, type CommonEventFunction } from '@tarojs/components'
 import { Icon } from './icon'
+
+/** Minimal touch-event shape compatible with Taro's BaseEventOrig so the dial
+ *  handlers can be bound to onTouchStart/onTouchMove without `any`. */
+type TaroEvent = {
+  touches?: Array<{ clientX: number; clientY: number }>
+  changedTouches?: Array<{ clientX: number; clientY: number }>
+  detail?: Record<string, unknown>
+}
 
 const dateWeekdayLabels = ['日', '一', '二', '三', '四', '五', '六']
 const dateTitleWeekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
@@ -344,14 +352,14 @@ export function TimePickerModal({
     else setDraftMinute(nextNode.node.value)
   }
 
-  const handleDialTouchStart = (event: any) => {
+  const handleDialTouchStart = (event: TaroEvent) => {
     draggingDialRef.current = true
     const touch = event.touches?.[0]
     if (!touch) return
     updateDialValueFromTouch(touch.clientX, touch.clientY)
   }
 
-  const handleDialTouchMove = (event: any) => {
+  const handleDialTouchMove = (event: TaroEvent) => {
     if (!draggingDialRef.current) return
     const touch = event.touches?.[0]
     if (!touch) return
@@ -378,10 +386,10 @@ export function TimePickerModal({
         </View>
         <View
           className='time-picker-dial'
-          onTouchStart={handleDialTouchStart}
-          onTouchMove={handleDialTouchMove}
-          onTouchEnd={handleDialTouchEnd}
-          onTouchCancel={handleDialTouchEnd}
+          onTouchStart={handleDialTouchStart as CommonEventFunction}
+          onTouchMove={handleDialTouchMove as CommonEventFunction}
+          onTouchEnd={handleDialTouchEnd as CommonEventFunction}
+          onTouchCancel={handleDialTouchEnd as CommonEventFunction}
         >
           {stage === 'hour' && <View className='time-picker-inner-ring' />}
           {activeDialHandStyle && <View className='time-picker-hand' style={activeDialHandStyle} />}

@@ -23,11 +23,6 @@ const lessonTimeText = (lesson?: Lesson): string => {
   return `${formatTimeRange(lesson.scheduledDate, lesson.scheduledEndDate)}\n${date.getMonth() + 1}月${date.getDate()}日（${weekdays[date.getDay()]}）`
 }
 
-const changeTimeText = (lesson: Lesson) => {
-  const date = parseLocalDateTime(lesson.scheduledDate)
-  return `${date.getMonth() + 1}月${date.getDate()}日（${weekdays[date.getDay()]}） ${formatTimeRange(lesson.scheduledDate, lesson.scheduledEndDate)}`
-}
-
 const changeMetaTimeText = (scheduledDate: string, scheduledEndDate?: string | null) => {
   const date = parseLocalDateTime(scheduledDate)
   return `${date.getMonth() + 1}月${date.getDate()}日（${weekdays[date.getDay()]}） ${formatTimeRange(scheduledDate, scheduledEndDate)}`

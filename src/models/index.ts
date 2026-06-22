@@ -1,3 +1,5 @@
+import { toLocalIso } from '@/utils/date'
+
 export type ClassStatus = 'active' | 'paused' | 'ended'
 export type RecurringRuleType = 'weekly' | 'monthly' | 'custom'
 export type LessonStatus = 'scheduled' | 'completed' | 'leave' | 'rescheduled' | 'cancelled'
@@ -234,4 +236,3 @@ export const defaultRecurringRule = (): RecurringRule => ({
   weekOfMonth: 1,
   customIntervalDays: null
 })
-import { toLocalIso } from '@/utils/date'

@@ -1,14 +1,11 @@
-import { ApiError, apiClient } from './api-client'
+import { apiClient } from './api-client'
 import type { LessonChangeRecord } from '@/models'
 
 export const lessonChangeService = {
-  async getClassLessonChanges(classId: string): Promise<LessonChangeRecord[]> {
-    try {
-      return await apiClient.get(`/api/classes/${classId}/lesson-change-records`)
-    } catch (error) {
-      if (!(error instanceof ApiError)) throw error
-      return []
-    }
+  /** Surfaces errors to the caller rather than silently returning []. The
+   *  class-detail page distinguishes "no records" from "failed to load". */
+  getClassLessonChanges(classId: string): Promise<LessonChangeRecord[]> {
+    return apiClient.get(`/api/classes/${classId}/lesson-change-records`)
   },
 
   revokeLessonChange(changeRecordId: string): Promise<Record<string, never>> {

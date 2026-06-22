@@ -1,7 +1,17 @@
-import { apiClient, setAuthToken } from './api-client'
+import { apiClient, hasString, isObject, setAuthToken, validateObject } from './api-client'
 import type { AuthPayload, Family, FamilyMember, FamilyRelation, User } from '@/models'
 import { clearSession, saveSession } from '@/utils/storage'
 
+const isUser = (value: unknown): value is User =>
+  isObject(value) && hasString(value, 'id') && hasString(value, 'phone') && hasString(value, 'createdAt')
+
+const isFamily = (value: unknown): value is Family =>
+  isObject(value) && hasString(value, 'id') && hasString(value, 'name') && Array.isArray(value.members)
+
+const isAuthPayload = (value: unknown): value is AuthPayload =>
+  isObject(value) && hasString(value, 'token') && isUser(value.user) && isFamily(value.family)
+
+const validateAuthPayload = validateObject<AuthPayload>('登录', isAuthPayload)
 const storePayload = (payload: AuthPayload): User => {
   setAuthToken(payload.token)
   saveSession(payload.user.phone, payload.token, payload.family.id)
@@ -10,13 +20,13 @@ const storePayload = (payload: AuthPayload): User => {
 
 export const authService = {
   async register(phone: string, password: string): Promise<AuthPayload> {
-    const payload = await apiClient.post<AuthPayload>('/api/auth/register', { phone, password })
+    const payload = await apiClient.post<AuthPayload>('/api/auth/register', { phone, password }, validateAuthPayload)
     storePayload(payload)
     return payload
   },
 
   async login(phone: string, password: string): Promise<AuthPayload> {
-    const payload = await apiClient.post<AuthPayload>('/api/auth/login', { phone, password })
+    const payload = await apiClient.post<AuthPayload>('/api/auth/login', { phone, password }, validateAuthPayload)
     storePayload(payload)
     return payload
   },

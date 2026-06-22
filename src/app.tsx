@@ -2,6 +2,7 @@ import { PropsWithChildren, useEffect } from 'react'
 import { useLaunch } from '@tarojs/taro'
 import { View } from '@tarojs/components'
 import { useThemeStore } from '@/store/theme-store'
+import { ErrorBoundary } from '@/components/error-boundary'
 import './app.scss'
 
 function App({ children }: PropsWithChildren) {
@@ -23,7 +24,11 @@ function App({ children }: PropsWithChildren) {
     initTheme()
   }, [initTheme])
 
-  return <View className={`app-theme ${skin === 'warm' ? '' : `app-theme-${skin}`}`.trim()}>{children}</View>
+  return (
+    <ErrorBoundary>
+      <View className={`app-theme ${skin === 'warm' ? '' : `app-theme-${skin}`}`.trim()}>{children}</View>
+    </ErrorBoundary>
+  )
 }
 
 export default App

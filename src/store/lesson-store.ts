@@ -8,6 +8,9 @@ import { useDataSyncStore } from './data-sync-store'
 
 interface LessonState {
   lessons: Lesson[]
+  /** Derived views — kept in sync from `lessons` via rederive() so the four
+   *  arrays can never drift apart (the old code maintained them independently
+   *  and loadClassLessons left todayLessons/upcomingLessons stale). */
   todayLessons: Lesson[]
   needsBackfillLessons: Lesson[]
   upcomingLessons: Lesson[]
@@ -30,6 +33,19 @@ interface LessonState {
 const sortLessons = (items: Lesson[]) =>
   [...items].sort((a, b) => toTimestamp(a.scheduledDate) - toTimestamp(b.scheduledDate))
 
+const rederive = (lessons: Lesson[]) => ({
+  todayLessons: sortLessons(lessons.filter((lesson) => isLessonActionable(lesson) && isToday(lesson))),
+  needsBackfillLessons: sortLessons(lessons.filter((lesson) => needsLessonBackfill(lesson))),
+  upcomingLessons: sortLessons(lessons.filter((lesson) => isLessonActionable(lesson) && isLessonUpcomingWithin(lesson, 3)))
+})
+
+const isToday = (lesson: Lesson): boolean => {
+  const start = startOfToday().getTime()
+  const end = endOfDay(startOfToday()).getTime()
+  const t = toTimestamp(lesson.scheduledDate)
+  return t >= start && t <= end
+}
+
 export const useLessonStore = create<LessonState>((set, get) => ({
   lessons: [],
   todayLessons: [],
@@ -46,13 +62,9 @@ export const useLessonStore = create<LessonState>((set, get) => ({
         const start = params.startFrom ?? startOfToday()
         const end = params.endAt ?? endOfDay(addDays(start, 30))
         const lessons = await lessonService.getLessonsInRange({ start: toIso(start), end: toIso(end) })
-        set({
-          lessons: sortLessons(lessons),
-          upcomingLessons: sortLessons(lessons.filter((lesson) => isLessonUpcomingWithin(lesson, 3))),
-          needsBackfillLessons: sortLessons(lessons.filter((lesson) => needsLessonBackfill(lesson)))
-        })
+        const sorted = sortLessons(lessons)
+        set({ lessons: sorted, ...rederive(sorted), isLoading: false })
       }
-      set({ isLoading: false })
     } catch (error) {
       set({ error: error instanceof Error ? error.message : '加载课次失败', isLoading: false })
     }
@@ -62,11 +74,10 @@ export const useLessonStore = create<LessonState>((set, get) => ({
     set({ isLoading: true, error: undefined })
     try {
       const payload = await lessonService.getHomeLessons()
-      set({
-        todayLessons: sortLessons(payload.todayLessons.filter((lesson) => isLessonActionable(lesson))),
-        needsBackfillLessons: sortLessons(payload.needsBackfillLessons),
-        isLoading: false
-      })
+      // Merge home payload into the canonical lessons array so derived views stay consistent.
+      const existing = get().lessons
+      const merged = mergeLessons(existing, [...payload.todayLessons, ...payload.needsBackfillLessons])
+      set({ lessons: sortLessons(merged), ...rederive(sortLessons(merged)), isLoading: false })
     } catch (error) {
       set({ error: error instanceof Error ? error.message : '加载首页课程失败', isLoading: false })
     }
@@ -76,11 +87,8 @@ export const useLessonStore = create<LessonState>((set, get) => ({
     set({ isLoading: true, error: undefined })
     try {
       const todayLessons = await lessonService.getTodayLessons()
-      set({
-        todayLessons: sortLessons(todayLessons.filter((lesson) => isLessonActionable(lesson))),
-        needsBackfillLessons: sortLessons(todayLessons.filter((lesson) => needsLessonBackfill(lesson))),
-        isLoading: false
-      })
+      const merged = mergeLessons(get().lessons, todayLessons)
+      set({ lessons: sortLessons(merged), ...rederive(sortLessons(merged)), isLoading: false })
     } catch (error) {
       set({ error: error instanceof Error ? error.message : '加载今日课程失败', isLoading: false })
     }
@@ -90,7 +98,8 @@ export const useLessonStore = create<LessonState>((set, get) => ({
     set({ isLoading: true, error: undefined })
     try {
       const lessons = await lessonService.getUpcomingLessons(days, childId, classId)
-      set({ upcomingLessons: sortLessons(lessons.filter((lesson) => isLessonActionable(lesson))), isLoading: false })
+      const merged = mergeLessons(get().lessons, lessons)
+      set({ lessons: sortLessons(merged), ...rederive(sortLessons(merged)), isLoading: false })
     } catch (error) {
       set({ error: error instanceof Error ? error.message : '加载课表失败', isLoading: false })
     }
@@ -101,11 +110,8 @@ export const useLessonStore = create<LessonState>((set, get) => ({
     try {
       const classLessons = await lessonService.getClassLessons(classId)
       const others = get().lessons.filter((lesson) => lesson.classId !== classId)
-      set({
-        lessons: sortLessons([...others, ...classLessons]),
-        needsBackfillLessons: sortLessons([...get().needsBackfillLessons.filter((lesson) => lesson.classId !== classId), ...classLessons.filter((lesson) => needsLessonBackfill(lesson))]),
-        isLoading: false
-      })
+      const merged = sortLessons([...others, ...classLessons])
+      set({ lessons: merged, ...rederive(merged), isLoading: false })
     } catch (error) {
       set({ error: error instanceof Error ? error.message : '加载班级课次失败', isLoading: false })
     }
@@ -146,12 +152,7 @@ export const useLessonStore = create<LessonState>((set, get) => ({
       }
       const updated = await lessonService.getLesson(lessonId)
       get().upsertLesson(updated)
-      set({
-        todayLessons: get().todayLessons.map((item) => (item.id === lessonId ? updated : item)),
-        needsBackfillLessons: get().needsBackfillLessons.filter((item) => item.id !== lessonId),
-        upcomingLessons: get().upcomingLessons.map((item) => (item.id === lessonId ? updated : item)).filter((item) => isLessonActionable(item)),
-        isLoading: false
-      })
+      set({ isLoading: false })
       useDataSyncStore.getState().markDataDirty()
       return true
     } catch (error) {
@@ -166,18 +167,13 @@ export const useLessonStore = create<LessonState>((set, get) => ({
       await attendanceService.cancelCheckIn(lessonId)
       const updated = await lessonService.getLesson(lessonId)
       get().upsertLesson(updated)
-      set({
-        todayLessons: get().todayLessons.map((item) => (item.id === lessonId ? updated : item)),
-        needsBackfillLessons: needsLessonBackfill(updated)
-          ? sortLessons([...get().needsBackfillLessons.filter((item) => item.id !== lessonId), updated])
-          : get().needsBackfillLessons.filter((item) => item.id !== lessonId),
-        isLoading: false
-      })
+      set({ isLoading: false })
       useDataSyncStore.getState().markDataDirty()
       return true
     } catch (error) {
       set({ error: error instanceof Error ? error.message : '取消打卡失败', isLoading: false })
-      return false
+      // Re-throw so the page can surface the error consistently (M13: stop swallowing).
+      throw error instanceof Error ? error : new Error('取消打卡失败')
     }
   },
 
@@ -187,17 +183,12 @@ export const useLessonStore = create<LessonState>((set, get) => ({
       await attendanceService.requestLeave({ lessonId, reason, scheduledDate: options?.scheduledDate, scheduledEndDate: options?.scheduledEndDate })
       const updated = await lessonService.getLesson(lessonId)
       get().upsertLesson(updated)
-      set({
-        todayLessons: get().todayLessons.map((item) => (item.id === lessonId ? updated : item)),
-        needsBackfillLessons: get().needsBackfillLessons.filter((item) => item.id !== lessonId),
-        upcomingLessons: get().upcomingLessons.filter((item) => item.id !== lessonId),
-        isLoading: false
-      })
+      set({ isLoading: false })
       useDataSyncStore.getState().markDataDirty()
       return true
     } catch (error) {
       set({ error: error instanceof Error ? error.message : '请假失败', isLoading: false })
-      return false
+      throw error instanceof Error ? error : new Error('请假失败')
     }
   },
 
@@ -219,13 +210,8 @@ export const useLessonStore = create<LessonState>((set, get) => ({
     set({ isLoading: true, error: undefined })
     try {
       await lessonService.deleteLesson(lessonId)
-      set({
-        lessons: get().lessons.filter((item) => item.id !== lessonId),
-        todayLessons: get().todayLessons.filter((item) => item.id !== lessonId),
-        needsBackfillLessons: get().needsBackfillLessons.filter((item) => item.id !== lessonId),
-        upcomingLessons: get().upcomingLessons.filter((item) => item.id !== lessonId),
-        isLoading: false
-      })
+      const lessons = get().lessons.filter((item) => item.id !== lessonId)
+      set({ lessons, ...rederive(lessons), isLoading: false })
       useDataSyncStore.getState().markDataDirty()
       return true
     } catch (error) {
@@ -236,14 +222,14 @@ export const useLessonStore = create<LessonState>((set, get) => ({
 
   upsertLesson(lesson) {
     const others = get().lessons.filter((item) => item.id !== lesson.id)
-    set({
-      lessons: sortLessons([...others, lesson]),
-      needsBackfillLessons: needsLessonBackfill(lesson)
-        ? sortLessons([...get().needsBackfillLessons.filter((item) => item.id !== lesson.id), lesson])
-        : get().needsBackfillLessons.filter((item) => item.id !== lesson.id),
-      upcomingLessons: isLessonUpcomingWithin(lesson, 3)
-        ? sortLessons([...get().upcomingLessons.filter((item) => item.id !== lesson.id), lesson])
-        : get().upcomingLessons.filter((item) => item.id !== lesson.id)
-    })
+    const lessons = sortLessons([...others, lesson])
+    set({ lessons, ...rederive(lessons) })
   }
 }))
+
+/** Merges incoming lessons into the existing set by id (incoming wins). */
+function mergeLessons(existing: Lesson[], incoming: Lesson[]): Lesson[] {
+  const byId = new Map<string, Lesson>(existing.map((item) => [item.id, item]))
+  for (const item of incoming) byId.set(item.id, item)
+  return [...byId.values()]
+}
