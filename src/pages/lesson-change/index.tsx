@@ -4,12 +4,11 @@ import { Button, Input, ScrollView, Text, View } from '@tarojs/components'
 import { DatePickerModal, ErrorView, Icon, SoftChip, TimePickerModal, useCustomNavTop } from '@/components'
 import type { Lesson, TrainingClass } from '@/models'
 import { classService } from '@/services/class-service'
-import { lessonService } from '@/services/lesson-service'
+import { lessonChangeService } from '@/services/lesson-change-service'
 import { useClassStore } from '@/store/class-store'
 import { useDataSyncStore } from '@/store/data-sync-store'
 import { useLessonStore } from '@/store/lesson-store'
 import { formatTimeRange, isoFromDateAndTime, parseLocalDateTime, toTimestamp } from '@/utils/date'
-import { encodeLessonChangeNote } from '@/utils/lesson-change'
 import { isLessonActionable, lessonDisplayStatus } from '@/utils/lesson-flow'
 import './index.scss'
 
@@ -65,9 +64,6 @@ export default function LessonChangePage() {
   const upsertClass = useClassStore((state) => state.upsertClass)
   const lessons = useLessonStore((state) => state.lessons)
   const loadClassLessons = useLessonStore((state) => state.loadClassLessons)
-  const requestLeave = useLessonStore((state) => state.requestLeave)
-  const updateLesson = useLessonStore((state) => state.updateLesson)
-  const createLesson = useLessonStore((state) => state.createLesson)
   const refreshVersion = useDataSyncStore((state) => state.refreshVersion)
   const [cls, setCls] = useState<TrainingClass | undefined>(classes.find((item) => item.id === classId))
   const [selectedLessonId, setSelectedLessonId] = useState(initialLessonId)
@@ -166,45 +162,23 @@ export default function LessonChangePage() {
 
     const scheduledDate = isoFromDateAndTime(newDate, newStart)
     const scheduledEndDate = isoFromDateAndTime(newDate, newEnd)
-    const baseNote = {
-      type: changeType,
-      reason,
-      description: description.trim() || undefined,
-      originalScheduledDate: selectedLesson.scheduledDate,
-      originalScheduledEndDate: selectedLesson.scheduledEndDate,
-      newScheduledDate: scheduledDate,
-      newScheduledEndDate: scheduledEndDate
-    }
-
     setSaving(true)
     try {
       if (changeType === 'leave') {
-        const leaveOk = await requestLeave(selectedLesson.id, `${reason}${description.trim() ? ` · ${description.trim()}` : ''}`, { scheduledDate, scheduledEndDate })
-        if (!leaveOk) throw new Error('请假失败')
-        const makeupLesson = await createLesson(classId, scheduledDate, scheduledEndDate)
-        await updateLesson(selectedLesson.id, {
-          status: 'leave',
-          notes: encodeLessonChangeNote({ ...baseNote, makeupLessonId: makeupLesson?.id })
+        await lessonChangeService.requestLessonLeave(selectedLesson.id, {
+          scheduledDate,
+          scheduledEndDate,
+          reason: `${reason}${description.trim() ? ` · ${description.trim()}` : ''}`
         })
       } else {
-        let updated: Lesson | undefined
-        try {
-          updated = await lessonService.rescheduleLesson(selectedLesson.id, {
-            scheduledDate,
-            scheduledEndDate,
-            reason,
-            description: description.trim() || null
-          })
-        } catch (error) {
-          updated = await updateLesson(selectedLesson.id, {
-            scheduledDate,
-            scheduledEndDate,
-            status: 'rescheduled',
-            notes: encodeLessonChangeNote(baseNote)
-          })
-        }
-        if (!updated) throw new Error('调课失败')
+        await lessonChangeService.rescheduleLesson(selectedLesson.id, {
+          scheduledDate,
+          scheduledEndDate,
+          reason,
+          description: description.trim() || null
+        })
       }
+      await loadData()
       Taro.showToast({ title: '课次已变更', icon: 'none' })
       Taro.navigateBack()
     } catch (err) {

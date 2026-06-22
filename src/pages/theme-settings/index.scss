@@ -1,0 +1,46 @@
+@import '../../theme/tokens.scss';
+
+.theme-preview-card,
+.theme-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.theme-preview-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.theme-preview-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 18px;
+  color: var(--text-inverse, #{$text-inverse});
+  background: linear-gradient(135deg, var(--primary, #{$primary}), var(--accent, #{$accent}));
+}
+
+.theme-preview-title,
+.theme-section-title {
+  display: block;
+  color: var(--text-primary, #{$text-primary});
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.theme-preview-copy,
+.theme-preview-note,
+.theme-saving-note {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-secondary, #{$text-secondary});
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.theme-chip-row {
+  margin-top: 14px;
+}

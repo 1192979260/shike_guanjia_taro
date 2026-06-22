@@ -36,6 +36,16 @@ describe('lesson flow helpers', () => {
     expect(needsLessonBackfill(lesson, now.getTime())).toBe(false)
   })
 
+  it('treats rescheduled source lessons as non-actionable', () => {
+    const lesson = makeLesson({
+      status: 'rescheduled'
+    })
+
+    expect(lessonChangeStatus(lesson)).toBe('rescheduled')
+    expect(isLessonActionable(lesson)).toBe(false)
+    expect(needsLessonBackfill(lesson, now.getTime())).toBe(false)
+  })
+
   it('only includes future actionable lessons in the upcoming window', () => {
     const lesson = makeLesson({
       scheduledDate: toLocalIso(new Date(2026, 5, 18, 9, 0, 0)),

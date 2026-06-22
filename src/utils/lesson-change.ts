@@ -1,4 +1,4 @@
-import type { LessonStatus } from '@/models'
+import type { LessonChangeRecord, LessonStatus } from '@/models'
 
 const changeNotePrefix = 'lesson-change:'
 
@@ -30,3 +30,9 @@ export const lessonChangeTypeText = (status: LessonStatus, type?: LessonChangeMe
   if (status === 'cancelled') return '已取消'
   return '课次变更'
 }
+
+export const lessonChangeOriginalDate = (record: LessonChangeRecord): string =>
+  record.originalScheduledDate ?? record.originalStartAt ?? ''
+
+export const lessonChangeOriginalEndDate = (record: LessonChangeRecord): string | null | undefined =>
+  record.originalScheduledEndDate ?? record.originalEndAt

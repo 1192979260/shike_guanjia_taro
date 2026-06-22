@@ -10,6 +10,7 @@ import { useCostStore } from '@/store/cost-store'
 import { useLessonStore } from '@/store/lesson-store'
 import { useReminderStore } from '@/store/reminder-store'
 import { useDataSyncStore } from '@/store/data-sync-store'
+import { useThemeStore } from '@/store/theme-store'
 import { classStatusText, money } from '@/utils/format'
 import { formatDate, formatTimeRange, toTimestamp } from '@/utils/date'
 import { isLessonActionable, isLessonToday, lessonDisplayStatus } from '@/utils/lesson-flow'
@@ -33,6 +34,7 @@ export default function HomePage() {
   const loadUpcomingLessons = useLessonStore((state) => state.loadUpcomingLessons)
   const initReminder = useReminderStore((state) => state.init)
   const syncReminder = useReminderStore((state) => state.syncFromServer)
+  const syncTheme = useThemeStore((state) => state.syncFromServer)
   const selectedChildId = useClassStore((state) => state.selectedChildId)
   const refreshVersion = useDataSyncStore((state) => state.refreshVersion)
 
@@ -45,23 +47,23 @@ export default function HomePage() {
       // Home owns today's lessons and backfill lessons via /api/lessons/home.
       // Calling loadLessons() here introduces a race that can overwrite
       // needsBackfillLessons with a narrower date-range result.
-      await Promise.all([loadChildren(), loadClasses(), loadHomeLessons(), initReminder(), syncReminder()])
+      await Promise.all([loadChildren(), loadClasses(), loadHomeLessons(), initReminder(), syncReminder(), syncTheme()])
       return
     }
     if (activeTab === 1) {
-      await Promise.all([loadChildren(), loadClasses(), loadHomeLessons(), loadUpcomingLessons(2, selectedChildId)])
+      await Promise.all([loadChildren(), loadClasses(), loadHomeLessons(), loadUpcomingLessons(2, selectedChildId), syncTheme()])
       return
     }
     if (activeTab === 2) {
-      await Promise.all([loadChildren(), loadClasses()])
+      await Promise.all([loadChildren(), loadClasses(), syncTheme()])
       return
     }
     if (activeTab === 3) {
       const now = new Date()
-      await Promise.all([loadChildren(), loadClasses(), loadLessons(), loadExpenseView(now.getFullYear(), now.getMonth() + 1, selectedChildId)])
+      await Promise.all([loadChildren(), loadClasses(), loadLessons(), loadExpenseView(now.getFullYear(), now.getMonth() + 1, selectedChildId), syncTheme()])
       return
     }
-    await Promise.all([loadChildren(), loadClasses()])
+    await Promise.all([loadChildren(), loadClasses(), syncTheme()])
   }
 
   useEffect(() => {
@@ -571,8 +573,9 @@ function MeTab() {
       <SectionTitle title='设置' />
       <StickerCard className='settings-card'>
         <MenuItem text='家庭共享' note='邀请爸爸' icon='family' onClick={() => Taro.navigateTo({ url: '/pages/family-sharing/index' })} />
-        <MenuItem text='数据导出' note='CSV/PDF' icon='export' onClick={() => Taro.showToast({ title: '暂未开放', icon: 'none' })} />
+        <MenuItem text='数据导出' note='CSV' icon='export' onClick={() => Taro.navigateTo({ url: '/pages/data-export/index' })} />
         <MenuItem text='上课提醒设置' note='提醒偏好' icon='reminder' onClick={() => Taro.navigateTo({ url: '/pages/reminder-settings/index' })} />
+        <MenuItem text='主题偏好' note='皮肤切换' icon='theme' onClick={() => Taro.navigateTo({ url: '/pages/theme-settings/index' })} />
       </StickerCard>
       <Button className='logout-button' onClick={logout}>退出登录</Button>
     </View>

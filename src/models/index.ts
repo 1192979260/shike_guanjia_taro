@@ -103,15 +103,19 @@ export interface LessonChangeRecord {
   classId: string
   childId: string
   type: 'leave' | 'reschedule' | 'cancel' | 'revoke'
+  source?: 'student' | 'teacher' | 'institution' | 'holiday' | 'other'
   reason?: string | null
   description?: string | null
-  originalScheduledDate: string
+  originalScheduledDate?: string
   originalScheduledEndDate?: string | null
+  originalStartAt?: string
+  originalEndAt?: string | null
   newScheduledDate?: string | null
   newScheduledEndDate?: string | null
   makeupLessonId?: string | null
   replacementLessonId?: string | null
-  status: 'active' | 'revoked'
+  newLessonId?: string | null
+  status: 'active' | 'revoked' | 'cancelled'
   createdAt: string
   updatedAt?: string | null
 }

@@ -1,5 +1,5 @@
 import { ApiError, apiClient } from './api-client'
-import type { Lesson, LessonHomePayload, LessonStatus } from '@/models'
+import type { Lesson, LessonChangeRecord, LessonHomePayload, LessonStatus } from '@/models'
 
 export const lessonService = {
   getLesson(lessonId: string): Promise<Lesson> {
@@ -39,12 +39,17 @@ export const lessonService = {
     return apiClient.post('/api/lessons/manual', data)
   },
 
-  leaveLesson(data: { lessonId: string; reason?: string | null; scheduledDate?: string; scheduledEndDate?: string | null }): Promise<Lesson> {
+  leaveLesson(data: { lessonId: string; reason?: string | null; scheduledDate?: string; scheduledEndDate?: string | null }): Promise<LessonChangeRecord> {
     return apiClient.post(`/api/lessons/${data.lessonId}/leave`, data as unknown as Record<string, unknown>)
   },
 
-  rescheduleLesson(lessonId: string, data: { scheduledDate: string; scheduledEndDate?: string | null; reason?: string | null; description?: string | null }): Promise<Lesson> {
-    return apiClient.post(`/api/lessons/${lessonId}/reschedule`, data as Record<string, unknown>)
+  rescheduleLesson(lessonId: string, data: { scheduledDate: string; scheduledEndDate?: string | null; reason?: string | null; description?: string | null }): Promise<LessonChangeRecord> {
+    return apiClient.post(`/api/lessons/${lessonId}/reschedule`, {
+      newScheduledDate: data.scheduledDate,
+      newScheduledEndDate: data.scheduledEndDate,
+      reason: data.reason,
+      description: data.description
+    })
   },
 
   updateLesson(lessonId: string, data: { scheduledDate?: string; scheduledEndDate?: string; status?: LessonStatus; notes?: string | null }): Promise<Lesson> {

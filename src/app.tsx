@@ -1,9 +1,13 @@
-import { PropsWithChildren } from 'react'
+import { PropsWithChildren, useEffect } from 'react'
 import { useLaunch } from '@tarojs/taro'
 import { View } from '@tarojs/components'
+import { useThemeStore } from '@/store/theme-store'
 import './app.scss'
 
 function App({ children }: PropsWithChildren) {
+  const skin = useThemeStore((state) => state.skin)
+  const initTheme = useThemeStore((state) => state.init)
+
   useLaunch(() => {
     if (process.env.TARO_ENV !== 'weapp') return
     const env = process.env.TARO_APP_CLOUDBASE_ENV
@@ -15,7 +19,11 @@ function App({ children }: PropsWithChildren) {
     })
   })
 
-  return <View className='app-theme'>{children}</View>
+  useEffect(() => {
+    initTheme()
+  }, [initTheme])
+
+  return <View className={`app-theme ${skin === 'warm' ? '' : `app-theme-${skin}`}`.trim()}>{children}</View>
 }
 
 export default App

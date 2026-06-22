@@ -8,7 +8,9 @@ export default defineAppConfig({
     'pages/class-form/index',
     'pages/add-child/index',
     'pages/family-sharing/index',
-    'pages/reminder-settings/index'
+    'pages/reminder-settings/index',
+    'pages/theme-settings/index',
+    'pages/data-export/index'
   ],
   window: {
     backgroundTextStyle: 'light',

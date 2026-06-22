@@ -1,0 +1,50 @@
+@import '../../theme/tokens.scss';
+
+.export-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.export-hero-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 18px;
+  color: var(--text-inverse, #{$text-inverse});
+  background: linear-gradient(135deg, var(--primary, #{$primary}), var(--accent, #{$accent}));
+}
+
+.export-title {
+  display: block;
+  color: var(--text-primary, #{$text-primary});
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.export-copy,
+.export-note {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-secondary, #{$text-secondary});
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.export-picker {
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid var(--border, rgba(139, 122, 98, 0.34));
+  border-radius: 24px;
+  color: var(--text-primary, #{$text-primary});
+  background: var(--field-bg, rgba(248, 240, 226, 0.72));
+}
+
+.export-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 18px;
+}

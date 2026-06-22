@@ -13,5 +13,18 @@ export const lessonChangeService = {
 
   revokeLessonChange(changeRecordId: string): Promise<Record<string, never>> {
     return apiClient.post(`/api/lesson-change-records/${changeRecordId}/revoke`)
+  },
+
+  requestLessonLeave(lessonId: string, data: { scheduledDate?: string; scheduledEndDate?: string | null; reason?: string | null }) {
+    return apiClient.post<LessonChangeRecord>(`/api/lessons/${lessonId}/leave`, data as Record<string, unknown>)
+  },
+
+  rescheduleLesson(lessonId: string, data: { scheduledDate: string; scheduledEndDate?: string | null; reason?: string | null; description?: string | null }) {
+    return apiClient.post<LessonChangeRecord>(`/api/lessons/${lessonId}/reschedule`, {
+      newScheduledDate: data.scheduledDate,
+      newScheduledEndDate: data.scheduledEndDate,
+      reason: data.reason,
+      description: data.description
+    })
   }
 }

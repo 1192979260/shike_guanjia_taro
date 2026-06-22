@@ -11,7 +11,7 @@ import { useReminderStore } from '@/store/reminder-store'
 import { useDataSyncStore } from '@/store/data-sync-store'
 import { formatTimeRange, parseLocalDateTime, toTimestamp } from '@/utils/date'
 import { money, percent } from '@/utils/format'
-import { lessonChangeTypeText, parseLessonChangeNote } from '@/utils/lesson-change'
+import { lessonChangeOriginalDate, lessonChangeOriginalEndDate, lessonChangeTypeText, parseLessonChangeNote } from '@/utils/lesson-change'
 import { isLessonActionable, isLessonCheckedIn, lessonChangeStatus, needsLessonBackfill } from '@/utils/lesson-flow'
 import './index.scss'
 
@@ -153,17 +153,23 @@ export default function ClassDetailPage() {
     }
   }
 
-  const undoLessonChange = async (lesson: Lesson) => {
+  const undoLessonChange = async (lesson: Lesson, record?: LessonChangeRecord) => {
     const meta = parseLessonChangeNote(lesson.notes)
     const confirmed = await Taro.showModal({
       title: '撤销课次变更',
-      content: '撤销后，原课次会恢复为待上课状态。',
+      content: '撤销后，课次时间会恢复为原时间。',
       confirmText: '撤销',
       cancelText: '取消'
     })
     if (!confirmed.confirm) return
 
     try {
+      if (record?.id) {
+        await lessonChangeService.revokeLessonChange(record.id)
+        await refresh()
+        Taro.showToast({ title: '已撤销', icon: 'none' })
+        return
+      }
       if (meta?.makeupLessonId) await deleteLesson(meta.makeupLessonId)
       const updated = await updateLesson(lesson.id, {
         scheduledDate: meta?.originalScheduledDate ?? lesson.scheduledDate,
@@ -310,7 +316,7 @@ export default function ClassDetailPage() {
           const linkedLesson = sortedLessons.find((item) => item.id === record.lessonId)
           const typeText = lessonChangeTypeText(linkedLesson?.status ?? 'rescheduled', record.type === 'cancel' || record.type === 'revoke' ? 'reschedule' : record.type)
           const reasonText = record.reason ?? '课次变更'
-          const originalText = changeMetaTimeText(record.originalScheduledDate, record.originalScheduledEndDate)
+          const originalText = changeMetaTimeText(lessonChangeOriginalDate(record), lessonChangeOriginalEndDate(record))
           const newText = record.newScheduledDate ? changeMetaTimeText(record.newScheduledDate, record.newScheduledEndDate) : undefined
 
           return (
@@ -324,7 +330,7 @@ export default function ClassDetailPage() {
                 {newText && <Text className='change-note'>新：{newText}</Text>}
               </View>
               {linkedLesson && !isLessonCheckedIn(linkedLesson) && (
-                <Button className='undo-change-button' onClick={() => undoLessonChange(linkedLesson)}>撤销</Button>
+                <Button className='undo-change-button' onClick={() => undoLessonChange(linkedLesson, record)}>撤销</Button>
               )}
             </View>
           )

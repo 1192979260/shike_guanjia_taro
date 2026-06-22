@@ -31,7 +31,7 @@ export const isLessonRescheduled = (lesson: Lesson): boolean =>
   lessonChangeStatus(lesson) === 'rescheduled'
 
 export const isLessonActionable = (lesson: Lesson): boolean =>
-  !isLessonCheckedIn(lesson) && !isLessonCancelled(lesson) && !isLessonOnLeave(lesson)
+  !isLessonCheckedIn(lesson) && !isLessonCancelled(lesson) && !isLessonOnLeave(lesson) && !isLessonRescheduled(lesson)
 
 export const needsLessonBackfill = (lesson: Lesson, now = Date.now()): boolean => {
   if (!isLessonActionable(lesson)) return false
