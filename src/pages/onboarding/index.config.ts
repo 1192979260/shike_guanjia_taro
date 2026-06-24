@@ -1,3 +1,4 @@
 export default definePageConfig({
-  navigationBarTitleText: '开始使用'
+  navigationBarTitleText: '开始使用',
+  navigationStyle: 'custom'
 })

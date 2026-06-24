@@ -37,6 +37,6 @@ export const themeSkinLabel = (skin: ThemeSkin): string => {
 }
 
 export const relationLabel = (relation: 'mother' | 'father'): string =>
-  relation === 'father' ? '爸爸' : '宝妈'
+  relation === 'father' ? '爸爸' : '妈妈'
 
 export const firstLetter = (name: string): string => name.trim().slice(0, 1) || '宝'

@@ -1,5 +1,5 @@
 import { apiClient, hasString, isObject, setAuthToken, validateObject } from './api-client'
-import type { AuthPayload, Family, FamilyMember, FamilyRelation, User } from '@/models'
+import type { AuthPayload, Family, FamilyMember, FamilyRelation, RegisterContext, User } from '@/models'
 import { clearSession, saveSession } from '@/utils/storage'
 
 const isUser = (value: unknown): value is User =>
@@ -11,7 +11,17 @@ const isFamily = (value: unknown): value is Family =>
 const isAuthPayload = (value: unknown): value is AuthPayload =>
   isObject(value) && hasString(value, 'token') && isUser(value.user) && isFamily(value.family)
 
+const isFamilyRelation = (value: unknown): value is FamilyRelation =>
+  value === 'mother' || value === 'father'
+
+const isRegisterContext = (value: unknown): value is RegisterContext =>
+  isObject(value) &&
+  hasString(value, 'phone') &&
+  typeof value.invited === 'boolean' &&
+  (value.invited ? isFamilyRelation(value.relation) : value.relation === undefined || isFamilyRelation(value.relation))
+
 const validateAuthPayload = validateObject<AuthPayload>('登录', isAuthPayload)
+const validateRegisterContext = validateObject<RegisterContext>('注册上下文', isRegisterContext)
 const storePayload = (payload: AuthPayload): User => {
   setAuthToken(payload.token)
   saveSession(payload.user.phone, payload.token, payload.family.id)
@@ -19,10 +29,14 @@ const storePayload = (payload: AuthPayload): User => {
 }
 
 export const authService = {
-  async register(phone: string, password: string): Promise<AuthPayload> {
-    const payload = await apiClient.post<AuthPayload>('/api/auth/register', { phone, password }, validateAuthPayload)
+  async register(phone: string, password: string, relation: FamilyRelation = 'mother'): Promise<AuthPayload> {
+    const payload = await apiClient.post<AuthPayload>('/api/auth/register', { phone, password, relation }, validateAuthPayload)
     storePayload(payload)
     return payload
+  },
+
+  getRegisterContext(phone: string): Promise<RegisterContext> {
+    return apiClient.get('/api/auth/register-context', { phone }, validateRegisterContext)
   },
 
   async login(phone: string, password: string): Promise<AuthPayload> {

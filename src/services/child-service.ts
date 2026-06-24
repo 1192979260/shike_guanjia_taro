@@ -1,8 +1,8 @@
 import { apiClient } from './api-client'
-import type { Child, TrainingClass } from '@/models'
+import type { Child, ChildColor, ChildGender, TrainingClass } from '@/models'
 
 export const childService = {
-  createChild(data: { name: string; age?: number | null; avatarUrl?: string | null }): Promise<Child> {
+  createChild(data: { name: string; gender?: ChildGender | null; color?: ChildColor | null; age?: number | null; avatarUrl?: string | null }): Promise<Child> {
     return apiClient.post('/api/children', data)
   },
 
@@ -18,7 +18,7 @@ export const childService = {
     return apiClient.get(`/api/children/${childId}/classes`)
   },
 
-  updateChild(childId: string, data: { name?: string; age?: number | null; avatarUrl?: string | null }): Promise<Child> {
+  updateChild(childId: string, data: { name?: string; gender?: ChildGender | null; color?: ChildColor | null; age?: number | null; avatarUrl?: string | null }): Promise<Child> {
     return apiClient.patch(`/api/children/${childId}`, data)
   },
 

@@ -13,24 +13,33 @@ export function PageShell({
   subtitle,
   actions,
   style,
+  className = '',
+  titlePrefix,
   customNavbar,
-  subtitleProminent
-}: PropsWithChildren<{ title?: string; subtitle?: string; actions?: React.ReactNode; style?: React.CSSProperties; customNavbar?: boolean; subtitleProminent?: boolean }>) {
+  subtitleProminent,
+  onBack
+}: PropsWithChildren<{ title?: string; subtitle?: string; actions?: React.ReactNode; style?: React.CSSProperties; className?: string; titlePrefix?: React.ReactNode; customNavbar?: boolean; subtitleProminent?: boolean; onBack?: () => void }>) {
   const customNavTop = useCustomNavTop()
-  const shellStyle = customNavbar ? { paddingTop: `${customNavTop + 22}px`, ...style } : style
+  const shellStyle = customNavbar
+    ? { '--custom-nav-top': `${customNavTop}px`, '--custom-nav-top-negative': `-${customNavTop}px`, paddingTop: `${customNavTop + 22}px`, ...style } as React.CSSProperties
+    : style
+  const handleBack = onBack ?? (() => Taro.navigateBack())
 
   return (
-    <View className='page-shell' style={shellStyle}>
+    <View className={`page-shell ${className}`.trim()} style={shellStyle}>
       {(title || subtitle || actions) && (
         <View className={`page-header ${customNavbar ? 'page-header-custom' : ''} ${subtitleProminent ? 'page-header-kicker' : ''}`}>
           {customNavbar && (
-            <View className='page-back-button' onClick={() => Taro.navigateBack()}>
+            <View className='page-back-button' onClick={handleBack}>
               <Icon name='arrow-left' size={24} />
             </View>
           )}
-          <View>
-            {title && <Text className={`page-title ${subtitleProminent ? 'page-title-kicker' : ''}`}>{title}</Text>}
-            {subtitle && <Text className={`page-subtitle ${subtitleProminent ? 'page-subtitle-prominent' : ''}`}>{subtitle}</Text>}
+          <View className={`page-heading ${titlePrefix ? 'page-heading-with-prefix' : ''}`}>
+            {titlePrefix}
+            <View>
+              {title && <Text className={`page-title ${subtitleProminent ? 'page-title-kicker' : ''}`}>{title}</Text>}
+              {subtitle && <Text className={`page-subtitle ${subtitleProminent ? 'page-subtitle-prominent' : ''}`}>{subtitle}</Text>}
+            </View>
           </View>
           {actions}
         </View>
@@ -43,9 +52,10 @@ export function PageShell({
 export function StickerCard({
   children,
   className = '',
+  style,
   onClick
-}: PropsWithChildren<{ className?: string; onClick?: () => void }>) {
-  return <View className={`sticker-card ${className}`} onClick={onClick}>{children}</View>
+}: PropsWithChildren<{ className?: string; style?: React.CSSProperties; onClick?: () => void }>) {
+  return <View className={`sticker-card ${className}`} style={style} onClick={onClick}>{children}</View>
 }
 
 export function SectionTitle({ title, note }: { title: string; note?: string }) {
@@ -66,6 +76,15 @@ export function SoftChip({ label, active, onClick }: { label: string; active?: b
   return (
     <View className={`soft-chip ${active ? 'soft-chip-active' : ''}`} onClick={onClick}>
       {label}
+    </View>
+  )
+}
+
+export function RouteLoading({ text = '正在加载' }: { text?: string }) {
+  return (
+    <View className='route-loading'>
+      <View className='route-loading-spinner' />
+      <Text className='route-loading-text'>{text}</Text>
     </View>
   )
 }
@@ -142,5 +161,5 @@ export function FieldLabel({ label }: { label: string }) {
 }
 
 export { Icon }
-export { useCustomNavTop } from './custom-nav'
+export { useCustomNavClearance, useCustomNavTop } from './custom-nav'
 export { DatePickerModal, TimePickerModal } from './schedule-pickers'

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { defaultReminderSettings } from '@/models'
 import { lessonStatusText, percent } from '@/utils/format'
-import { hasCompletedOnboardingData, shouldOpenHomePage } from '@/utils/onboarding'
+import { hasCompletedOnboardingData, routeAfterLoginUrl, shouldOpenHomePage } from '@/utils/onboarding'
 import { cacheReminderSettings, cachedReminderSettings, clearSession, saveSession, storageKeys } from '@/utils/storage'
 
 const storage = new Map<string, unknown>()
@@ -52,9 +52,13 @@ describe('onboarding helpers', () => {
     expect(hasCompletedOnboardingData(1, 1)).toBe(true)
   })
 
-  it('opens home page when onboarding is done or setup data already exists', () => {
-    expect(shouldOpenHomePage(false, 1, 1)).toBe(true)
-    expect(shouldOpenHomePage(true, 0, 0)).toBe(true)
-    expect(shouldOpenHomePage(false, 1, 0)).toBe(false)
+  it('opens home page only after a child exists', () => {
+    expect(shouldOpenHomePage(1)).toBe(true)
+    expect(shouldOpenHomePage(0)).toBe(false)
+  })
+
+  it('routes newly logged-in users without children to add child', () => {
+    expect(routeAfterLoginUrl(0)).toBe('/pages/add-child/index?from=login')
+    expect(routeAfterLoginUrl(1)).toBe('/pages/home/index')
   })
 })

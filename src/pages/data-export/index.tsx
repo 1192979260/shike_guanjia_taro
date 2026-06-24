@@ -18,7 +18,7 @@ export default function DataExportPage() {
   const [isExporting, setIsExporting] = useState(false)
   const [error, setError] = useState<string>()
 
-  const filename = useMemo(() => `课时管家-费用导出-${startDate}-至-${endDate}.csv`, [endDate, startDate])
+  const filename = useMemo(() => `童课管家-费用导出-${startDate}-至-${endDate}.csv`, [endDate, startDate])
 
   const submit = async () => {
     if (startDate > endDate) {

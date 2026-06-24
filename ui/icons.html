@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Lesson Butler - Select Icon</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <style>
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+                vertical-align: middle;
+            }
+            .icon-fill {
+                font-variation-settings: 'FILL' 1;
+            }
+            .modal-enter {
+                animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            }
+            @keyframes modalPop {
+                0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+                100% { opacity: 1; transform: scale(1) translateY(0); }
+            }
+            .scrim-fade {
+                animation: fadeIn 0.2s ease-out;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            .bouncy-tap:active {
+                transform: scale(0.95);
+            }
+        </style>
+    <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "primary": "#9d3f51",
+                            "on-primary": "#ffffff",
+                            "outline-variant": "#dbc0c2",
+                            "surface-dim": "#dfd8d9",
+                            "primary-fixed": "#ffd9dd",
+                            "on-error-container": "#93000a",
+                            "success-green": "#4CD964",
+                            "tertiary-fixed-dim": "#feb2be",
+                            "tertiary-fixed": "#ffd9de",
+                            "surface-container-high": "#ede7e8",
+                            "on-secondary": "#ffffff",
+                            "surface-variant": "#e7e1e2",
+                            "surface": "#fff8f9",
+                            "on-surface-variant": "#554244",
+                            "on-primary-fixed": "#400012",
+                            "inverse-on-surface": "#f6eff0",
+                            "text-muted": "#8E7F7F",
+                            "tertiary-container": "#e39ba7",
+                            "surface-container": "#f3eced",
+                            "surface-bright": "#fff8f9",
+                            "inverse-surface": "#323031",
+                            "on-tertiary-fixed": "#370b17",
+                            "tertiary": "#884d58",
+                            "warning-orange": "#FF9500",
+                            "error": "#ba1a1a",
+                            "secondary-container": "#fdc39b",
+                            "on-secondary-fixed-variant": "#653d1f",
+                            "on-background": "#1d1b1c",
+                            "text-main": "#4A3F3F",
+                            "on-secondary-fixed": "#301400",
+                            "secondary-fixed-dim": "#f4ba93",
+                            "secondary": "#805434",
+                            "on-tertiary-fixed-variant": "#6d3641",
+                            "on-primary-container": "#782235",
+                            "primary-fixed-dim": "#ffb2bc",
+                            "on-primary-fixed-variant": "#7e273a",
+                            "primary-container": "#ff8c9e",
+                            "surface-container-low": "#f9f2f3",
+                            "on-error": "#ffffff",
+                            "error-container": "#ffdad6",
+                            "secondary-fixed": "#ffdcc5",
+                            "on-secondary-container": "#794e2e",
+                            "on-tertiary-container": "#67313c",
+                            "surface-container-lowest": "#ffffff",
+                            "on-tertiary": "#ffffff",
+                            "surface-tint": "#9d3f51",
+                            "surface-container-highest": "#e7e1e2",
+                            "on-surface": "#1d1b1c",
+                            "outline": "#887274",
+                            "background": "#fff8f9",
+                            "inverse-primary": "#ffb2bc",
+                            "danger-red": "#FF3B30"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "2xl": "1.25rem",
+                            "3xl": "2rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "base": "4px",
+                            "xl": "32px",
+                            "sm": "12px",
+                            "lg": "24px",
+                            "md": "16px",
+                            "gutter": "12px",
+                            "container-margin": "20px",
+                            "xs": "8px"
+                        },
+                        "fontFamily": {
+                            "body-md": ["Be Vietnam Pro"],
+                            "label-md": ["Be Vietnam Pro"],
+                            "headline-lg": ["Plus Jakarta Sans"],
+                            "label-lg": ["Be Vietnam Pro"],
+                            "headline-sm": ["Plus Jakarta Sans"],
+                            "display-lg": ["Plus Jakarta Sans"],
+                            "headline-md": ["Plus Jakarta Sans"],
+                            "headline-lg-mobile": ["Plus Jakarta Sans"],
+                            "body-lg": ["Be Vietnam Pro"]
+                        },
+                        "fontSize": {
+                            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                            "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                            "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                            "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                            "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                            "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                        }
+                    },
+                },
+            }
+        </script>
+    </head>
+    <body class="bg-background font-body-md text-on-surface antialiased">
+    <!-- Parent View Placeholder (The Context) -->
+    <div class="min-h-screen flex flex-col">
+    <header class="w-full top-0 sticky flex items-center justify-between px-container-margin py-md bg-background z-10">
+    <div class="flex items-center gap-3">
+    <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+    <img class="w-full h-full object-cover" data-alt="A warm, soft-focus profile portrait of a young child with a playful smile, styled like a watercolor illustration with gentle pastel colors on a warm white background. The aesthetic is tactile and organic, avoiding sharp digital edges to create a nurturing, sticker-book feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClgHVKtxIO6gsAIUFlPJSiS8h1VSyXxO7STEWeTRo3A_lTVi8z-N__2lWx3h9ZPFbvcukrf_rdZv_TMi47Er8KU1kU65sR2p-g8pgh1KG0utSJcszZVWTPW7UlVhFFaQZ2NaxrFcvqKKaktyyZd8wtvW2GquUXxNKhMArNO0XcON7FkngrpXx0tzMh_TLS3nyg0UJz3bxYIGGq1kCgWWVJT3Lyxt9IYzu92wXW6Y4kNZaIj0ZYcmfCv2-mm-8l8TFvGuGelhSt10nU">
+    </div>
+    <h1 class="font-display-lg text-headline-lg-mobile text-primary tracking-tight">Lesson Butler</h1>
+    </div>
+    <button class="material-symbols-outlined text-primary text-[28px] p-2 hover:bg-surface-container-high rounded-full transition-colors">calendar_month</button>
+    </header>
+    <main class="flex-1 p-container-margin">
+    <!-- Behind-modal content simulated -->
+    <div class="bg-surface-container-lowest rounded-3xl p-lg shadow-[0_4px_20px_rgba(255,140,158,0.12)] border border-outline-variant/30">
+    <div class="flex items-center justify-between mb-lg">
+    <h2 class="font-headline-md text-on-surface">Lele's Schedule</h2>
+    <span class="bg-secondary-fixed text-on-secondary-fixed text-label-md px-3 py-1 rounded-full">3 Classes Remaining</span>
+    </div>
+    <div class="space-y-md">
+    <div class="h-32 bg-surface-container rounded-2xl animate-pulse"></div>
+    <div class="h-32 bg-surface-container rounded-2xl animate-pulse"></div>
+    </div>
+    </div>
+    </main>
+    <!-- Bottom Nav -->
+    <nav class="fixed bottom-0 w-full z-40 rounded-t-3xl bg-surface-container-lowest shadow-[0_-4px_20px_rgba(255,140,158,0.12)] flex justify-around items-center h-20 px-xs pb-safe">
+    <div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors px-4 py-1">
+    <span class="material-symbols-outlined">home</span>
+    <span class="font-label-md text-label-md">Home</span>
+    </div>
+    <div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors px-4 py-1">
+    <span class="material-symbols-outlined">calendar_today</span>
+    <span class="font-label-md text-label-md">Schedule</span>
+    </div>
+    <div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors px-4 py-1">
+    <span class="material-symbols-outlined">local_library</span>
+    <span class="font-label-md text-label-md">Classes</span>
+    </div>
+    <div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors px-4 py-1">
+    <span class="material-symbols-outlined">leaderboard</span>
+    <span class="font-label-md text-label-md">Stats</span>
+    </div>
+    <div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors px-4 py-1">
+    <span class="material-symbols-outlined">person</span>
+    <span class="font-label-md text-label-md">Me</span>
+    </div>
+    </nav>
+    </div>
+    <!-- Modal Scrim -->
+    <div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-[2px] z-[60] flex items-center justify-center p-md scrim-fade" id="modal-scrim">
+    <!-- Modal Popup -->
+    <div class="modal-enter w-full max-w-md bg-surface-container-lowest rounded-3xl shadow-[0_20px_50px_rgba(157,63,81,0.15)] overflow-hidden flex flex-col max-h-[751px]">
+    <!-- Header -->
+    <div class="px-lg pt-lg pb-md flex items-center justify-between border-b border-surface-variant/50">
+    <h3 class="font-headline-sm text-on-surface">选择课程图标</h3>
+    <button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-colors" onclick="document.getElementById('modal-scrim').style.display='none'">close</button>
+    </div>
+    <!-- Content Grid -->
+    <div class="flex-1 overflow-y-auto px-lg py-md">
+    <div class="grid grid-cols-4 gap-gutter">
+    <!-- Icon Item 1: Art -->
+    <button class="flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-primary-fixed/30 transition-all bouncy-tap group">
+    <div class="w-14 h-14 rounded-full bg-[#FFE8EC] flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+    <span class="material-symbols-outlined text-[28px]">palette</span>
+    </div>
+    <span class="font-label-md text-on-surface-variant">艺术</span>
+    </button>
+    <!-- Icon Item 2: Music (SELECTED) -->
+    <button class="flex flex-col items-center gap-2 p-2 rounded-2xl bg-primary-fixed/20 ring-2 ring-primary transition-all bouncy-tap group relative">
+    <div class="w-14 h-14 rounded-full bg-[#E8F1FF] flex items-center justify-center text-[#2196F3] group-hover:scale-110 transition-transform">
+    <span class="material-symbols-outlined text-[28px] icon-fill">music_note</span>
+    </div>
+    <span class="font-label-md text-primary font-bold">音乐</span>
+    <div class="absolute top-1 right-1 w-6 h-6 bg-primary rounded-full border-2 border-white flex items-center justify-center">
+    <span class="material-symbols-outlined text-white text-[14px]">check</span>
+    </div>
+    </button>
+    <!-- Icon Item 3: Dance -->
+    <button class="flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-primary-fixed/30 transition-all bouncy-tap group">
+    <div class="w-14 h-14 rounded-full bg-[#F5E8FF] flex items-center justify-center text-[#9C27B0] group-hover:scale-110 transition-transform">
+    <span class="material-symbols-outlined text-[28px]">steps</span>
+    </div>
+    <span class="font-label-md text-on-surface-variant">舞蹈</span>
+    </button>
+    <!-- Icon Item 4: Coding -->
+    <button class="flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-primary-fixed/30 transition-all bouncy-tap group">
+    <div class="w-14 h-14 rounded-full bg-[#E8FFF2] flex items-center justify-center text-[#4CAF50] group-hover:scale-110 transition-transform">
+    <span class="material-symbols-outlined text-[28px]">smart_toy</span>
+    </div>
+    <span class="font-label-md text-on-surface-variant">编程</span>
+    </button>
+    <!-- Icon Item 5: Sports -->
+    <button class="flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-primary-fixed/30 transition-all bouncy-tap group">
+    <div class="w-14 h-14 rounded-full bg-[#FFF5E8] flex items-center justify-center text-[#FF9800] group-hover:scale-110 transition-transform">
+    <span class="material-symbols-outlined text-[28px]">sports_soccer</span>
+    </div>
+    <span class="font-label-md text-on-surface-variant">体育</span>
+    </button>
+    <!-- Icon Item 6: Swimming -->
+    <button class="flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-primary-fixed/30 transition-all bouncy-tap group">
+    <div class="w-14 h-14 rounded-full bg-[#E8FBFF] flex items-center justify-center text-[#00BCD4] group-hover:scale-110 transition-transform">
+    <span class="material-symbols-outlined text-[28px]">waves</span>
+    </div>
+    <span class="font-label-md text-on-surface-variant">游泳</span>
+    </button>
+    <!-- Icon Item 7: Language -->
+    <button class="flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-primary-fixed/30 transition-all bouncy-tap group">
+    <div class="w-14 h-14 rounded-full bg-[#FFFCE8] flex items-center justify-center text-[#BCAD00] group-hover:scale-110 transition-transform">
+    <span class="material-symbols-outlined text-[28px]">translate</span>
+    </div>
+    <span class="font-label-md text-on-surface-variant">英语</span>
+    </button>
+    <!-- Icon Item 8: Math -->
+    <button class="flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-primary-fixed/30 transition-all bouncy-tap group">
+    <div class="w-14 h-14 rounded-full bg-[#FCE8FF] flex items-center justify-center text-[#E91E63] group-hover:scale-110 transition-transform">
+    <span class="material-symbols-outlined text-[28px]">calculate</span>
+    </div>
+    <span class="font-label-md text-on-surface-variant">数学</span>
+    </button>
+    <!-- Icon Item 9: Martial Arts -->
+    <button class="flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-primary-fixed/30 transition-all bouncy-tap group">
+    <div class="w-14 h-14 rounded-full bg-[#F1F1F1] flex items-center justify-center text-[#333333] group-hover:scale-110 transition-transform">
+    <span class="material-symbols-outlined text-[28px]">personal_injury</span>
+    </div>
+    <span class="font-label-md text-on-surface-variant">武术</span>
+    </button>
+    <!-- Icon Item 10: Lego -->
+    <button class="flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-primary-fixed/30 transition-all bouncy-tap group">
+    <div class="w-14 h-14 rounded-full bg-[#FFEBE8] flex items-center justify-center text-[#F44336] group-hover:scale-110 transition-transform">
+    <span class="material-symbols-outlined text-[28px]">grid_view</span>
+    </div>
+    <span class="font-label-md text-on-surface-variant">乐高</span>
+    </button>
+    <!-- Icon Item 11: Drama -->
+    <button class="flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-primary-fixed/30 transition-all bouncy-tap group">
+    <div class="w-14 h-14 rounded-full bg-[#E8E9FF] flex items-center justify-center text-[#3F51B5] group-hover:scale-110 transition-transform">
+    <span class="material-symbols-outlined text-[28px]">masks</span>
+    </div>
+    <span class="font-label-md text-on-surface-variant">戏剧</span>
+    </button>
+    <!-- Icon Item 12: Science -->
+    <button class="flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-primary-fixed/30 transition-all bouncy-tap group">
+    <div class="w-14 h-14 rounded-full bg-[#EAFFE8] flex items-center justify-center text-[#2E7D32] group-hover:scale-110 transition-transform">
+    <span class="material-symbols-outlined text-[28px]">science</span>
+    </div>
+    <span class="font-label-md text-on-surface-variant">科学</span>
+    </button>
+    <!-- Icon Item 13: Go -->
+    <button class="flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-primary-fixed/30 transition-all bouncy-tap group">
+    <div class="w-14 h-14 rounded-full bg-[#F5F5F5] flex items-center justify-center text-[#424242] group-hover:scale-110 transition-transform">
+    <span class="material-symbols-outlined text-[28px]">join_inner</span>
+    </div>
+    <span class="font-label-md text-on-surface-variant">围棋</span>
+    </button>
+    <!-- Icon Item 14: Chess -->
+    <button class="flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-primary-fixed/30 transition-all bouncy-tap group">
+    <div class="w-14 h-14 rounded-full bg-[#FFF9E8] flex items-center justify-center text-[#795548] group-hover:scale-110 transition-transform">
+    <span class="material-symbols-outlined text-[28px]">chess</span>
+    </div>
+    <span class="font-label-md text-on-surface-variant">象棋</span>
+    </button>
+    <!-- Icon Item 15: Writing -->
+    <button class="flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-primary-fixed/30 transition-all bouncy-tap group">
+    <div class="w-14 h-14 rounded-full bg-[#E8F9FF] flex items-center justify-center text-[#0288D1] group-hover:scale-110 transition-transform">
+    <span class="material-symbols-outlined text-[28px]">edit_note</span>
+    </div>
+    <span class="font-label-md text-on-surface-variant">写作</span>
+    </button>
+    <!-- Icon Item 16: Reading -->
+    <button class="flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-primary-fixed/30 transition-all bouncy-tap group">
+    <div class="w-14 h-14 rounded-full bg-[#FFF0F5] flex items-center justify-center text-[#D81B60] group-hover:scale-110 transition-transform">
+    <span class="material-symbols-outlined text-[28px]">auto_stories</span>
+    </div>
+    <span class="font-label-md text-on-surface-variant">阅读</span>
+    </button>
+    </div>
+    </div>
+    <!-- Footer Buttons -->
+    <div class="p-lg bg-surface-container-low flex flex-col gap-3">
+    <button class="w-full h-12 bg-primary text-on-primary font-label-lg text-label-lg rounded-full shadow-lg active:scale-95 transition-all" onclick="document.getElementById('modal-scrim').style.display='none'">
+                        确认选择
+                    </button>
+    <button class="w-full h-12 bg-transparent text-primary font-label-lg text-label-lg rounded-full border border-primary/20 hover:bg-primary/5 active:scale-95 transition-all" onclick="document.getElementById('modal-scrim').style.display='none'">
+                        取消
+                    </button>
+    </div>
+    </div>
+    </div>
+    <!-- Micro-interaction script -->
+    <script>
+            document.querySelectorAll('.grid button').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove selected state from all
+                    document.querySelectorAll('.grid button').forEach(b => {
+                        b.classList.remove('ring-2', 'ring-primary', 'bg-primary-fixed/20');
+                        b.querySelector('span:last-child').classList.remove('text-primary', 'font-bold');
+                        b.querySelector('span:last-child').classList.add('text-on-surface-variant');
+                        const check = b.querySelector('.absolute');
+                        if (check) check.remove();
+                    });
+    
+                    // Add selected state to this one
+                    this.classList.add('ring-2', 'ring-primary', 'bg-primary-fixed/20');
+                    const label = this.querySelector('span:last-child');
+                    label.classList.remove('text-on-surface-variant');
+                    label.classList.add('text-primary', 'font-bold');
+    
+                    const checkMark = document.createElement('div');
+                    checkMark.className = 'absolute top-1 right-1 w-6 h-6 bg-primary rounded-full border-2 border-white flex items-center justify-center';
+                    checkMark.innerHTML = '<span class="material-symbols-outlined text-white text-[14px]">check</span>';
+                    this.appendChild(checkMark);
+                });
+            });
+        </script>
+    </body></html>

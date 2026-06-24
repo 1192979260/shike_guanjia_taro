@@ -16,7 +16,7 @@ interface LessonState {
   upcomingLessons: Lesson[]
   isLoading: boolean
   error?: string
-  loadLessons: (params?: { classId?: string; startFrom?: Date; endAt?: Date }) => Promise<void>
+  loadLessons: (params?: { classId?: string; childId?: string; startFrom?: Date; endAt?: Date }) => Promise<void>
   loadHomeLessons: () => Promise<void>
   loadTodayLessons: () => Promise<void>
   loadUpcomingLessons: (days?: number, childId?: string, classId?: string) => Promise<void>
@@ -61,7 +61,7 @@ export const useLessonStore = create<LessonState>((set, get) => ({
       } else {
         const start = params.startFrom ?? startOfToday()
         const end = params.endAt ?? endOfDay(addDays(start, 30))
-        const lessons = await lessonService.getLessonsInRange({ start: toIso(start), end: toIso(end) })
+        const lessons = await lessonService.getLessonsInRange({ start: toIso(start), end: toIso(end), childId: params.childId })
         const sorted = sortLessons(lessons)
         set({ lessons: sorted, ...rederive(sorted), isLoading: false })
       }

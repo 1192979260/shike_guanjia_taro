@@ -10,6 +10,7 @@ import { useLessonStore } from '@/store/lesson-store'
 import { useReminderStore } from '@/store/reminder-store'
 import { useDataSyncStore } from '@/store/data-sync-store'
 import { formatTimeRange, parseLocalDateTime, toTimestamp } from '@/utils/date'
+import { classIconName } from '@/utils/class-icons'
 import { money, percent } from '@/utils/format'
 import { lessonChangeOriginalDate, lessonChangeOriginalEndDate, lessonChangeTypeText, parseLessonChangeNote } from '@/utils/lesson-change'
 import { isLessonActionable, isLessonCheckedIn, lessonChangeStatus, needsLessonBackfill } from '@/utils/lesson-flow'
@@ -190,7 +191,6 @@ export default function ClassDetailPage() {
 
   const usedPercent = percent(cls.usedHours, cls.totalHours)
   const perLessonValue = cls.totalHours > 0 ? cls.totalFee / cls.totalHours : 0
-  const locationText = cls.institutionName || '暂无上课地点'
   const requestedLesson = lessonId ? scheduledLessons.find((lesson) => lesson.id === lessonId) : undefined
   const shouldWaitForRequestedLesson = Boolean(lessonId) && !requestedLesson && (isLessonLoading || classLessons.length === 0)
   const primaryLesson = shouldWaitForRequestedLesson
@@ -232,7 +232,7 @@ export default function ClassDetailPage() {
         </View>
         <Text className='detail-title'>{cls.courseName}</Text>
         <View className='more-button'>
-          <Icon name='ellipsis' size={20} className='detail-icon detail-icon-more' />
+          <Icon name='calendar-days' size={20} className='detail-icon detail-icon-more' />
         </View>
       </View>
 
@@ -243,7 +243,7 @@ export default function ClassDetailPage() {
       <View className='progress-card'>
         <View className='progress-head'>
           <View className='progress-icon'>
-            <Icon name='book-open' size={22} className='detail-icon detail-icon-palette' />
+            <Icon name={classIconName(cls.icon)} size={22} className='detail-icon detail-icon-palette' />
           </View>
           <View className='progress-copy'>
             <Text className='progress-label'>课时进度</Text>
@@ -264,7 +264,7 @@ export default function ClassDetailPage() {
       <View className='info-card next-card'>
         <View className='info-row'>
           <View className='info-icon'>
-            <Icon name='calendar-days' size={22} className='detail-icon detail-icon-calendar' />
+            <Icon name='calendar-check' size={22} className='detail-icon detail-icon-calendar' />
           </View>
           <View className='info-copy'>
             <Text className='info-title'>{isPrimaryLessonOverdue ? '待补打卡课次' : '下次上课时间'}</Text>
@@ -275,19 +275,6 @@ export default function ClassDetailPage() {
               提醒我
             </Button>
           )}
-        </View>
-      </View>
-
-      <View className='info-card location-card'>
-        <View className='info-row'>
-          <View className='info-icon'>
-            <Icon name='map-pin' size={22} className='detail-icon detail-icon-pin' />
-          </View>
-          <View className='info-copy'>
-            <Text className='info-title'>上课地点</Text>
-            <Text className='info-value'>{locationText}</Text>
-          </View>
-          <Button className='map-button' onClick={() => Taro.showToast({ title: locationText, icon: 'none' })}>在地图中查看</Button>
         </View>
       </View>
 
@@ -335,10 +322,10 @@ export default function ClassDetailPage() {
       <View className='bottom-actions'>
         <Button className='secondary-bottom-button' onClick={() => Taro.navigateTo({ url: `/pages/lesson-change/index?classId=${cls.id}${primaryLesson ? `&lessonId=${primaryLesson.id}` : ''}` })}>
           <Icon name='calendar-days' size={18} className='detail-icon detail-icon-calendar-small' />
-          <Text>课次变更</Text>
+          <Text>调课</Text>
         </Button>
         <Button className='primary-bottom-button' onClick={handleCheckin}>
-          <Icon name='check-check' size={18} className='detail-icon detail-icon-check' />
+          <Icon name='badge-check' size={18} className='detail-icon detail-icon-check' />
           <Text>{isPrimaryLessonOverdue ? '去补打卡' : '上课打卡'}</Text>
         </Button>
       </View>

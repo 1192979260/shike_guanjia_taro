@@ -28,6 +28,7 @@ export interface ClassPayload {
   institutionName: string
   className: string
   courseName: string
+  icon?: string | null
   teacherName?: string | null
   teacherPhone?: string | null
   totalHours: number

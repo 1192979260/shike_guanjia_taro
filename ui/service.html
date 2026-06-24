@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#fdc39b",
+                    "surface-container-low": "#f9f2f3",
+                    "warning-orange": "#FF9500",
+                    "tertiary-container": "#e39ba7",
+                    "on-primary-container": "#782235",
+                    "text-muted": "#8E7F7F",
+                    "outline": "#887274",
+                    "background": "#fff8f9",
+                    "on-secondary-fixed-variant": "#653d1f",
+                    "surface-dim": "#dfd8d9",
+                    "primary-fixed-dim": "#ffb2bc",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#ffd9de",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#f3eced",
+                    "tertiary": "#884d58",
+                    "on-error-container": "#93000a",
+                    "primary": "#9d3f51",
+                    "on-surface": "#1d1b1c",
+                    "surface": "#fff8f9",
+                    "on-secondary-fixed": "#301400",
+                    "secondary": "#805434",
+                    "on-tertiary-container": "#67313c",
+                    "secondary-fixed": "#ffdcc5",
+                    "success-green": "#4CD964",
+                    "surface-container-highest": "#e7e1e2",
+                    "on-tertiary-fixed": "#370b17",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "primary-container": "#ff8c9e",
+                    "surface-variant": "#e7e1e2",
+                    "danger-red": "#FF3B30",
+                    "surface-bright": "#fff8f9",
+                    "on-secondary-container": "#794e2e",
+                    "tertiary-fixed-dim": "#feb2be",
+                    "surface-container-high": "#ede7e8",
+                    "inverse-on-surface": "#f6eff0",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#9d3f51",
+                    "on-primary-fixed": "#400012",
+                    "inverse-surface": "#323031",
+                    "on-tertiary-fixed-variant": "#6d3641",
+                    "outline-variant": "#dbc0c2",
+                    "inverse-primary": "#ffb2bc",
+                    "text-main": "#4A3F3F",
+                    "secondary-fixed-dim": "#f4ba93",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#554244",
+                    "on-primary-fixed-variant": "#7e273a",
+                    "on-background": "#1d1b1c",
+                    "primary-fixed": "#ffd9dd",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-margin": "20px",
+                    "lg": "24px",
+                    "sm": "12px",
+                    "base": "4px",
+                    "xl": "32px",
+                    "gutter": "12px",
+                    "xs": "8px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "label-lg": ["Be Vietnam Pro"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "label-md": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fff8f9;
+            color: #1d1b1c;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .legal-card {
+            box-shadow: 0 4px 20px rgba(255, 140, 158, 0.12);
+        }
+        .scroll-indicator {
+            background: linear-gradient(to bottom, rgba(255, 248, 249, 1) 0%, rgba(255, 248, 249, 0) 100%);
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f9f2f3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffb2bc;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-background flex items-center justify-between px-container-margin py-md">
+<div class="flex items-center gap-md">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-high active:scale-95 transition-transform text-primary" onclick="history.back()">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md-mobile text-primary">用户服务协议</h1>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="flex-1 px-container-margin py-lg pb-xl max-w-4xl mx-auto w-full">
+<!-- Header Section -->
+<div class="mb-xl text-center">
+<div class="inline-block p-4 rounded-full bg-primary-container/10 mb-md">
+<span class="material-symbols-outlined text-primary text-[40px]" style="font-variation-settings: 'FILL' 0;">description</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-xs">Lesson Butler</h2>
+<p class="text-on-surface-variant font-label-md text-label-md">最后更新日期：2023年10月24日</p>
+</div>
+<!-- Document Card -->
+<div class="legal-card bg-surface-container-lowest rounded-xl p-md md:p-lg border border-outline-variant/30 relative overflow-hidden">
+<!-- Atmospheric decoration -->
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-primary-container opacity-10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-12 -left-12 w-32 h-32 bg-secondary-container opacity-10 rounded-full blur-3xl"></div>
+<div class="relative z-10 space-y-lg text-text-main leading-relaxed">
+<section>
+<p class="mb-md font-body-lg text-body-lg">欢迎使用 Lesson Butler（以下简称“本软件”）。在本软件注册及使用过程中，请您务必审慎阅读并充分理解本《用户服务协议》的各条款内容。</p>
+</section>
+<section class="space-y-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary flex items-center gap-xs">
+<span class="w-2 h-6 bg-primary rounded-full"></span>
+                        1. 账号注册与安全
+                    </h3>
+<div class="pl-md space-y-xs font-body-md text-body-md text-on-surface-variant">
+<p>1.1 用户在使用本软件前，需提供真实、准确、完整的个人资料（包括但不限于手机号、孩子昵称等）进行注册。</p>
+<p>1.2 用户应当妥善保管账号及密码，任何通过该账号进行的操作均视为用户本人的行为。如发现账号遭他人非法使用，应立即通知我们。</p>
+<p>1.3 本软件主要面向家长群体，旨在辅助管理儿童课业。未成年人应在监护人指导下使用。</p>
+</div>
+</section>
+<section class="space-y-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary flex items-center gap-xs">
+<span class="w-2 h-6 bg-primary rounded-full"></span>
+                        2. 用户行为规范
+                    </h3>
+<div class="pl-md space-y-xs font-body-md text-body-md text-on-surface-variant">
+<p>2.1 用户承诺在使用 Lesson Butler 服务过程中遵守国家法律法规、政策及公序良俗。</p>
+<p>2.2 严禁利用本软件从事任何非法活动，包括但不限于发布虚假信息、侵犯他人隐私或进行网络攻击。</p>
+<p>2.3 用户不得通过任何自动化手段（如爬虫、脚本等）抓取本软件内的数据或干扰系统的正常运行。</p>
+</div>
+</section>
+<section class="space-y-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary flex items-center gap-xs">
+<span class="w-2 h-6 bg-primary rounded-full"></span>
+                        3. 知识产权
+                    </h3>
+<div class="pl-md space-y-xs font-body-md text-body-md text-on-surface-variant">
+<p>3.1 Lesson Butler 的所有权、运营权及软件内包含的所有视觉设计、代码、排版、图标（统称“数字资产”）均归本公司所有。</p>
+<p>3.2 未经书面许可，用户不得对本软件进行反向工程、反向编译、反汇编或以其他方式尝试发现原始代码。</p>
+<p>3.3 用户在本软件内录入的课表、进度及孩子动态等内容，其权利归属于用户，但用户授权 Lesson Butler 为提供服务之目的在全球范围内、永久、免费地使用该等信息。</p>
+</div>
+</section>
+<section class="space-y-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary flex items-center gap-xs">
+<span class="w-2 h-6 bg-primary rounded-full"></span>
+                        4. 隐私保护
+                    </h3>
+<div class="pl-md space-y-xs font-body-md text-body-md text-on-surface-variant">
+<p>4.1 我们高度重视您的隐私权，详细的隐私政策请参见专门的《隐私政策》文档。本协议与隐私政策共同构成您使用服务的基础。</p>
+<p>4.2 我们采用符合行业标准的加密技术保护您的数据安全。在使用本服务过程中产生的个人敏感信息，我们将严格依照相关法律执行。</p>
+</div>
+</section>
+<section class="space-y-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary flex items-center gap-xs">
+<span class="w-2 h-6 bg-primary rounded-full"></span>
+                        5. 免责声明
+                    </h3>
+<div class="pl-md space-y-xs font-body-md text-body-md text-on-surface-variant">
+<p>5.1 Lesson Butler 作为管理工具，致力于提供精准的课时提醒和进度跟踪。由于网络波动、设备系统升级或其他不可抗力导致的提醒延迟或数据误差，我们不承担法律责任。</p>
+<p>5.2 对于用户因个人操作失误（如误删课程、填写错误课时等）造成的损失，由用户自行承担。</p>
+</div>
+</section>
+<section class="space-y-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary flex items-center gap-xs">
+<span class="w-2 h-6 bg-primary rounded-full"></span>
+                        6. 协议修改与终止
+                    </h3>
+<div class="pl-md space-y-xs font-body-md text-body-md text-on-surface-variant">
+<p>6.1 我们有权根据产品迭代及法律变化，在必要时对本协议条款进行修改。修改后的协议一经发布即产生效力。</p>
+<p>6.2 用户有权随时注销账号并终止使用本软件。注销后，我们将在符合法律规定的时间内删除或匿名化处理您的个人信息。</p>
+</div>
+</section>
+</div>
+<!-- Sticker-style reinforcement -->
+<div class="mt-xl flex flex-col items-center justify-center p-md border-t border-outline-variant/20">
+<div class="flex items-center gap-sm mb-md">
+<div class="w-8 h-8 rounded-full bg-success-green/20 flex items-center justify-center text-success-green">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+<span class="text-on-surface-variant font-label-lg text-label-lg">我已阅读并同意以上所有条款</span>
+</div>
+<button class="w-full md:w-64 h-12 bg-primary text-on-primary rounded-full font-label-lg text-label-lg active:scale-95 transition-all shadow-md hover:bg-on-primary-fixed-variant" id="agreeBtn">
+                    确认并继续
+                </button>
+</div>
+</div>
+<!-- Footer context -->
+<footer class="mt-lg text-center pb-xl">
+<p class="text-text-muted font-label-md text-label-md">如有疑问，请通过 <span class="text-primary cursor-pointer hover:underline">support@lessonbutler.com</span> 联系我们的管家团队。</p>
+</footer>
+</main>
+<!-- Confetti / Success Feedback logic -->
+<script>
+        const agreeBtn = document.getElementById('agreeBtn');
+        agreeBtn.addEventListener('click', () => {
+            // "Digital Sticker Book" feedback logic
+            agreeBtn.innerHTML = '<span class="material-symbols-outlined animate-bounce">favorite</span>';
+            agreeBtn.classList.remove('bg-primary');
+            agreeBtn.classList.add('bg-success-green');
+            
+            setTimeout(() => {
+                alert('感谢您的支持，快去为孩子开启学习之旅吧！');
+                history.back();
+            }, 500);
+        });
+
+        // Simple smooth scroll logic for deep links or nav
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body></html>

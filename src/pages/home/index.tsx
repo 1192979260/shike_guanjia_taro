@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import Taro, { useDidShow, usePullDownRefresh } from '@tarojs/taro'
-import { Button, Text, View } from '@tarojs/components'
-import { ChildAvatar, EmptyState, ErrorView, Icon, OrganicProgressBar, PageShell, SectionTitle, SoftChip, StickerCard, useCustomNavTop } from '@/components'
-import type { Lesson, TrainingClass } from '@/models'
+import { Button, Image, ScrollView, Text, View } from '@tarojs/components'
+import { EmptyState, ErrorView, Icon, OrganicProgressBar, PageShell, RouteLoading, SectionTitle, SoftChip, StickerCard, useCustomNavClearance } from '@/components'
+import type { Child, FamilyMember, Lesson, TrainingClass, User } from '@/models'
 import { useAuthStore } from '@/store/auth-store'
 import { useChildStore } from '@/store/child-store'
 import { useClassStore } from '@/store/class-store'
@@ -11,22 +11,30 @@ import { useLessonStore } from '@/store/lesson-store'
 import { useReminderStore } from '@/store/reminder-store'
 import { useDataSyncStore } from '@/store/data-sync-store'
 import { useThemeStore } from '@/store/theme-store'
-import { classStatusText, money } from '@/utils/format'
+import { money } from '@/utils/format'
 import { formatDate, formatTimeRange, toTimestamp } from '@/utils/date'
 import { isLessonActionable, isLessonToday, lessonDisplayStatus } from '@/utils/lesson-flow'
+import { childClassCardThemeStyle, childMarkerColor } from '@/utils/child-theme'
+import { classIconName } from '@/utils/class-icons'
 import './index.scss'
 
+const fatherAvatar = require('../../assets/images/father.png') as string
+const motherAvatar = require('../../assets/images/mother.png') as string
+const boyAvatar = require('../../assets/images/boy.png') as string
+const girlAvatar = require('../../assets/images/girl.png') as string
 const tabs = ['首页', '课表', '班级', '统计', '我的']
-const tabIcons = ['house', 'calendar-days', 'book-open', 'chart-column', 'user-round']
+const tabIcons = ['house', 'calendar-days', 'library', 'chart-column', 'user-round']
 const tabSubtitles = ['今日课程总览', '未来 3 天课程安排', '班级与课时进度', '培训开支统计', '家庭与账号设置']
 
 export default function HomePage() {
   const [tab, setTab] = useState(0)
-  const customNavTop = useCustomNavTop()
+  const customNavClearance = useCustomNavClearance()
   const restoreSession = useAuthStore((state) => state.restoreSession)
   const isInitialized = useAuthStore((state) => state.isInitialized)
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn)
+  const onboardingDone = useAuthStore((state) => state.onboardingDone)
   const loadChildren = useChildStore((state) => state.loadChildren)
+  const children = useChildStore((state) => state.children)
   const loadClasses = useClassStore((state) => state.loadClasses)
   const loadExpenseView = useCostStore((state) => state.loadExpenseView)
   const loadLessons = useLessonStore((state) => state.loadLessons)
@@ -35,8 +43,12 @@ export default function HomePage() {
   const initReminder = useReminderStore((state) => state.init)
   const syncReminder = useReminderStore((state) => state.syncFromServer)
   const syncTheme = useThemeStore((state) => state.syncFromServer)
+  const user = useAuthStore((state) => state.user)
+  const family = useAuthStore((state) => state.family)
   const selectedChildId = useClassStore((state) => state.selectedChildId)
   const refreshVersion = useDataSyncStore((state) => state.refreshVersion)
+  const headerChild = selectedChildId ? children.find((child) => child.id === selectedChildId) : undefined
+  const headerAvatar = headerChild ? childAvatarImage(headerChild) : parentAvatarImage(user, family?.members)
 
   useEffect(() => {
     restoreSession()
@@ -47,7 +59,7 @@ export default function HomePage() {
       // Home owns today's lessons and backfill lessons via /api/lessons/home.
       // Calling loadLessons() here introduces a race that can overwrite
       // needsBackfillLessons with a narrower date-range result.
-      await Promise.all([loadChildren(), loadClasses(), loadHomeLessons(), initReminder(), syncReminder(), syncTheme()])
+      await Promise.all([loadChildren(), loadClasses(), loadHomeLessons(), loadUpcomingLessons(3, selectedChildId), initReminder(), syncReminder(), syncTheme()])
       return
     }
     if (activeTab === 1) {
@@ -69,11 +81,11 @@ export default function HomePage() {
   useEffect(() => {
     if (!isInitialized) return
     if (!isLoggedIn) {
-      Taro.reLaunch({ url: '/pages/login/index' })
+      Taro.reLaunch({ url: onboardingDone ? '/pages/login/index' : '/pages/onboarding/index' })
       return
     }
     refreshActiveTabData()
-  }, [isInitialized, isLoggedIn, tab, refreshVersion, selectedChildId, loadHomeLessons, loadLessons, loadUpcomingLessons, loadChildren, loadClasses, loadExpenseView, initReminder, syncReminder])
+  }, [isInitialized, isLoggedIn, onboardingDone, tab, refreshVersion, selectedChildId, loadHomeLessons, loadLessons, loadUpcomingLessons, loadChildren, loadClasses, loadExpenseView, initReminder, syncReminder])
 
   useDidShow(() => {
     if (!isInitialized || !isLoggedIn) return
@@ -90,34 +102,29 @@ export default function HomePage() {
     })
   })
 
-  const headerAction = tab === 3
-    ? (
-        <View className='stats-round-icon'>
-          <Icon name='piggy-bank' size={22} className='line-icon' />
-        </View>
-      )
-    : tab === 4
-      ? undefined
-      : (
-          <View className='round-calendar' onClick={() => Taro.navigateTo({ url: '/pages/class-form/index?mode=create' })}>
-            <Icon name='calendar-days' size={20} className='line-icon' />
-          </View>
-        )
+  if (!isInitialized || !isLoggedIn) {
+    return <RouteLoading text='Loading' />
+  }
 
   return (
     <PageShell
-      title='课时管家'
-      subtitle={tabSubtitles[tab]}
-      actions={headerAction}
+      title={tab === 0 ? undefined : tab === 4 ? '个人中心' : '课时管家'}
+      subtitle={tab === 0 ? undefined : tabSubtitles[tab]}
       subtitleProminent
-      style={{ paddingTop: `${customNavTop + 28}px` }}
+      className={`home-shell home-shell-tab-${tab}`}
+      titlePrefix={tab === 1 || tab === 2 || tab === 3 ? (
+        <View className='lesson-header-avatar'>
+          <Image className='lesson-header-avatar-image' src={headerAvatar} mode='aspectFill' />
+        </View>
+      ) : undefined}
+      style={{ '--home-nav-clearance': `${customNavClearance}px`, paddingTop: `${customNavClearance + 12}px` } as React.CSSProperties}
     >
       <View className='tab-panels'>
         <View className={`tab-panel ${tab === 0 ? 'tab-panel-active' : ''}`}>
           <DashboardTab />
         </View>
         <View className={`tab-panel ${tab === 1 ? 'tab-panel-active' : ''}`}>
-          <ScheduleTab />
+          <ScheduleTab active={tab === 1} />
         </View>
         <View className={`tab-panel ${tab === 2 ? 'tab-panel-active' : ''}`}>
           <ClassesTab />
@@ -144,11 +151,18 @@ export default function HomePage() {
 function DashboardTab() {
   const todayLessons = useLessonStore((state) => state.todayLessons)
   const needsBackfillLessons = useLessonStore((state) => state.needsBackfillLessons)
+  const upcomingLessons = useLessonStore((state) => state.upcomingLessons)
   const classes = useClassStore((state) => state.classes)
   const children = useChildStore((state) => state.children)
   const selectedChildId = useClassStore((state) => state.selectedChildId)
   const setChildFilter = useClassStore((state) => state.setChildFilter)
+  const user = useAuthStore((state) => state.user)
+  const family = useAuthStore((state) => state.family)
   const active = classes.filter((item) => item.status === 'active')
+  const selectedChild = children.find((child) => child.id === selectedChildId)
+  const accountLabel = parentAccountLabel(user, family?.members)
+  const headerName = selectedChild ? `${selectedChild.name}家长` : accountLabel
+  const avatar = parentAvatarImage(user, family?.members)
   const visibleTodayLessons = todayLessons.filter((lesson) => {
     if (!selectedChildId) return true
     const cls = classes.find((item) => item.id === lesson.classId)
@@ -159,11 +173,17 @@ function DashboardTab() {
     const cls = classes.find((item) => item.id === lesson.classId)
     return cls?.childId === selectedChildId
   })
+  const visibleUpcomingLessons = upcomingLessons.filter((lesson) => {
+    if (!selectedChildId) return true
+    const cls = classes.find((item) => item.id === lesson.classId)
+    return cls?.childId === selectedChildId
+  })
   const now = Date.now()
   const scheduledTodayLessons = visibleTodayLessons.filter((item) => isLessonActionable(item))
   const nextLesson = scheduledTodayLessons.find((item) => lessonEndTime(item) >= now)
   const overdueLessons = visibleNeedsBackfillLessons
   const nextLessonClass = nextLesson ? classes.find((item) => item.id === nextLesson.classId) : undefined
+  const nextLessonChild = nextLessonClass ? children.find((child) => child.id === nextLessonClass.childId) : undefined
   const primaryTodayLesson = nextLesson ?? scheduledTodayLessons[0]
   const openTodayLesson = () => {
     const targetLesson = primaryTodayLesson
@@ -181,22 +201,46 @@ function DashboardTab() {
     : visibleTodayLessons.length > 0
       ? `今日课程 ${visibleTodayLessons.length} 节${overdueLessons.length > 0 ? `，待补打卡 ${overdueLessons.length} 节` : ''}`
       : `进行中班级 ${active.length} 个，今日暂无课程`
+  const nextLessonProgress = nextLessonClass && nextLessonClass.totalHours > 0
+    ? (nextLessonClass.usedHours / nextLessonClass.totalHours) * 100
+    : undefined
 
   return (
     <View className='home-page'>
+      <View className='home-top-bar'>
+        <View className='home-user'>
+          <View className='home-avatar-wrap'>
+            <Image className='home-avatar-image' src={avatar} mode='aspectFill' />
+            <View className='home-avatar-status' />
+          </View>
+          <View className='home-user-copy'>
+            <Text className='home-greeting'>早上好！</Text>
+            <Text className='home-name'>{headerName}</Text>
+          </View>
+        </View>
+      </View>
       <View className='chip-row home-filter-row'>
         <SoftChip label='全部宝贝' active={!selectedChildId} onClick={() => setChildFilter(undefined)} />
         {children.map((child) => <SoftChip key={child.id} label={child.name} active={selectedChildId === child.id} onClick={() => setChildFilter(child.id)} />)}
         <SoftChip label='添加' onClick={() => Taro.navigateTo({ url: '/pages/add-child/index' })} />
       </View>
-      <StickerCard className='today-card' onClick={openTodayLesson}>
-        <View>
-          <Text className='today-label'>今日旅程</Text>
+      <View className='home-section-heading'>
+        <Text className='today-label'>今日旅程</Text>
+      </View>
+      <StickerCard className='today-card' style={childClassCardThemeStyle(nextLessonChild)} onClick={openTodayLesson}>
+        {nextLessonClass && (
+          <View className='today-star'>
+            <Icon name={classIconName(nextLessonClass.icon)} size={34} />
+          </View>
+        )}
+        <View className='today-main'>
           <Text className='today-title'>{nextLessonTitle}</Text>
           <Text className='today-meta'>{nextLessonMeta}</Text>
-        </View>
-        <View className='today-star'>
-          <Icon name='star' size={24} className='star-icon' />
+          {nextLessonProgress !== undefined && (
+            <View className='today-progress-wrap'>
+              <OrganicProgressBar value={nextLessonProgress} />
+            </View>
+          )}
         </View>
       </StickerCard>
       {classes.length > 0 && overdueLessons.length > 0 && (
@@ -205,41 +249,139 @@ function DashboardTab() {
           {overdueLessons.map((lesson) => <HomeLessonRow key={lesson.id} lesson={lesson} />)}
         </>
       )}
-      <SectionTitle title='首页只展示今日课程' note='未来 3 天请前往课表查看' />
+      <SectionTitle title='未来 3 天' note={`${visibleUpcomingLessons.length} 节课`} />
+      <HomeUpcomingTimeline lessons={visibleUpcomingLessons} />
     </View>
   )
 }
 
-function ScheduleTab() {
+function HomeUpcomingTimeline({ lessons }: { lessons: Lesson[] }) {
+  const days = nextDays(3)
+  return (
+    <View className='home-upcoming-list'>
+      {days.map((day, index) => {
+        const dayLessons = lessons.filter((lesson) => isSameLocalDay(lesson.scheduledDate, day))
+        return (
+          <View key={day.toISOString()} className='home-upcoming-day'>
+            <View className='home-upcoming-date-column'>
+              <View className='home-upcoming-date'>
+                <Text className='home-upcoming-weekday'>{weekdayText(day)}</Text>
+                <Text className='home-upcoming-daynum'>{day.getDate()}</Text>
+              </View>
+              {index < days.length - 1 && <View className='home-upcoming-line' />}
+            </View>
+            <View className='home-upcoming-cards'>
+              {dayLessons.length === 0
+                ? <View className='home-upcoming-empty'><Text>今日无课</Text></View>
+                : dayLessons.map((lesson) => <HomeUpcomingLessonCard key={lesson.id} lesson={lesson} />)}
+            </View>
+          </View>
+        )
+      })}
+    </View>
+  )
+}
+
+function HomeUpcomingLessonCard({ lesson }: { lesson: Lesson }) {
+  const classes = useClassStore((state) => state.classes)
+  const children = useChildStore((state) => state.children)
+  const cls = classes.find((item) => item.id === lesson.classId)
+  const child = cls ? children.find((item) => item.id === cls.childId) : undefined
+  const title = cls?.courseName ?? cls?.className ?? '课程'
+  const meta = [formatTimeRange(lesson.scheduledDate, lesson.scheduledEndDate), cls?.institutionName].filter(Boolean).join(' · ')
+  return (
+    <View className='home-upcoming-card' style={childClassCardThemeStyle(child)} onClick={() => Taro.navigateTo({ url: `/pages/class-detail/index?classId=${lesson.classId}&lessonId=${lesson.id}` })}>
+      <View className='home-upcoming-icon'>
+        <Icon name={classIconName(cls?.icon)} size={22} />
+      </View>
+      <View className='home-upcoming-main'>
+        <Text className='home-upcoming-title'>{title}</Text>
+        <Text className='home-upcoming-meta'>{meta}</Text>
+      </View>
+    </View>
+  )
+}
+
+function ScheduleTab({ active }: { active: boolean }) {
   const children = useChildStore((state) => state.children)
   const selectedChildId = useClassStore((state) => state.selectedChildId)
   const setChildFilter = useClassStore((state) => state.setChildFilter)
-  const todayLessons = useLessonStore((state) => state.todayLessons)
-  const upcomingLessons = useLessonStore((state) => state.upcomingLessons)
+  const lessons = useLessonStore((state) => state.lessons)
+  const loadScheduleLessons = useLessonStore((state) => state.loadLessons)
   const classes = useClassStore((state) => state.classes)
   const selectedChild = children.find((child) => child.id === selectedChildId)
-  const visibleLessons = useMemo(() => {
-    const mergedLessons = [...todayLessons, ...upcomingLessons]
-    const dedupedLessons = mergedLessons.filter((lesson, index, items) =>
-      items.findIndex((item) => item.id === lesson.id) === index
-    )
+  const [selectedDate, setSelectedDate] = useState(() => startOfLocalDay(new Date()))
+  const [visibleMonth, setVisibleMonth] = useState(() => startOfLocalMonth(new Date()))
+  const dateStripDays = useMemo(() => scheduleMonthDays(visibleMonth), [visibleMonth])
+  const selectedDateIndex = Math.max(0, dateStripDays.findIndex((day) => isSameLocalDate(day, selectedDate)))
+  const dateStripScrollLeft = Math.max(0, selectedDateIndex * 60 - 16)
+  const selectedDateTitle = isSameLocalDate(selectedDate, new Date())
+    ? '今日课程'
+    : `${selectedDate.getMonth() + 1}月${selectedDate.getDate()}日课程`
 
-    return dedupedLessons.filter((lesson) => {
+  useEffect(() => {
+    if (!active) return
+    loadScheduleLessons({
+      startFrom: startOfLocalMonth(visibleMonth),
+      endAt: endOfLocalMonth(visibleMonth),
+      childId: selectedChildId
+    })
+  }, [active, loadScheduleLessons, selectedChildId, visibleMonth])
+
+  const visibleLessons = useMemo(() => {
+    return lessons.filter((lesson) => {
+      if (!isSameLocalDay(lesson.scheduledDate, selectedDate)) return false
       if (!selectedChildId) return true
       const cls = classes.find((item) => item.id === lesson.classId)
       return cls?.childId === selectedChildId
     })
-  }, [classes, selectedChildId, todayLessons, upcomingLessons])
+  }, [classes, lessons, selectedChildId, selectedDate])
+  const nextLesson = visibleLessons.find((lesson) => lessonEndTime(lesson) >= Date.now())
+  const switchMonth = (offset: number) => {
+    const nextMonth = addLocalMonths(visibleMonth, offset)
+    setVisibleMonth(nextMonth)
+    setSelectedDate(defaultScheduleDateForMonth(nextMonth))
+  }
 
   return (
     <View className='schedule-page'>
-      <View className='chip-row'>
+      <View className='schedule-month-row'>
+        <Text className='schedule-month-title'>{visibleMonth.getFullYear()}年{visibleMonth.getMonth() + 1}月</Text>
+        <View className='schedule-month-arrows'>
+          <View className='schedule-month-button' onClick={() => switchMonth(-1)}>
+            <Icon name='chevron-left' size={18} className='schedule-month-arrow' />
+          </View>
+          <View className='schedule-month-button' onClick={() => switchMonth(1)}>
+            <Icon name='chevron-right' size={18} className='schedule-month-arrow' />
+          </View>
+        </View>
+      </View>
+      <ScrollView className='schedule-date-strip' scrollX scrollWithAnimation scrollLeft={dateStripScrollLeft}>
+        {dateStripDays.map((day) => {
+          const isActive = isSameLocalDate(day, selectedDate)
+          const childMarkers = lessonChildMarkersForDay(day, lessons, classes, children, selectedChildId)
+          return (
+            <View id={`schedule-date-${localDateKey(day)}`} key={localDateKey(day)} className={`schedule-date-card ${isActive ? 'schedule-date-card-active' : ''}`} onClick={() => setSelectedDate(startOfLocalDay(day))}>
+              <Text className='schedule-date-weekday'>{weekdayText(day)}</Text>
+              <Text className='schedule-date-daynum'>{day.getDate()}</Text>
+              <View className='schedule-date-dots'>
+                {childMarkers.map((marker) => (
+                  <View key={marker.childId} className='schedule-date-dot schedule-date-dot-on' style={{ background: marker.color }} />
+                ))}
+              </View>
+            </View>
+          )
+        })}
+      </ScrollView>
+      <View className='chip-row schedule-child-filter'>
         <SoftChip label='全部宝贝' active={!selectedChildId} onClick={() => setChildFilter(undefined)} />
         {children.map((child) => <SoftChip key={child.id} label={child.name} active={selectedChildId === child.id} onClick={() => setChildFilter(child.id)} />)}
       </View>
-      <SectionTitle title={selectedChild ? `${selectedChild.name}未来 3 天课程` : '未来 3 天课程'} note={`含今天 · ${visibleLessons.length} 节课`} />
-      {visibleLessons.length === 0 && <EmptyState text={selectedChild ? `${selectedChild.name}未来 3 天暂无课程` : '未来 3 天暂无课程'} />}
-      {visibleLessons.map((lesson) => <LessonRow key={lesson.id} lesson={lesson} />)}
+      <SectionTitle title={selectedChild ? `${selectedChild.name}${selectedDateTitle}` : selectedDateTitle} note={`${visibleLessons.length} 节课`} />
+      {visibleLessons.length === 0 && <EmptyState text={selectedChild ? `${selectedChild.name}当天暂无课程` : '当天暂无课程'} />}
+      <View className='schedule-lesson-list'>
+        {visibleLessons.map((lesson) => <LessonRow key={lesson.id} lesson={lesson} isNext={lesson.id === nextLesson?.id} />)}
+      </View>
     </View>
   )
 }
@@ -260,11 +402,17 @@ function ClassesTab() {
   const hasAnyClass = useClassStore((state) => state.classes).length > 0
   const [menuClass, setMenuClass] = useState<TrainingClass>()
 
-  const childName = (cls: TrainingClass) => children.find((child) => child.id === cls.childId)?.name
+  const childForClass = (cls: TrainingClass) => children.find((child) => child.id === cls.childId)
 
   return (
     <View className='classes-page'>
-      {hasAnyClass && <Text className='classes-count'>共 {activeCount} 个进行中班级</Text>}
+      <View className='classes-section-head'>
+        <View>
+          <Text className='classes-title'>进行中的班级</Text>
+          {hasAnyClass && <Text className='classes-count'>共 {activeCount} 个进行中班级</Text>}
+        </View>
+        <Icon name='list-filter' size={24} className='classes-filter-icon' />
+      </View>
       <View className='chip-row filter-row'>
         <SoftChip label='全部宝贝' active={!selectedChildId} onClick={() => setChildFilter(undefined)} />
         {children.map((child) => <SoftChip key={child.id} label={child.name} active={selectedChildId === child.id} onClick={() => setChildFilter(child.id)} />)}
@@ -279,7 +427,7 @@ function ClassesTab() {
         <ClassListCard
           key={cls.id}
           cls={cls}
-          childName={childName(cls)}
+          child={childForClass(cls)}
           onOpen={() => Taro.navigateTo({ url: `/pages/class-detail/index?classId=${cls.id}` })}
           onMore={() => setMenuClass(cls)}
         />
@@ -289,11 +437,14 @@ function ClassesTab() {
         <ClassListCard
           key={cls.id}
           cls={cls}
-          childName={childName(cls)}
+          child={childForClass(cls)}
           onOpen={() => Taro.navigateTo({ url: `/pages/class-detail/index?classId=${cls.id}` })}
           onMore={() => setMenuClass(cls)}
         />
       ))}
+      <Button className='classes-fab' onClick={() => Taro.navigateTo({ url: '/pages/class-form/index?mode=create' })}>
+        <Icon name='plus' size={36} className='classes-fab-icon' />
+      </Button>
       {menuClass && <ClassManageSheet cls={menuClass} onClose={() => setMenuClass(undefined)} />}
     </View>
   )
@@ -315,19 +466,19 @@ function ClassEmptyState() {
   )
 }
 
-function ClassListCard({ cls, childName, onOpen, onMore }: { cls: TrainingClass; childName?: string; onOpen: () => void; onMore: () => void }) {
+function ClassListCard({ cls, child, onOpen, onMore }: { cls: TrainingClass; child?: Child; onOpen: () => void; onMore: () => void }) {
   const usedPercent = cls.totalHours > 0 ? (cls.usedHours / cls.totalHours) * 100 : 0
   const perLesson = cls.totalHours > 0 ? cls.totalFee / cls.totalHours : 0
   return (
-    <StickerCard className='class-list-card'>
+    <StickerCard className={`class-list-card class-list-card-${cls.status}`} style={childClassCardThemeStyle(child)}>
       <View className='class-card-top' onClick={onOpen}>
-        <View className='sticker-icon sticker-icon-primary'>
-          <Icon name='book-open' size={24} className='line-icon' />
+        <View className='class-course-icon'>
+          <Icon name={classIconName(cls.icon)} size={24} />
         </View>
         <View className='class-card-main'>
           <Text className='class-card-title'>{cls.courseName}</Text>
           <Text className='class-card-subtitle'>{cls.institutionName}</Text>
-          {childName && <Text className='class-card-child'>{childName}</Text>}
+          {child?.name && <Text className='class-card-child'>{child.name}</Text>}
         </View>
         <Text className={`remaining-pill remaining-pill-${cls.status}`}>剩余 {cls.remainingHours}</Text>
       </View>
@@ -339,7 +490,7 @@ function ClassListCard({ cls, childName, onOpen, onMore }: { cls: TrainingClass;
       <Text className='class-card-price'>客单价 {money(perLesson)}/课</Text>
       <View className='class-card-actions'>
         <Button className='checkin-button' onClick={onOpen}>
-          <Icon name='badge-check' size={18} className='mini-check-icon' />
+          <Icon name='check-circle' size={18} className='mini-check-icon' />
           <Text>打卡</Text>
         </Button>
         <View className='more-button' onClick={onMore}>
@@ -380,34 +531,40 @@ function ClassManageSheet({ cls, onClose }: { cls: TrainingClass; onClose: () =>
             <Icon name='x' size={20} />
           </View>
         </View>
-        <SheetOption icon='edit' title='编辑班级' onClick={() => {
-          onClose()
-          Taro.navigateTo({ url: `/pages/class-form/index?mode=edit&classId=${cls.id}` })
-        }} />
-        <SheetOption icon='renew' title='续费/续班' onClick={() => {
-          onClose()
-          Taro.navigateTo({ url: `/pages/class-form/index?mode=renew&classId=${cls.id}` })
-        }} />
-        <SheetOption icon={cls.status === 'paused' ? 'play' : 'pause'} title={cls.status === 'paused' ? '恢复课程' : '暂停课程'} onClick={toggle} />
-        <SheetOption icon='delete' title='删除班级' onClick={remove} />
-        <Text className='sheet-note'>续班或修改课时数可自动同步至课程计划</Text>
+        <View className='sheet-option-grid'>
+          <SheetOption icon='edit' title='编辑班级' onClick={() => {
+            onClose()
+            Taro.navigateTo({ url: `/pages/class-form/index?mode=edit&classId=${cls.id}` })
+          }} />
+          <SheetOption icon='renew' title='续费/续班' onClick={() => {
+            onClose()
+            Taro.navigateTo({ url: `/pages/class-form/index?mode=renew&classId=${cls.id}` })
+          }} />
+          <SheetOption icon={cls.status === 'paused' ? 'play' : 'pause'} title={cls.status === 'paused' ? '恢复课程' : '暂停课程'} onClick={toggle} />
+          <SheetOption icon='delete' title='删除班级' onClick={remove} />
+        </View>
+        <View className='sheet-note'>
+          <Icon name='info' size={18} className='sheet-note-icon' />
+          <Text>续班或修改课时数可自动同步至课程计划</Text>
+        </View>
       </View>
     </View>
   )
 }
 
 function SheetOption({ icon, title, onClick }: { icon: string; title: string; onClick: () => void }) {
+  const iconName = icon === 'edit' ? 'file-pen-line' : icon === 'renew' ? 'refresh-cw' : icon === 'pause' ? 'circle-pause' : icon === 'play' ? 'circle-play' : 'trash-2'
+
   return (
-    <View className='sheet-option' onClick={onClick}>
+    <View className={`sheet-option sheet-option-${icon}`} onClick={onClick}>
       <View className='sheet-option-icon'>
         <Icon
-          name={icon === 'edit' ? 'pencil' : icon === 'renew' ? 'refresh-cw' : icon === 'pause' ? 'pause' : icon === 'play' ? 'play' : 'trash-2'}
-          size={20}
+          name={iconName}
+          size={24}
           className='line-icon'
         />
       </View>
-      <Text>{title}</Text>
-      <Icon name='chevron-right' size={18} className='chevron-icon' />
+      <Text className='sheet-option-label'>{title}</Text>
     </View>
   )
 }
@@ -447,9 +604,9 @@ function StatsTab() {
         <SoftChip label='全部宝贝' active={!selectedChildId} onClick={() => setChildFilter(undefined)} />
         {children.map((child) => <SoftChip key={child.id} label={child.name} active={selectedChildId === child.id} onClick={() => setChildFilter(child.id)} />)}
       </View>
-      <StickerCard className='stats-total-card'>
+      <StickerCard className='stats-total-card' style={childClassCardThemeStyle(selectedChild)}>
         <View className='stats-medal'>
-          <Icon name='medal' size={24} className='line-icon' />
+          <Text className='stats-yuan-icon'>¥</Text>
         </View>
         <View>
           <Text className='stats-total-value'>{formatMoney(totalPaid)}</Text>
@@ -487,40 +644,31 @@ function StatsTab() {
         const item = breakdownByClassId.get(cls.id)
         const perLesson = cls.totalHours > 0 ? cls.totalFee / cls.totalHours : 0
         const usedPercent = cls.totalHours > 0 ? (cls.usedHours / cls.totalHours) * 100 : 0
-        const childName = children.find((child) => child.id === cls.childId)?.name
+        const child = children.find((item) => item.id === cls.childId)
+        const childName = child?.name
         return (
-        <StickerCard key={cls.id} className='stats-class-card'>
-          <View className='stats-class-head'>
-            <View className='stats-class-icon'>
-              <Icon name='book-open' size={20} className='line-icon' />
+          <StickerCard key={cls.id} className='stats-class-card' style={childClassCardThemeStyle(child)}>
+            <View className='stats-class-head'>
+              <View className='stats-class-icon'>
+                <Icon name={classIconName(cls.icon)} size={26} />
+              </View>
+              <View className='stats-class-main'>
+                <Text className='stats-class-title'>{cls.courseName}</Text>
+                <Text className='stats-class-subtitle'>{[childName, cls.institutionName].filter(Boolean).join(' · ')}</Text>
+              </View>
+              <Text className='stats-class-fee'>{formatMoney(cls.totalFee)}</Text>
             </View>
-            <View className='stats-class-main'>
-              <Text className='stats-class-title'>{cls.courseName}</Text>
-              <Text className='stats-class-subtitle'>{[childName, cls.institutionName].filter(Boolean).join(' · ')}</Text>
+            <OrganicProgressBar value={usedPercent} height={14} />
+            <View className='stats-class-meta'>
+              <Text>已消耗 {formatMoney(item?.cost ?? perLesson * cls.usedHours)}</Text>
+              <Text>剩余 {formatMoney(perLesson * cls.remainingHours)}</Text>
             </View>
-            <Text className='stats-class-fee'>{formatMoney(cls.totalFee)}</Text>
-          </View>
-          <OrganicProgressBar
-            value={usedPercent}
-            fillColor='#C66B3D'
-            trackColor='rgba(198, 107, 61, 0.18)'
-            height={14}
-          />
-          <View className='stats-class-meta'>
-            <Text>已消耗 {formatMoney(item?.cost ?? perLesson * cls.usedHours)}</Text>
-            <Text>剩余 {formatMoney(perLesson * cls.remainingHours)}</Text>
-          </View>
-          <Text className='stats-class-summary'>{cls.usedHours}/{cls.totalHours} 课时已消耗 · {formatMoney(perLesson)}/课</Text>
-          {(item?.attendedLessons || item?.leaveLessons) ? (
-            <Text className='stats-class-subnote'>本月已上 {item?.attendedLessons ?? 0} 节，请假 {item?.leaveLessons ?? 0} 节</Text>
-          ) : null}
-          <OrganicProgressBar
-            value={totalHours > 0 ? (cls.totalHours / totalHours) * 100 : 0}
-            fillColor='#8B9D83'
-            trackColor='rgba(139, 157, 131, 0.18)'
-            height={10}
-          />
-        </StickerCard>
+            <Text className='stats-class-summary'>{cls.usedHours}/{cls.totalHours} 课时已消耗 · {formatMoney(perLesson)}/课</Text>
+            {(item?.attendedLessons || item?.leaveLessons) ? (
+              <Text className='stats-class-subnote'>本月已上 {item?.attendedLessons ?? 0} 节，请假 {item?.leaveLessons ?? 0} 节</Text>
+            ) : null}
+            <OrganicProgressBar value={totalHours > 0 ? (cls.totalHours / totalHours) * 100 : 0} height={10} />
+          </StickerCard>
         )
       })}
       <StickerCard className='stats-note-card'>
@@ -540,6 +688,12 @@ function MeTab() {
   const removeChild = useChildStore((state) => state.removeChild)
   const logout = useAuthStore((state) => state.logout)
   const phone = useAuthStore((state) => state.phone)
+  const user = useAuthStore((state) => state.user)
+  const family = useAuthStore((state) => state.family)
+  const userRelation = parentRelation(user, family?.members)
+  const inviteRelation = userRelation === 'father' ? '妈妈' : '爸爸'
+  const accountLabel = parentAccountLabel(user, family?.members)
+  const profileAvatar = parentAvatarImage(user, family?.members)
 
   const confirmRemove = async (childId: string, name: string) => {
     const result = await Taro.showModal({ title: `确认删除 ${name} 吗？`, content: '关联的班级、课表和考勤记录也会一起删除。' })
@@ -549,47 +703,76 @@ function MeTab() {
   return (
     <View className='me-page'>
       <View className='profile-card'>
-        <ChildAvatar name={phone ?? '课时管家'} size='lg' />
+        <Image className='profile-avatar-image' src={profileAvatar} mode='aspectFill' />
         <View className='profile-main'>
-          <Text className='profile-phone'>{phone ?? '-'}</Text>
-          <Text className='profile-subtitle'>家庭账号</Text>
+          <Text className='profile-phone'>{phone ?? '未登录账号'}</Text>
+          <Text className='profile-subtitle'>{accountLabel}</Text>
         </View>
-        <Icon name='chevron-right' size={18} className='chevron-icon profile-chevron' />
       </View>
       <SectionTitle title='我的宝贝' />
-      <StickerCard className='children-card'>
-      {children.map((child) => (
-          <View className='child-row' key={child.id}>
-            <ChildAvatar child={child} />
-            <View className='child-main'><Text className='card-title'>{child.name}</Text><Text className='card-subtitle'>{child.age ? `${child.age} 岁` : '未填写年龄'}</Text></View>
-            <Button className='outline-button danger' onClick={() => confirmRemove(child.id, child.name)}>删除</Button>
+      <View className='children-card children-grid-card'>
+        <View className='children-grid'>
+          {children.map((child) => (
+            <View className='child-profile-card' key={child.id} onClick={() => Taro.navigateTo({ url: `/pages/add-child/index?childId=${child.id}` })}>
+              <View className='child-profile-avatar-wrap' style={{ background: `${childMarkerColor(child)}22` }}>
+                <Image className='child-profile-avatar' src={childAvatarImage(child)} mode='aspectFill' />
+                <View className='child-profile-color-dot' style={{ background: childMarkerColor(child) }} />
+              </View>
+              <Text className='child-profile-name'>{child.name}</Text>
+              <Text className='child-profile-meta'>{childMetaText(child)}</Text>
+              <Button
+                className='child-delete-button'
+                onClick={(event) => {
+                  event.stopPropagation()
+                  confirmRemove(child.id, child.name)
+                }}
+              >
+                <Icon name='trash-2' size={14} />
+              </Button>
+            </View>
+          ))}
+          <View className='child-profile-card child-profile-card-add' onClick={() => Taro.navigateTo({ url: '/pages/add-child/index' })}>
+            <View className='child-add-icon'>
+              <Icon name='plus' size={28} />
+            </View>
+            <Text className='child-profile-name'>添加宝贝</Text>
+            {/* <Text className='child-profile-meta'>新增成员</Text> */}
           </View>
-      ))}
-        <Button className='add-child-button' onClick={() => Taro.navigateTo({ url: '/pages/add-child/index' })}>
-          <Icon name='plus' size={16} className='button-plus' />
-          <Text>添加宝贝</Text>
-        </Button>
-      </StickerCard>
+        </View>
+      </View>
       <SectionTitle title='设置' />
       <StickerCard className='settings-card'>
-        <MenuItem text='家庭共享' note='邀请爸爸' icon='family' onClick={() => Taro.navigateTo({ url: '/pages/family-sharing/index' })} />
+        <MenuItem text='家庭共享' note={`邀请${inviteRelation}`} icon='family' onClick={() => Taro.navigateTo({ url: '/pages/family-sharing/index' })} />
         <MenuItem text='数据导出' note='CSV' icon='export' onClick={() => Taro.navigateTo({ url: '/pages/data-export/index' })} />
         <MenuItem text='上课提醒设置' note='提醒偏好' icon='reminder' onClick={() => Taro.navigateTo({ url: '/pages/reminder-settings/index' })} />
-        <MenuItem text='主题偏好' note='皮肤切换' icon='theme' onClick={() => Taro.navigateTo({ url: '/pages/theme-settings/index' })} />
+        <MenuItem text='用户服务协议' note='服务条款' icon='service' onClick={() => Taro.navigateTo({ url: '/pages/service/index' })} />
+        <MenuItem text='隐私政策' note='数据保护' icon='privacy' onClick={() => Taro.navigateTo({ url: '/pages/privacy/index' })} />
       </StickerCard>
       <Button className='logout-button' onClick={logout}>退出登录</Button>
     </View>
   )
 }
 
+function childMetaText(child: Child): string {
+  const gender = child.gender === 'male' ? '男孩' : child.gender === 'female' ? '女孩' : undefined
+  const age = child.age === undefined || child.age === null ? undefined : `${child.age}岁`
+  return [gender, age].filter(Boolean).join(' · ') || '未填写年龄'
+}
+
 function MenuItem({ text, note, icon, onClick }: { text: string; note?: string; icon: string; onClick: () => void }) {
+  const iconName = icon === 'family'
+    ? 'users-round'
+    : icon === 'export'
+      ? 'download'
+      : icon === 'service'
+        ? 'scroll-text'
+        : icon === 'privacy'
+          ? 'shield-check'
+          : 'bell'
   return (
     <View className='menu-item' onClick={onClick}>
       <View className={`menu-icon menu-icon-${icon}`}>
-        <Icon
-          name={icon === 'family' ? 'users-round' : icon === 'export' ? 'download' : icon === 'reminder' ? 'bell' : 'palette'}
-          size={18}
-        />
+        <Icon name={iconName} size={20} />
       </View>
       <View className='menu-main'>
         <Text className='menu-title'>{text}</Text>
@@ -602,11 +785,13 @@ function MenuItem({ text, note, icon, onClick }: { text: string; note?: string; 
 
 function HomeLessonRow({ lesson }: { lesson: Lesson }) {
   const classes = useClassStore((state) => state.classes)
+  const children = useChildStore((state) => state.children)
   const cls = classes.find((item) => item.id === lesson.classId)
+  const child = cls ? children.find((item) => item.id === cls.childId) : undefined
   return (
-    <View className='home-lesson-row' onClick={() => cls && Taro.navigateTo({ url: `/pages/class-detail/index?classId=${cls.id}&lessonId=${lesson.id}` })}>
+    <View className='home-lesson-row' style={childClassCardThemeStyle(child)} onClick={() => cls && Taro.navigateTo({ url: `/pages/class-detail/index?classId=${cls.id}&lessonId=${lesson.id}` })}>
       <View className='home-lesson-icon'>
-        <Icon name='book-open' size={20} className='line-icon' />
+        <Icon name={classIconName(cls?.icon)} size={22} />
       </View>
       <View className='home-lesson-main'>
         <Text className='home-lesson-title'>{cls?.courseName ?? cls?.className ?? '课程'}</Text>
@@ -625,24 +810,132 @@ function homeLessonMeta(lesson: Lesson, cls?: TrainingClass): string {
   ].filter(Boolean).join(' · ')
 }
 
+function nextDays(count: number): Date[] {
+  const today = new Date()
+  return Array.from({ length: count }, (_, index) =>
+    new Date(today.getFullYear(), today.getMonth(), today.getDate() + index + 1)
+  )
+}
+
+function isSameLocalDay(value: string, day: Date): boolean {
+  const date = new Date(toTimestamp(value))
+  return isSameLocalDate(date, day)
+}
+
+function isSameLocalDate(left: Date, right: Date): boolean {
+  return left.getFullYear() === right.getFullYear()
+    && left.getMonth() === right.getMonth()
+    && left.getDate() === right.getDate()
+}
+
+function localDateKey(date: Date): string {
+  return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`
+}
+
+function weekdayText(day: Date): string {
+  return ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][day.getDay()]
+}
+
+function startOfLocalDay(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate())
+}
+
+function startOfLocalMonth(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), 1)
+}
+
+function endOfLocalMonth(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth() + 1, 0, 23, 59, 59, 999)
+}
+
+function addLocalMonths(date: Date, offset: number): Date {
+  return new Date(date.getFullYear(), date.getMonth() + offset, 1)
+}
+
+function isSameLocalMonth(left: Date, right: Date): boolean {
+  return left.getFullYear() === right.getFullYear()
+    && left.getMonth() === right.getMonth()
+}
+
+function defaultScheduleDateForMonth(month: Date): Date {
+  const today = startOfLocalDay(new Date())
+  return isSameLocalMonth(month, today) ? today : startOfLocalMonth(month)
+}
+
+function scheduleMonthDays(month: Date): Date[] {
+  const firstDay = startOfLocalMonth(month)
+  const totalDays = endOfLocalMonth(month).getDate()
+  return Array.from({ length: totalDays }, (_, index) =>
+    new Date(firstDay.getFullYear(), firstDay.getMonth(), index + 1)
+  )
+}
+
+function childAvatarImage(child: Child | undefined): string {
+  return child?.avatarUrl || (child?.gender === 'female' ? girlAvatar : boyAvatar)
+}
+
+function parentAvatarImage(user: User | undefined, members: FamilyMember[] | undefined): string {
+  if (user?.avatarUrl) return user.avatarUrl
+  return parentRelation(user, members) === 'father' ? fatherAvatar : motherAvatar
+}
+
+function parentRelation(user: User | undefined, members: FamilyMember[] | undefined): 'mother' | 'father' {
+  if (user?.relation === 'father' || user?.relation === 'mother') return user.relation
+  return members?.find((member) => member.userId === user?.id)?.relation ?? 'mother'
+}
+
+function parentAccountLabel(user: User | undefined, members: FamilyMember[] | undefined): '宝妈' | '宝爸' {
+  return parentRelation(user, members) === 'father' ? '宝爸' : '宝妈'
+}
+
+function lessonChildMarkersForDay(day: Date, lessons: Lesson[], classes: TrainingClass[], children: Child[], selectedChildId?: string): Array<{ childId: string; color: string }> {
+  const markers: Array<{ childId: string; color: string }> = []
+  lessons.forEach((lesson) => {
+    if (!isSameLocalDay(lesson.scheduledDate, day)) return
+    const cls = classes.find((item) => item.id === lesson.classId)
+    if (!cls) return
+    if (selectedChildId && cls.childId !== selectedChildId) return
+    const child = children.find((item) => item.id === cls.childId)
+    if (markers.some((item) => item.childId === cls.childId)) return
+    markers.push({ childId: cls.childId, color: childMarkerColor(child) })
+  })
+  return markers.slice(0, 4)
+}
+
 function lessonEndTime(lesson: Lesson): number {
   return toTimestamp(lesson.scheduledEndDate ?? lesson.scheduledDate)
 }
 
-function LessonRow({ lesson }: { lesson: Lesson }) {
+function LessonRow({ lesson, isNext }: { lesson: Lesson; isNext?: boolean }) {
   const classes = useClassStore((state) => state.classes)
+  const children = useChildStore((state) => state.children)
   const cls = classes.find((item) => item.id === lesson.classId)
+  const childIndex = cls ? children.findIndex((child) => child.id === cls.childId) : -1
+  const child = childIndex >= 0 ? children[childIndex] : undefined
   const displayState = lessonScheduleDisplayState(lesson)
+  const title = cls?.courseName ?? '课程'
   return (
-    <StickerCard className={`schedule-lesson-card schedule-lesson-card-${displayState}`} onClick={() => Taro.navigateTo({ url: `/pages/class-detail/index?classId=${lesson.classId}&lessonId=${lesson.id}` })}>
-      <View className='card-row'>
-        <View>
-          <Text className='card-title'>{cls?.courseName ?? '课程'}</Text>
-          <Text className='card-subtitle'>{formatDate(lesson.scheduledDate)} · {formatTimeRange(lesson.scheduledDate, lesson.scheduledEndDate)}</Text>
+    <StickerCard className={`schedule-lesson-card schedule-lesson-card-${displayState} ${isNext ? 'schedule-lesson-card-next' : ''}`} style={childClassCardThemeStyle(child)} onClick={() => Taro.navigateTo({ url: `/pages/class-detail/index?classId=${lesson.classId}&lessonId=${lesson.id}` })}>
+      {isNext && <Text className='schedule-next-badge'>下一节</Text>}
+      <View className='schedule-card-top'>
+        <View className='schedule-course-icon'>
+          <Icon name={classIconName(cls?.icon)} size={24} />
         </View>
-        <Text className={`status ${lessonStatusClassName(lesson, displayState)}`}>{lessonStatusText(lesson, displayState)}</Text>
+        <View className='schedule-card-main'>
+          <Text className='schedule-card-title'>{title}</Text>
+          <View className='schedule-card-time-row'>
+            <Icon name='clock' size={14} className='schedule-time-icon' />
+            <Text className='schedule-card-time'>{formatDate(lesson.scheduledDate)} · {formatTimeRange(lesson.scheduledDate, lesson.scheduledEndDate)}</Text>
+          </View>
+        </View>
+        <Text className={`schedule-status-pill ${lessonStatusClassName(lesson, displayState)}`}>{lessonStatusText(lesson, displayState)}</Text>
       </View>
-      <Text className='card-subtitle'>{cls ? `${cls.institutionName} · ${classStatusText(cls.status)}` : lesson.classId}</Text>
+      {child && (
+        <View className='schedule-child-row'>
+          <Image className='schedule-child-avatar' src={childAvatarImage(child)} mode='aspectFill' />
+          <Text className='schedule-child-name'>{child.name}</Text>
+        </View>
+      )}
     </StickerCard>
   )
 }

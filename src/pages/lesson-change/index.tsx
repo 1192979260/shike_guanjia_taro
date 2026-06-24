@@ -256,24 +256,39 @@ export default function LessonChangePage() {
         </View>
       </View>
 
-      <View className='change-section'>
-        <Text className='change-label'>选择原课次</Text>
+      <View className='change-section change-section-lesson'>
+        <View className='change-section-header'>
+          <View className='change-section-icon'>
+            <Icon name='calendar-clock' size={20} />
+          </View>
+          <Text className='change-label'>选择原课次</Text>
+        </View>
         <View className='lesson-select-field' onClick={() => setSelectingLesson(true)}>
           <Text>{displayLesson(selectedLesson)}</Text>
           <Icon name='chevron-down' size={20} className='select-arrow' />
         </View>
       </View>
 
-      <View className='change-section'>
-        <Text className='change-label'>变更类型</Text>
+      <View className='change-section change-section-type'>
+        <View className='change-section-header'>
+          <View className='change-section-icon'>
+            <Icon name='arrow-right-left' size={20} />
+          </View>
+          <Text className='change-label'>变更类型</Text>
+        </View>
         <View className='chip-row'>
           <SoftChip label='孩子请假' active={changeType === 'leave'} onClick={() => setChangeType('leave')} />
           <SoftChip label='临时调课' active={changeType === 'reschedule'} onClick={() => setChangeType('reschedule')} />
         </View>
       </View>
 
-      <View className='change-section'>
-        <Text className='change-label'>原因归因</Text>
+      <View className='change-section change-section-reason'>
+        <View className='change-section-header'>
+          <View className='change-section-icon'>
+            <Icon name='message-square' size={20} />
+          </View>
+          <Text className='change-label'>原因归因</Text>
+        </View>
         <View className='chip-row reason-row'>
           {reasons.map((item) => (
             <SoftChip key={item} label={item} active={reason === item} onClick={() => setReason(item)} />
@@ -282,7 +297,12 @@ export default function LessonChangePage() {
       </View>
 
       <View className='change-section time-section'>
-        <Text className='change-label'>新上课时段</Text>
+        <View className='change-section-header'>
+          <View className='change-section-icon'>
+            <Icon name='repeat' size={20} />
+          </View>
+          <Text className='change-label'>新上课时段</Text>
+        </View>
         <View className='date-row lesson-change-date-row' onClick={() => setDatePickerOpen(true)}>
           <View className='sticker-icon sticker-icon-sage'>
             <Icon name='calendar-days' size={22} className='line-icon' />
@@ -305,7 +325,13 @@ export default function LessonChangePage() {
         </View>
       </View>
 
-      <View className='change-section'>
+      <View className='change-section change-section-description'>
+        <View className='change-section-header'>
+          <View className='change-section-icon'>
+            <Icon name='notebook-pen' size={20} />
+          </View>
+          <Text className='change-label'>原因说明</Text>
+        </View>
         <Input
           className='reason-input'
           value={description}

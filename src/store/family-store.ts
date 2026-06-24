@@ -8,6 +8,7 @@ export const familyErrorMessage = (code: string, fallback = '操作失败，请�
   const map: Record<string, string> = {
     FAMILY_MEMBER_LIMIT_REACHED: '当前家庭最多支持 2 位成员',
     USER_ALREADY_IN_FAMILY: '该手机号已在当前家庭中',
+    USER_ALREADY_IN_OTHER_FAMILY: '该手机号已加入其他家庭，不能重复邀请',
     CANNOT_REMOVE_LAST_MEMBER: '至少需要保留一位家庭成员',
     FAMILY_INVITE_EXPIRED: '邀请已过期，请重新发送',
     FAMILY_INVITE_NOT_FOUND: '邀请不存在或已失效',

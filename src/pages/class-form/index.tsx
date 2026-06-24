@@ -6,6 +6,7 @@ import { defaultRecurringRule, type LessonTimeSlot, type TrainingClass } from '@
 import { classService, type ClassPayload } from '@/services/class-service'
 import { useChildStore } from '@/store/child-store'
 import { useClassStore } from '@/store/class-store'
+import { CLASS_ICON_OPTIONS, DEFAULT_CLASS_ICON, classIconLabel, classIconName, classIconPickerStyle } from '@/utils/class-icons'
 import { parseLocalDateTime, toLocalIso, todayInputValue } from '@/utils/date'
 import './index.scss'
 
@@ -61,6 +62,8 @@ export default function ClassFormPage() {
   const [childId, setChildId] = useState('')
   const [institutionName, setInstitutionName] = useState('')
   const [courseName, setCourseName] = useState('')
+  const [icon, setIcon] = useState(DEFAULT_CLASS_ICON)
+  const [iconPickerOpen, setIconPickerOpen] = useState(false)
   const [teacherName, setTeacherName] = useState('')
   const [teacherPhone, setTeacherPhone] = useState('')
   const [totalHours, setTotalHours] = useState('20')
@@ -98,6 +101,7 @@ export default function ClassFormPage() {
     setChildId(initial.childId)
     setInstitutionName(initial.institutionName)
     setCourseName(initial.courseName)
+    setIcon(classIconName(initial.icon))
     setTeacherName(initial.teacherName ?? '')
     setTeacherPhone(initial.teacherPhone ?? '')
     setTotalHours(String(initial.totalHours))
@@ -135,6 +139,7 @@ export default function ClassFormPage() {
       institutionName: trimmedInstitutionName,
       className: trimmedCourseName || trimmedInstitutionName || '未命名班级',
       courseName: trimmedCourseName,
+      icon,
       teacherName: teacherName.trim() || null,
       teacherPhone: teacherPhone.trim() || null,
       totalHours: Number(totalHours),
@@ -249,9 +254,9 @@ export default function ClassFormPage() {
   }
 
   return (
-    <PageShell title={title} customNavbar>
+    <PageShell title={title} customNavbar className='class-form-page'>
       <ErrorView text={error} />
-      <StickerCard className='form-section'>
+      <StickerCard className='form-section form-section-basic'>
         <SectionHeader icon='school' title='基本信息' />
         {children.length > 0 && (
           <Picker mode='selector' range={children.map((child) => child.name)} value={childIndex} onChange={(event) => setChildId(children[Number(event.detail.value)]?.id)}>
@@ -267,10 +272,21 @@ export default function ClassFormPage() {
         )}
         <Field icon='building' label='机构名称' value={institutionName} setValue={setInstitutionName} />
         <Field icon='palette' label='课程名称' value={courseName} setValue={setCourseName} />
+        <View className='icon-picker-field' onClick={() => setIconPickerOpen(true)}>
+          <Text className='floating-label'>课程图标</Text>
+          <View className='selected-class-icon' style={classIconPickerStyle(icon)}>
+            <Icon name={classIconName(icon)} size={22} />
+          </View>
+          <View className='icon-picker-copy'>
+            <Text className='icon-picker-title'>{classIconLabel(icon)}</Text>
+            <Text className='icon-picker-subtitle'>选择一个和课程匹配的图标</Text>
+          </View>
+          <Icon name='chevron-right' size={18} className='select-arrow' />
+        </View>
         <Field icon='person' label='老师姓名（选填）' value={teacherName} setValue={setTeacherName} />
         <Field icon='phone' label='老师电话（选填）' value={teacherPhone} setValue={setTeacherPhone} type='number' />
       </StickerCard>
-      <StickerCard className='form-section'>
+      <StickerCard className='form-section form-section-budget'>
         <SectionHeader icon='fee' title='课时与费用' />
         <View className='two-column lesson-fee-fields'>
           <Field icon='clock' label='总课时' value={totalHours} setValue={setTotalHours} type='number' compact />
@@ -279,7 +295,7 @@ export default function ClassFormPage() {
         {mode !== 'renew' && <Field icon='history' label='历史已消耗课时' value={historicalUsedHours} setValue={setHistoricalUsedHours} type='number' />}
         <Text className='form-note'>仅用于初始化剩余课时，不生成本月课次，也不计入本月消费。补打卡请按实际上课日期录入。</Text>
       </StickerCard>
-      <StickerCard className='form-section'>
+      <StickerCard className='form-section form-section-schedule'>
         <SectionHeader icon='repeat' title='开课与排课' />
         <View className='date-row' onClick={() => setDatePickerOpen(true)}>
           <View className='sticker-icon sticker-icon-sage'>
@@ -300,7 +316,10 @@ export default function ClassFormPage() {
           const slot = timeSlots[day] ?? defaultSlot(day)
           return (
             <View key={day} className='time-slot-card'>
-              <Text className='time-slot-title'>{weekdays[day]}</Text>
+              <View className='time-slot-title-row'>
+                <Icon name='clock-3' size={18} className='time-slot-icon' />
+                <Text className='time-slot-title'>{weekdays[day]}</Text>
+              </View>
               <View className='two-column'>
                 <View className='time-button' onClick={() => openTimePicker(day, true)}>
                   <Text>开始</Text>
@@ -328,6 +347,44 @@ export default function ClassFormPage() {
         <Text>开启后，系统将自动为课程计划预留日历入口</Text>
       </View>
       <DatePickerModal open={datePickerOpen} value={startDate} onChange={setStartDate} onClose={() => setDatePickerOpen(false)} />
+      {iconPickerOpen && (
+        <View className='class-icon-modal-scrim' onClick={() => setIconPickerOpen(false)}>
+          <View className='class-icon-modal' onClick={(event) => event.stopPropagation()}>
+            <View className='class-icon-modal-header'>
+              <Text className='class-icon-modal-title'>选择课程图标</Text>
+              <View className='class-icon-close' onClick={() => setIconPickerOpen(false)}>
+                <Icon name='x' size={20} />
+              </View>
+            </View>
+            <View className='class-icon-grid'>
+              {CLASS_ICON_OPTIONS.map((item) => {
+                const selected = item.value === classIconName(icon)
+                return (
+                  <View
+                    key={item.value}
+                    className={`class-icon-option ${selected ? 'class-icon-option-selected' : ''}`}
+                    style={classIconPickerStyle(item.value)}
+                    onClick={() => {
+                      setIcon(item.value)
+                      setIconPickerOpen(false)
+                    }}
+                  >
+                    <View className='class-icon-option-mark'>
+                      <Icon name={item.value} size={28} />
+                    </View>
+                    <Text className='class-icon-option-label'>{item.label}</Text>
+                    {selected && (
+                      <View className='class-icon-check'>
+                        <Icon name='check' size={13} />
+                      </View>
+                    )}
+                  </View>
+                )
+              })}
+            </View>
+          </View>
+        </View>
+      )}
       <TimePickerModal
         open={Boolean(timePickerTarget && timePickerSlot)}
         hour={timePickerTarget?.pickStart ? timePickerSlot?.startHour ?? 10 : timePickerSlot?.endHour ?? 12}

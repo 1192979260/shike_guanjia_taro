@@ -9,13 +9,17 @@ export type LessonChangeStatus = 'normal' | 'leave' | 'rescheduled' | 'cancelled
 export type AttendanceType = 'checkin' | 'early_attempt' | 'backdated'
 export type LeaveStatus = 'approved' | 'cancelled'
 export type FamilyRelation = 'mother' | 'father'
+export type FamilyMemberStatus = 'pending' | 'active'
 export type ThemeSkin = 'warm' | 'fresh' | 'classic'
+export type ChildGender = 'male' | 'female'
+export type ChildColor = `#${string}`
 
 export interface User {
   id: string
   phone: string
   nickname?: string | null
   avatarUrl?: string | null
+  relation?: FamilyRelation | null
   createdAt: string
 }
 
@@ -23,6 +27,8 @@ export interface FamilyMember {
   id: string
   userId: string
   relation: FamilyRelation
+  phone?: string
+  status?: FamilyMemberStatus
   displayName?: string | null
   createdAt: string
 }
@@ -33,9 +39,17 @@ export interface Family {
   members: FamilyMember[]
 }
 
+export interface RegisterContext {
+  phone: string
+  invited: boolean
+  relation?: FamilyRelation
+}
+
 export interface Child {
   id: string
   name: string
+  gender?: ChildGender | null
+  color?: ChildColor | null
   age?: number | null
   avatarUrl?: string | null
   familyId: string
@@ -65,6 +79,7 @@ export interface TrainingClass {
   institutionName: string
   className: string
   courseName: string
+  icon?: string | null
   teacherName?: string | null
   teacherPhone?: string | null
   totalHours: number

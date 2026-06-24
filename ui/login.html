@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="zh-Hans" style=""><head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Lesson Butler - 登录</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "outline-variant": "#dbc0c2",
+                "primary-fixed-dim": "#ffb2bc",
+                "on-tertiary": "#ffffff",
+                "surface-tint": "#9d3f51",
+                "surface-dim": "#dfd8d9",
+                "on-primary-fixed-variant": "#7e273a",
+                "on-secondary": "#ffffff",
+                "secondary": "#805434",
+                "surface-container-highest": "#e7e1e2",
+                "text-main": "#4A3F3F",
+                "on-primary-container": "#782235",
+                "secondary-fixed": "#ffdcc5",
+                "on-tertiary-fixed": "#370b17",
+                "on-primary": "#ffffff",
+                "tertiary-fixed-dim": "#feb2be",
+                "on-tertiary-fixed-variant": "#6d3641",
+                "tertiary-container": "#e39ba7",
+                "background": "#fff8f9",
+                "secondary-fixed-dim": "#f4ba93",
+                "surface-container-low": "#f9f2f3",
+                "success-green": "#4CD964",
+                "on-secondary-fixed-variant": "#653d1f",
+                "on-secondary-fixed": "#301400",
+                "on-secondary-container": "#794e2e",
+                "on-error-container": "#93000a",
+                "inverse-surface": "#323031",
+                "primary": "#9d3f51",
+                "surface-variant": "#e7e1e2",
+                "primary-fixed": "#ffd9dd",
+                "on-surface-variant": "#554244",
+                "text-muted": "#8E7F7F",
+                "on-background": "#1d1b1c",
+                "surface-container-high": "#ede7e8",
+                "on-primary-fixed": "#400012",
+                "on-tertiary-container": "#67313c",
+                "tertiary": "#884d58",
+                "on-error": "#ffffff",
+                "on-surface": "#1d1b1c",
+                "error-container": "#ffdad6",
+                "inverse-primary": "#ffb2bc",
+                "error": "#ba1a1a",
+                "outline": "#887274",
+                "surface-container": "#f3eced",
+                "surface-container-lowest": "#ffffff",
+                "warning-orange": "#FF9500",
+                "secondary-container": "#fdc39b",
+                "surface": "#fff8f9",
+                "danger-red": "#FF3B30",
+                "inverse-on-surface": "#f6eff0",
+                "tertiary-fixed": "#ffd9de",
+                "surface-bright": "#fff8f9",
+                "primary-container": "#ff8c9e"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "2xl": "1rem",
+                "3xl": "1.5rem",
+                "4xl": "2rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "xl": "32px",
+                "xs": "8px",
+                "gutter": "12px",
+                "container-margin": "20px",
+                "md": "16px",
+                "sm": "12px",
+                "base": "4px",
+                "lg": "24px"
+              },
+              "fontFamily": {
+                "headline-lg": ["Plus Jakarta Sans"],
+                "display-lg": ["Plus Jakarta Sans"],
+                "label-lg": ["Be Vietnam Pro"],
+                "label-md": ["Be Vietnam Pro"],
+                "headline-md": ["Plus Jakarta Sans"],
+                "body-md": ["Be Vietnam Pro"],
+                "body-lg": ["Be Vietnam Pro"],
+                "headline-sm": ["Plus Jakarta Sans"]
+              }
+            }
+          }
+        }
+      </script>
+    <style>
+        body {
+          background-color: #fff8f9;
+          color: #4A3F3F;
+          -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sticker-shadow {
+          box-shadow: 0 12px 32px -4px rgba(255, 140, 158, 0.12);
+        }
+        .active-scale:active {
+          transform: scale(0.96);
+        }
+        .playful-bg {
+          background: radial-gradient(circle at 50% 20%, #ffeef0 0%, #fff8f9 100%);
+        }
+        .floating-element {
+          animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-10px); }
+        }
+        .agreement-link {
+          color: #9d3f51;
+          font-weight: 500;
+        }
+        .login-btn-shadow {
+          box-shadow: 0 8px 24px -6px rgba(157, 63, 81, 0.5);
+        }
+      </style>
+    </head>
+    <body class="font-body-md text-body-md antialiased overflow-hidden">
+    <!-- Main Canvas -->
+    <main class="relative h-screen w-full flex flex-col playful-bg overflow-hidden justify-center">
+    <!-- Background Decorations -->
+    <div class="absolute inset-0 pointer-events-none opacity-40">
+    <span class="material-symbols-outlined absolute top-10 left-10 text-primary-container text-4xl floating-element" style="animation-delay: 0s;">cloud</span>
+    <span class="material-symbols-outlined absolute top-40 right-10 text-secondary-container text-3xl floating-element" style="animation-delay: 1s;">star</span>
+    <span class="material-symbols-outlined absolute top-1/2 left-4 text-tertiary-container text-2xl floating-element" style="animation-delay: 2s;">edit</span>
+    <span class="material-symbols-outlined absolute bottom-1/4 right-8 text-primary-container/60 text-5xl floating-element" style="animation-delay: 0.5s;">wb_sunny</span>
+    <span class="material-symbols-outlined absolute bottom-40 left-12 text-secondary-container/50 text-2xl floating-element" style="animation-delay: 1.5s;">draw</span>
+    </div>
+    <!-- Top Section: Brand Identity & Welcome -->
+    <section class="relative flex-none px-container-margin text-center z-10">
+    <div class="flex flex-col items-center">
+    <div class="relative w-56 h-56 mb-4">
+    <div class="absolute inset-0 bg-primary-container/10 rounded-full blur-3xl scale-150"></div>
+    <div class="relative w-full h-full flex items-center justify-center overflow-visible">
+    <img alt="A cute, soft 3D illustration of a friendly digital assistant character" class="w-full h-full object-contain floating-element" src="https://lh3.googleusercontent.com/aida/AP1WRLum25NhPOMdo9jjc5hluBb1enWOZdgKGVtFsuZyrZIrUxN2qv-R3powE00UlmiOFhkL_3W5Ypk9B6nYlGm5qo4l737zLZM3rvUjwbilD_hqihWK4xcmEZwrNzRR8TH0xXtqV4gHUdwU2jYdT6tTlEgsyVPNnzR9P0FkrSxBTSSmy3LkLGOcbBf033iJD3vipsA0XfUErbnYEwCyc4JQLlnEdaw-V1ZRkqaHpza16h2hVYb7QVhIPBRm3wr4">
+    </div>
+    </div>
+    <div class="space-y-1">
+    <h1 class="font-display-lg text-display-lg text-primary tracking-tight">Lesson Butler</h1>
+    <p class="font-body-md text-text-muted px-12 leading-tight">欢迎回来！让管理孩子的课程变得像贴贴纸一样有趣和简单。</p>
+    </div>
+    </div>
+    </section>
+    <!-- Middle Section: Call to Action -->
+    <section class="flex flex-col justify-center px-container-margin z-10 pt-8">
+    <div class="flex flex-col gap-md max-w-sm mx-auto w-full">
+    <!-- Primary Action: Mobile Login -->
+    <button class="active-scale w-full h-[56px] bg-primary text-on-primary rounded-full font-headline-sm text-headline-sm flex items-center justify-center gap-sm login-btn-shadow transition-all hover:brightness-105" id="login-btn">
+    <span class="material-symbols-outlined">smartphone</span>
+    <span class="">手机号一键登录</span>
+    </button>
+    </div>
+    </section>
+    <!-- Bottom Section: Legal & Policies -->
+    <section class="flex-none px-container-margin z-10 pt-8">
+    <div class="bg-surface-container-low/60 backdrop-blur-md rounded-3xl p-lg border border-white/40">
+    <div class="flex gap-sm items-start">
+    <div class="pt-1">
+    <input class="w-5 h-5 rounded-full border-primary-fixed-dim text-primary focus:ring-primary-fixed-dim focus:ring-offset-background transition-colors cursor-pointer" id="agreement" type="checkbox">
+    </div>
+    <label class="text-label-md font-label-md text-text-muted leading-relaxed" for="agreement">
+              请阅读并同意以下条款，以便我们为您提供更好的服务。允许我们在必要场景下，合理使用您的个人信息。
+              <br>
+    <a class="agreement-link" href="#">《用户服务协议》</a>、
+              <a class="agreement-link" href="#">《隐私政策》</a>
+              及内容使用规定。
+            </label>
+    </div>
+    </div>
+    </section>
+    <!-- Success Feedback Overlay -->
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-background/90 backdrop-blur-sm pointer-events-none opacity-0 transition-opacity duration-300" id="success-overlay">
+    <div class="bg-surface-container-lowest rounded-4xl p-xl flex flex-col items-center gap-md sticker-shadow transform scale-90 transition-transform duration-300" id="success-sticker">
+    <div class="w-20 h-20 bg-success-green/20 rounded-full flex items-center justify-center text-success-green">
+    <span class="material-symbols-outlined text-[48px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+    </div>
+    <div class="text-center">
+    <h3 class="font-headline-md text-headline-md text-text-main">欢迎回来！</h3>
+    <p class="font-body-md text-body-md text-text-muted">正在为您同步课程数据...</p>
+    </div>
+    </div>
+    </div>
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          const loginBtn = document.getElementById('login-btn');
+          const agreementCheckbox = document.getElementById('agreement');
+          const successOverlay = document.getElementById('success-overlay');
+          const successSticker = document.getElementById('success-sticker');
+    
+          loginBtn.addEventListener('click', () => {
+            if (!agreementCheckbox.checked) {
+              const container = agreementCheckbox.closest('.bg-surface-container-low');
+              container.classList.add('animate-bounce');
+              setTimeout(() => container.classList.remove('animate-bounce'), 1000);
+              alert('请先勾选并同意服务协议和隐私政策');
+              return;
+            }
+    
+            successOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            successSticker.classList.remove('scale-90');
+            successSticker.classList.add('scale-100');
+    
+            setTimeout(() => {
+              console.log('Login successful - Redirecting to Dashboard...');
+            }, 2000);
+          });
+        });
+      </script>
+    
+    
+    
+    
+    </body></html>

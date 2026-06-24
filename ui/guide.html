@@ -1,0 +1,287 @@
+<!DOCTYPE html><html class="light" lang="zh-CN"><head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>欢迎来到 Lesson Butler</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "warning-orange": "#FF9500",
+                            "secondary-fixed": "#ffdcc5",
+                            "on-tertiary-container": "#67313c",
+                            "text-main": "#4A3F3F",
+                            "surface-tint": "#9d3f51",
+                            "on-secondary-fixed-variant": "#653d1f",
+                            "on-tertiary-fixed-variant": "#6d3641",
+                            "on-primary": "#ffffff",
+                            "on-tertiary": "#ffffff",
+                            "on-error-container": "#93000a",
+                            "background": "#fff8f9",
+                            "on-secondary-container": "#794e2e",
+                            "inverse-on-surface": "#f6eff0",
+                            "text-muted": "#8E7F7F",
+                            "on-secondary-fixed": "#301400",
+                            "inverse-primary": "#ffb2bc",
+                            "on-surface": "#1d1b1c",
+                            "tertiary-fixed-dim": "#feb2be",
+                            "outline-variant": "#dbc0c2",
+                            "on-tertiary-fixed": "#370b17",
+                            "danger-red": "#FF3B30",
+                            "surface-container": "#f3eced",
+                            "success-green": "#4CD964",
+                            "primary-fixed": "#ffd9dd",
+                            "surface-container-high": "#ede7e8",
+                            "surface-dim": "#dfd8d9",
+                            "on-secondary": "#ffffff",
+                            "error": "#ba1a1a",
+                            "tertiary": "#884d58",
+                            "primary-container": "#ff8c9e",
+                            "on-primary-fixed-variant": "#7e273a",
+                            "surface-variant": "#e7e1e2",
+                            "secondary": "#805434",
+                            "surface-container-highest": "#e7e1e2",
+                            "surface-bright": "#fff8f9",
+                            "surface-container-low": "#f9f2f3",
+                            "tertiary-container": "#e39ba7",
+                            "secondary-fixed-dim": "#f4ba93",
+                            "on-surface-variant": "#554244",
+                            "primary-fixed-dim": "#ffb2bc",
+                            "on-primary-container": "#782235",
+                            "error-container": "#ffdad6",
+                            "primary": "#9d3f51",
+                            "surface-container-lowest": "#ffffff",
+                            "inverse-surface": "#323031",
+                            "on-background": "#1d1b1c",
+                            "tertiary-fixed": "#ffd9de",
+                            "on-primary-fixed": "#400012",
+                            "secondary-container": "#fdc39b",
+                            "surface": "#fff8f9",
+                            "on-error": "#ffffff",
+                            "outline": "#887274"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "xl": "32px",
+                            "base": "4px",
+                            "xs": "8px",
+                            "sm": "12px",
+                            "gutter": "12px",
+                            "md": "16px",
+                            "lg": "24px",
+                            "container-margin": "20px"
+                        },
+                        "fontFamily": {
+                            "headline-md": ["Plus Jakarta Sans"],
+                            "display-lg": ["Plus Jakarta Sans"],
+                            "body-lg": ["Be Vietnam Pro"],
+                            "label-md": ["Be Vietnam Pro"],
+                            "headline-lg": ["Plus Jakarta Sans"],
+                            "body-md": ["Be Vietnam Pro"],
+                            "label-lg": ["Be Vietnam Pro"],
+                            "headline-lg-mobile": ["Plus Jakarta Sans"],
+                            "headline-sm": ["Plus Jakarta Sans"]
+                        },
+                        "fontSize": {
+                            "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                            "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                            "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                            "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                            "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                            "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+                        }
+                    },
+                },
+            }
+        </script>
+    <style>
+            .onboarding-gradient {
+                background: radial-gradient(circle at top right, #FFF1F3 0%, #FFF8F9 100%);
+            }
+            .step-transition {
+                transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+            }
+            .active-dot {
+                width: 24px;
+                background-color: #ff8c9e;
+            }
+            .sticker-shadow {
+                box-shadow: 0 10px 25px -5px rgba(255, 140, 158, 0.15);
+            }
+            .blob {
+                position: absolute;
+                z-index: 0;
+                filter: blur(40px);
+                border-radius: 50%;
+                opacity: 0.4;
+            }
+        </style>
+    <style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+      </style>
+      </head>
+    <body class="bg-background text-on-surface font-body-md overflow-hidden h-screen w-full flex flex-col">
+    <div class="blob w-64 h-64 bg-primary-fixed top-[-50px] right-[-50px]"></div>
+    <div class="blob w-48 h-48 bg-secondary-fixed bottom-[-20px] left-[-20px]"></div>
+    <div class="relative flex-1 w-full flex items-center justify-center" id="onboarding-carousel">
+    <!-- Step 1 -->
+    <div class="step-transition absolute inset-0 flex flex-col items-center justify-center px-container-margin transform translate-x-0 opacity-100" data-step="0">
+    <div class="relative w-full max-w-sm mb-xl">
+    <div class="bg-surface-container-lowest rounded-[40px] p-xs sticker-shadow">
+    <img class="w-full aspect-[4/5] object-cover rounded-[32px]" data-alt="A warm and gentle digital illustration of a smiling mother sitting on a soft cream sofa, organizing colorful schedule blocks on a tablet. The room is filled with soft afternoon sunlight, featuring pastel tones of coral pink and light peach. The atmosphere is peaceful, organized, and encouraging, embodying a modern sticker-book aesthetic for busy parents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrAXdkxmaqKQU2zxsgQHvkH8ZyNdqR-FfyEMwfRU0BaE65BKkQdlBGJZ5EUJJ1_UATeb6hXVXgCypRKMrLn_SC5qvGEzbJztFeO5WVn6xTFF-yUAXoddNivWVy-IY9ruBa228M3QpxcrrkIbPX9lF7aRfV0gI14Uh02bCDze3Hyl69YqoiHUYOADy189c7aAR-8AJng-jtdu4f3IbaabCTXYayjK9RnY_F2iL9X1Fl4AfHDQ1G2Z6FL-u7g2rQQmezDKcu0cQeBqet">
+    </div>
+    <div class="absolute -bottom-4 -right-4 bg-primary-container text-on-primary-container p-md rounded-2xl sticker-shadow animate-bounce">
+    <span class="material-symbols-outlined text-[32px]">auto_stories</span>
+    </div>
+    </div>
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary text-center mb-md">多娃排课不再乱</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant text-center max-w-[280px]">告别混乱的手写日程，轻松管理每个宝贝的兴趣班。一切井井有条，从这一刻开始。</p>
+    </div>
+    <!-- Step 2 -->
+    <div class="step-transition absolute inset-0 flex flex-col items-center justify-center px-container-margin transform translate-x-full opacity-0" data-step="1">
+    <div class="relative w-full max-w-sm mb-xl">
+    <div class="bg-surface-container-lowest rounded-[40px] p-xs sticker-shadow">
+    <img class="w-full aspect-[4/5] object-cover rounded-[32px]" data-alt="A minimalist and cozy digital rendering of a progress dashboard displaying colorful circular bars. Each bar represents a child's remaining lessons, styled with a tactile sticker feel. The background is a clean, pale pink, and the lighting is soft and diffused, creating a calm and rewarding visual experience for monitoring educational progress." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXl6QZA3HrFo-9KF3s09Tw0FMRpNh8TcOcTW9Lfesjpz8RfXTIlSYKWzYQ-JL5JRFMlHYHHuxc49--M__H5Aoyt02eBid1QsT2EghfjWplAzGOYVTzKiOeNyCml13ux8pCDP8XZJcTxQndzbARijtaM3YOQ4-t5ptcMtSK4K0dGbbCW9IuonK0VMEW4gWlOWc-hahlC3Pxo4tkLNzv7x0Wyhz8gAnzydREJXUnN3VUog81hBbckhUvOkAjC4IekacIv3NY6V4dcjpn">
+    </div>
+    <div class="absolute -bottom-4 -left-4 bg-secondary-container text-on-secondary-container p-md rounded-2xl sticker-shadow">
+    <span class="material-symbols-outlined text-[32px]">verified</span>
+    </div>
+    </div>
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary text-center mb-md">剩余课时一眼看</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant text-center max-w-[280px]">可视化的进度条提醒，精准掌控剩余课时。再也不用翻找收据，省心就是这么简单。</p>
+    </div>
+    <!-- Step 3 -->
+    <div class="step-transition absolute inset-0 flex flex-col items-center justify-center px-container-margin transform translate-x-full opacity-0" data-step="2">
+    <div class="relative w-full max-w-sm mb-xl">
+    <div class="bg-surface-container-lowest rounded-[40px] p-xs sticker-shadow">
+    <img class="w-full aspect-[4/5] object-cover rounded-[32px]" data-alt="A joyful and bright digital art scene showing two happy children holding hands and running through a field of abstract, soft-edged flowers. The style is painterly and warm, with a dominant palette of coral pink, cream, and sunny orange. The image evokes a sense of freedom and accomplishment, symbolizing the time saved for parents to enjoy with their children." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUsSinDS851U1IX9FzB6ucvhPqXYp9L1EKB6VyRPLnP-hXHHVapkJXEnCXBGr24B60c-ImK02TEg6u543wR5UjjdCNoaWJgUTOo6nWZ8im4l_133N8FkMClrIHQWZNwypigQ5q4NB57HPdQNVG6cuvGRjg-XxdVvvzP5CmSAO2EwUz6ARZDUzZDJCSdbvw8JJ8Uht0pI8ne8s0KXtQkxjNqkhskAYMqhJGdStX4zqQUaaw2k3r2P9pMefy9ynyTb0SOT5FWyLxRptO">
+    </div>
+    <div class="absolute -top-4 -right-4 bg-tertiary-container text-on-tertiary-container p-md rounded-2xl sticker-shadow">
+    <span class="material-symbols-outlined text-[32px]">favorite</span>
+    </div>
+    </div>
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary text-center mb-md">把时间留给陪伴</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant text-center max-w-[280px]">Lesson Butler 帮您打理琐事，您只需享受与孩子们共度的温馨时光。成为更从容的妈妈。</p>
+    </div>
+    </div>
+    <!-- Controls -->
+    <div class="px-container-margin pb-xl pt-md flex flex-col items-center gap-xl relative z-10">
+    <!-- Pagination Dots -->
+    <div class="flex gap-xs">
+    <div class="h-2 rounded-full active-dot transition-all duration-300 bg-primary-container" id="dot-0"></div>
+    <div class="h-2 w-2 rounded-full bg-outline-variant transition-all duration-300" id="dot-1"></div>
+    <div class="h-2 w-2 rounded-full bg-outline-variant transition-all duration-300" id="dot-2"></div>
+    </div>
+    <!-- Action Buttons -->
+    <div class="w-full flex flex-col gap-sm">
+    <button class="w-full h-12 bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-full flex items-center justify-center gap-xs shadow-lg active:scale-95 transition-all" id="next-btn">
+    <span>继续探索</span>
+    <span class="material-symbols-outlined">arrow_forward</span>
+    </button>
+    <button class="w-full h-12 text-on-surface-variant font-label-lg text-label-lg rounded-full hover:bg-surface-container-low transition-colors" id="skip-btn">
+                    跳过引导
+                </button>
+    </div>
+    </div>
+    <script>
+            let currentStep = 0;
+            const totalSteps = 3;
+            const steps = document.querySelectorAll('[data-step]');
+            const dots = [document.getElementById('dot-0'), document.getElementById('dot-1'), document.getElementById('dot-2')];
+            const nextBtn = document.getElementById('next-btn');
+            const skipBtn = document.getElementById('skip-btn');
+    
+            function updateCarousel() {
+                steps.forEach((step, index) => {
+                    const stepNum = parseInt(step.dataset.step);
+                    if (stepNum === currentStep) {
+                        step.classList.remove('translate-x-full', '-translate-x-full', 'opacity-0');
+                        step.classList.add('translate-x-0', 'opacity-100');
+                    } else if (stepNum < currentStep) {
+                        step.classList.remove('translate-x-0', 'translate-x-full', 'opacity-100');
+                        step.classList.add('-translate-x-full', 'opacity-0');
+                    } else {
+                        step.classList.remove('translate-x-0', '-translate-x-full', 'opacity-100');
+                        step.classList.add('translate-x-full', 'opacity-0');
+                    }
+                });
+    
+                dots.forEach((dot, index) => {
+                    if (index === currentStep) {
+                        dot.classList.add('active-dot', 'bg-primary-container');
+                        dot.classList.remove('w-2', 'bg-outline-variant');
+                    } else {
+                        dot.classList.remove('active-dot', 'bg-primary-container');
+                        dot.classList.add('w-2', 'bg-outline-variant');
+                    }
+                });
+    
+                if (currentStep === totalSteps - 1) {
+                    nextBtn.innerHTML = `<span>立即开启</span><span class="material-symbols-outlined">rocket_launch</span>`;
+                    nextBtn.classList.replace('bg-primary-container', 'bg-primary');
+                    nextBtn.classList.replace('text-on-primary-container', 'text-on-primary');
+                    skipBtn.style.visibility = 'hidden';
+                } else {
+                    nextBtn.innerHTML = `<span>继续探索</span><span class="material-symbols-outlined">arrow_forward</span>`;
+                    nextBtn.classList.replace('bg-primary', 'bg-primary-container');
+                    nextBtn.classList.replace('text-on-primary', 'text-on-primary-container');
+                    skipBtn.style.visibility = 'visible';
+                }
+            }
+    
+            nextBtn.addEventListener('click', () => {
+                if (currentStep < totalSteps - 1) {
+                    currentStep++;
+                    updateCarousel();
+                } else {
+                    // Final Action: Complete Onboarding
+                    nextBtn.classList.add('scale-90');
+                    setTimeout(() => {
+                        alert('欢迎开启您的 Lesson Butler 之旅！');
+                        // In a real app, redirection happens here
+                    }, 150);
+                }
+            });
+    
+            skipBtn.addEventListener('click', () => {
+                currentStep = totalSteps - 1;
+                updateCarousel();
+            });
+    
+            // Simple touch/swipe detection for mobile feel
+            let touchStartX = 0;
+            document.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, false);
+    
+            document.addEventListener('touchend', e => {
+                let touchEndX = e.changedTouches[0].screenX;
+                if (touchStartX - touchEndX > 50) { // Swipe Left
+                    if (currentStep < totalSteps - 1) {
+                        currentStep++;
+                        updateCarousel();
+                    }
+                } else if (touchEndX - touchStartX > 50) { // Swipe Right
+                    if (currentStep > 0) {
+                        currentStep--;
+                        updateCarousel();
+                    }
+                }
+            }, false);
+        </script>
+    </body></html>

@@ -1,0 +1,27 @@
+{
+  "author": "卡码大模型",
+  "imageUrls": [
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/UVianz7ybbib5ibt7QRCnQcCnzNgk0mkdQ2r8MwSzB2prpOcLVePBcRic6nWayiaS2ibGPetHibzK2FjPRnuwOkvOlMMslYG39Vs6qz4KvVV6yV3J0/640?wx_fmt=png&from=appmsg#imgIndex=0",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/UVianz7ybbib5VhgQ950cibMq62UOazuqj9pCxcDjFeYDtdKpDxibs3afrOZlXrB6sePlkeDPoQ3DbjiazXPLGU0Y5VUmXYJPkDKDReEcKF8mf0M/640?wx_fmt=png&from=appmsg#imgIndex=1"
+  ],
+  "locationName": "广东",
+  "publishTime": "2026年6月23日 17:30",
+  "title": "面试官：“最近Loop Engineering很火， 说说到底在循环什么？”，我：“上下文、状态与记忆、预算、可用工具集、终止与收敛判断。”",
+  "url": "https://mp.weixin.qq.com/s/eOnebiqF6MdSKuPK3EO2sQ",
+  "localImages": [
+    {
+      "originalUrl": "https://mmbiz.qpic.cn/sz_mmbiz_png/UVianz7ybbib5ibt7QRCnQcCnzNgk0mkdQ2r8MwSzB2prpOcLVePBcRic6nWayiaS2ibGPetHibzK2FjPRnuwOkvOlMMslYG39Vs6qz4KvVV6yV3J0/640?wx_fmt=png&from=appmsg#imgIndex=0",
+      "fileName": "01.png",
+      "relPath": "images/01.png",
+      "downloaded": true,
+      "error": ""
+    },
+    {
+      "originalUrl": "https://mmbiz.qpic.cn/sz_mmbiz_png/UVianz7ybbib5VhgQ950cibMq62UOazuqj9pCxcDjFeYDtdKpDxibs3afrOZlXrB6sePlkeDPoQ3DbjiazXPLGU0Y5VUmXYJPkDKDReEcKF8mf0M/640?wx_fmt=png&from=appmsg#imgIndex=1",
+      "fileName": "02.png",
+      "relPath": "images/02.png",
+      "downloaded": true,
+      "error": ""
+    }
+  ]
+}

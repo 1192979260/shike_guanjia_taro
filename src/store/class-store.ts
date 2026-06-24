@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import type { ClassStatus, TrainingClass } from '@/models'
 import { classService, type ClassPayload } from '@/services/class-service'
+import { classIconName } from '@/utils/class-icons'
 import { toTimestamp } from '@/utils/date'
 import { useDataSyncStore } from './data-sync-store'
 
@@ -31,6 +32,7 @@ interface ClassState {
 
 const normalizeClass = (cls: TrainingClass): TrainingClass => ({
   ...cls,
+  icon: classIconName(cls.icon),
   historicalUsedHours: cls.historicalUsedHours ?? cls.usedHours
 })
 

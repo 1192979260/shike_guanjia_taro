@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { Child } from '@/models'
+import type { Child, ChildColor, ChildGender } from '@/models'
 import { childService } from '@/services/child-service'
 import { useDataSyncStore } from './data-sync-store'
 
@@ -8,8 +8,8 @@ interface ChildState {
   isLoading: boolean
   error?: string
   loadChildren: () => Promise<void>
-  addChild: (name: string, age?: number | null, avatarUrl?: string | null) => Promise<Child | undefined>
-  updateChild: (child: Child) => Promise<void>
+  addChild: (name: string, age?: number | null, gender?: ChildGender | null, color?: ChildColor | null, avatarUrl?: string | null) => Promise<Child | undefined>
+  updateChild: (child: Child) => Promise<Child | undefined>
   removeChild: (childId: string) => Promise<boolean>
 }
 
@@ -27,10 +27,10 @@ export const useChildStore = create<ChildState>((set, get) => ({
     }
   },
 
-  async addChild(name, age, avatarUrl) {
+  async addChild(name, age, gender, color, avatarUrl) {
     set({ isLoading: true, error: undefined })
     try {
-      const child = await childService.createChild({ name, age, avatarUrl })
+      const child = await childService.createChild({ name, age, gender, color, avatarUrl })
       set({ children: [...get().children, child], isLoading: false })
       useDataSyncStore.getState().markDataDirty()
       return child
@@ -49,8 +49,10 @@ export const useChildStore = create<ChildState>((set, get) => ({
         isLoading: false
       })
       useDataSyncStore.getState().markDataDirty()
+      return updated
     } catch (error) {
       set({ error: error instanceof Error ? error.message : '更新宝贝失败', isLoading: false })
+      return undefined
     }
   },
 

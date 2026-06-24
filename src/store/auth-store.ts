@@ -17,7 +17,7 @@ interface AuthState {
   onboardingDone: boolean
   restoreSession: () => Promise<void>
   login: (phone: string, password: string) => Promise<boolean>
-  register: (phone: string, password: string) => Promise<boolean>
+  register: (phone: string, password: string, relation?: User['relation']) => Promise<boolean>
   logout: () => Promise<void>
   clearLocalSession: () => void
   setOnboardingDone: () => void
@@ -53,6 +53,8 @@ registerUnauthorizedHandler(() => {
   }
 })
 
+let restoreSessionPromise: Promise<void> | undefined
+
 export const useAuthStore = create<AuthState>((set, get) => ({
   isInitialized: false,
   isLoggedIn: false,
@@ -60,46 +62,61 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   onboardingDone: false,
 
   async restoreSession() {
-    const onboardingDone = getBool(storageKeys.onboardingDone)
-    const token = getString(storageKeys.authToken)
-    if (!token) {
-      set({
-        isInitialized: true,
-        isLoggedIn: false,
-        phone: getString(storageKeys.authPhone),
-        familyId: getString(storageKeys.familyId),
-        onboardingDone
-      })
-      return
-    }
-    setAuthToken(token)
-    try {
-      const data = await authService.me()
-      saveSession(data.user.phone, token, data.family.id)
-      set({
-        isInitialized: true,
-        isLoggedIn: true,
-        user: data.user,
-        family: data.family,
-        phone: data.user.phone,
-        familyId: data.family.id,
-        onboardingDone,
-        error: undefined
-      })
-    } catch (error) {
-      clearSession()
-      set({
-        isInitialized: true,
-        isLoggedIn: false,
-        user: undefined,
-        family: undefined,
-        phone: undefined,
-        familyId: undefined,
-        onboardingDone,
-        error: error instanceof ApiError ? error.message : '登录已失效'
-      })
-      goLogin()
-    }
+    if (get().isInitialized) return
+    if (restoreSessionPromise) return restoreSessionPromise
+
+    restoreSessionPromise = (async () => {
+      const onboardingDone = getBool(storageKeys.onboardingDone)
+      const token = getString(storageKeys.authToken)
+      set({ isLoading: true, onboardingDone })
+
+      if (!token) {
+        set({
+          isInitialized: true,
+          isLoggedIn: false,
+          isLoading: false,
+          phone: getString(storageKeys.authPhone),
+          familyId: getString(storageKeys.familyId),
+          onboardingDone
+        })
+        return
+      }
+
+      setAuthToken(token)
+      try {
+        const data = await authService.me()
+        saveSession(data.user.phone, token, data.family.id)
+        set({
+          isInitialized: true,
+          isLoggedIn: true,
+          isLoading: false,
+          user: data.user,
+          family: data.family,
+          phone: data.user.phone,
+          familyId: data.family.id,
+          onboardingDone,
+          error: undefined
+        })
+      } catch (error) {
+        clearSession()
+        set({
+          isInitialized: true,
+          isLoggedIn: false,
+          isLoading: false,
+          user: undefined,
+          family: undefined,
+          phone: undefined,
+          familyId: undefined,
+          onboardingDone,
+          error: error instanceof ApiError ? error.message : '登录已失效'
+        })
+        goLogin()
+      }
+    })().finally(() => {
+      restoreSessionPromise = undefined
+    })
+
+    return restoreSessionPromise
   },
 
   async login(phone, password) {
@@ -122,10 +139,10 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
   },
 
-  async register(phone, password) {
+  async register(phone, password, relation = 'mother') {
     set({ isLoading: true, error: undefined })
     try {
-      const payload = await authService.register(phone, password)
+      const payload = await authService.register(phone, password, relation ?? 'mother')
       set({
         isLoading: false,
         isLoggedIn: true,

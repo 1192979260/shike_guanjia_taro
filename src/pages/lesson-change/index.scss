@@ -1,29 +1,58 @@
 @import '../../theme/tokens.scss';
 
+$form-primary: #9d3f51;
+$form-primary-container: #ff8c9e;
+$form-primary-fixed: #ffd9dd;
+$form-primary-fixed-dim: #ffb2bc;
+$form-secondary: #805434;
+$form-secondary-container: #fdc39b;
+$form-tertiary: #884d58;
+$form-tertiary-container: #e39ba7;
+$form-bg: #fff8f9;
+$form-card: #ffffff;
+$form-field: #f9f2f3;
+$form-field-active: #fff6f7;
+$form-outline: #dbc0c2;
+$form-text: #1d1b1c;
+$form-muted: #554244;
+$form-subtle: #887274;
+$form-danger: #ff3b30;
+$form-success: #4cd964;
+
 .lesson-change-page,
 .lesson-select-page {
   min-height: 100vh;
   box-sizing: border-box;
-  color: #4a3728;
-  background: $sand;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: $form-text;
+  background: $form-bg;
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 .lesson-change-page {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
   padding: 0 20px 40px;
 }
 
 .change-header {
   position: relative;
-  padding: 24px 0 0;
+  max-width: 640px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 22px 0 0;
 }
 
-.change-title-row {
+.change-title-row,
+.select-header-left,
+.change-section-header {
   display: flex;
   align-items: center;
+}
+
+.change-title-row,
+.select-header-left {
   gap: 12px;
 }
 
@@ -34,61 +63,88 @@
   width: 40px;
   height: 40px;
   flex-shrink: 0;
-  color: $text-primary;
+  border-radius: 50%;
+  color: $form-primary;
+  background: $form-field;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.change-back-button:active {
+  transform: scale(0.92);
+  background: $form-primary-fixed;
+}
+
+.change-title-icon,
+.select-header-icon,
+.current-lesson-icon,
+.change-section-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 12px;
 }
 
 .change-title-icon,
 .select-header-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 16px;
-  color: #cc704b;
-  background: rgba(204, 112, 75, 0.2);
+  color: $form-primary;
+  background: $form-primary-fixed-dim;
 }
 
 .change-page-title,
 .lesson-select-title {
   display: block;
-  color: #4a3728;
+  color: $form-text;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 24px;
-  font-weight: 800;
-  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 32px;
 }
 
 .change-subtitle {
   display: block;
-  margin: 8px 0 0 4px;
-  color: #8c7e73;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.5;
+  margin: 8px 0 0 52px;
+  color: $form-subtle;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.current-lesson-card,
+.change-section,
+.lesson-list-panel,
+.error-view {
+  max-width: 640px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.current-lesson-card,
+.change-section {
+  border: 1px solid rgba(157, 63, 81, 0.05);
+  border-radius: 32px;
+  background: $form-card;
+  box-shadow: 0 12px 24px rgba(255, 140, 158, 0.12);
 }
 
 .current-lesson-card {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
-  box-sizing: border-box;
+  gap: 14px;
   padding: 20px;
-  border: 1px solid rgba(190, 107, 69, 0.16);
-  border-radius: 32px;
-  background: rgba(248, 240, 226, 0.72);
 }
 
 .current-lesson-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 36px;
   height: 36px;
-  flex-shrink: 0;
-  margin-top: 4px;
-  border-radius: 12px;
-  color: #fff;
-  background: #cc704b;
+  margin-top: 2px;
+  color: $form-primary;
+  background: $form-primary-fixed;
 }
 
 .current-lesson-copy {
@@ -106,58 +162,221 @@
 }
 
 .current-class-name {
-  color: #4a3728;
+  overflow: hidden;
+  color: $form-text;
   font-size: 18px;
-  font-weight: 800;
-  line-height: 1.35;
+  font-weight: 600;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .current-lesson-text {
   margin-top: 4px;
-  color: #4a3728;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.45;
+  color: $form-muted;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
 }
 
 .change-section {
   display: block;
+  padding: 24px;
+}
+
+.change-section-header {
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.change-section-icon {
+  width: 32px;
+  height: 32px;
+  color: $form-primary;
+  background: $form-primary-fixed-dim;
+}
+
+.change-section-type .change-section-icon,
+.change-section-description .change-section-icon {
+  color: $form-secondary;
+  background: $form-secondary-container;
+}
+
+.change-section-reason .change-section-icon,
+.time-section .change-section-icon {
+  color: $form-tertiary;
+  background: $form-tertiary-container;
 }
 
 .change-label {
-  margin-bottom: 12px;
-  color: #4a3728;
+  color: $form-text;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 18px;
-  font-weight: 800;
-  line-height: 1.25;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.lesson-select-field,
+.reason-input {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid rgba(219, 192, 194, 0.55);
+  border-radius: 16px;
+  color: $form-text;
+  background: $form-field;
+  font-size: 16px;
+  font-weight: 400;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
 .lesson-select-field {
   position: relative;
-  box-sizing: border-box;
-  min-height: 58px;
-  padding: 16px 54px 16px 24px;
-  border: 2px solid rgba(204, 112, 75, 0.4);
-  border-radius: 24px;
-  color: #4a3728;
-  background: transparent;
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.35;
+  min-height: 52px;
+  padding: 15px 48px 15px 16px;
+  line-height: 22px;
+}
+
+.lesson-select-field:active,
+.reason-input:focus {
+  border-color: $form-primary-container;
+  background: $form-field-active;
+  box-shadow: 0 0 0 4px rgba(255, 140, 158, 0.1);
 }
 
 .select-arrow {
   position: absolute;
-  right: 24px;
+  right: 16px;
   top: 50%;
-  color: #8c7e73;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: $form-subtle;
   transform: translateY(-50%);
 }
 
 .chip-row {
   display: flex;
   flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-row .soft-chip {
+  min-height: 36px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid $form-outline;
+  border-radius: 999px;
+  color: $form-muted;
+  background: transparent;
+  box-shadow: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chip-row .soft-chip-active {
+  padding-left: 14px;
+  color: #ffffff;
+  border-color: $form-primary;
+  background: $form-primary;
+}
+
+.chip-row .soft-chip-active::before {
+  display: none;
+}
+
+.time-section {
+  display: block;
+}
+
+.lesson-change-date-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 18px;
+  align-items: center;
   gap: 12px;
+  min-height: 56px;
+  margin-bottom: 16px;
+  padding: 8px 4px 16px;
+  border-bottom: 1px solid rgba(231, 225, 226, 0.8);
+}
+
+.lesson-change-date-row .sticker-icon {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  color: $form-tertiary;
+  background: $form-primary-fixed;
+}
+
+.lesson-change-date-row .line-icon {
+  color: currentColor;
+}
+
+.date-title,
+.date-value {
+  display: block;
+}
+
+.date-title {
+  color: $form-muted;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.date-value {
+  margin-top: 2px;
+  color: $form-text;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.time-button {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(219, 192, 194, 0.55);
+  border-radius: 16px;
+  color: $form-muted;
+  background: $form-field;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.time-button:active {
+  transform: scale(0.98);
+}
+
+.time-button text {
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.time-button text:last-child {
+  color: $form-text;
+  font-size: 15px;
+}
+
+.reason-input {
+  height: 52px;
+  min-height: 52px;
+  padding: 0 16px;
+  line-height: 52px;
 }
 
 .change-cancel-button::after,
@@ -167,102 +386,83 @@
   border: 0;
 }
 
-.time-section {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.time-section .change-label {
-  margin-bottom: 4px;
-}
-
-.reason-input {
-  box-sizing: border-box;
-  width: 100%;
-  height: 60px;
-  padding: 0 24px;
-  border: 1px solid rgba(204, 112, 75, 0.2);
-  border-radius: 24px;
-  color: #4a3728;
-  background: rgba(241, 231, 228, 0.5);
-  font-size: 18px;
-  font-weight: 600;
-}
-
 .change-actions {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 16px;
-  margin-top: auto;
-  padding-top: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 12px;
+  max-width: 640px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding-top: 4px;
 }
 
 .change-cancel-button,
-.change-submit-button {
+.change-submit-button,
+.select-cancel-button,
+.select-confirm-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 62px;
+  min-height: 52px;
   margin: 0;
-  border-radius: 24px;
-  font-size: 18px;
-  font-weight: 800;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
   line-height: 1;
 }
 
-.change-cancel-button {
-  color: #cc704b;
-  border: 2px solid rgba(204, 112, 75, 0.3);
-  background: transparent;
+.change-cancel-button,
+.select-cancel-button {
+  color: $form-primary;
+  border: 1px solid rgba(157, 63, 81, 0.3);
+  background: rgba(255, 217, 221, 0.18);
 }
 
-.change-submit-button {
-  color: #fff;
-  background: #cc704b;
-  box-shadow: 0 10px 18px rgba(204, 112, 75, 0.2);
+.change-submit-button,
+.select-confirm-button {
+  color: $form-primary;
+  background: $form-primary-container;
+  box-shadow: 0 12px 24px rgba(255, 140, 158, 0.24);
+}
+
+.change-submit-button[disabled],
+.change-cancel-button[disabled] {
+  opacity: 0.62;
 }
 
 .lesson-select-page {
   display: flex;
   flex-direction: column;
-  padding: 0 16px 32px;
+  padding: 0 20px 32px;
   overflow: hidden;
 }
 
 .lesson-select-header {
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 8px 8px;
-  z-index: 2;
-}
-
-.select-header-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.select-header-icon {
-  color: #fff;
-  background: #c8a165;
-  border-radius: 12px;
+  max-width: 640px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 16px 0 12px;
 }
 
 .lesson-select-title {
-  font-size: 20px;
+  font-size: 22px;
+  line-height: 28px;
 }
 
 .lesson-list-panel {
   max-height: 68vh;
   min-height: 0;
-  margin: 8px 0 0;
   overflow: hidden;
-  border: 1px solid #e5d8cc;
-  border-radius: 24px;
-  background: #f3e9dc;
-  box-shadow: inset 0 1px 4px rgba(74, 55, 40, 0.05);
+  border: 1px solid rgba(157, 63, 81, 0.05);
+  border-radius: 32px;
+  background: $form-card;
+  box-shadow: 0 12px 24px rgba(255, 140, 158, 0.12);
 }
 
 .lesson-list-scroll {
@@ -275,27 +475,27 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 16px 24px;
-  border-bottom: 1px solid rgba(229, 216, 204, 0.55);
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(231, 225, 226, 0.8);
 }
 
 .lesson-select-row-active {
-  background: rgba(200, 188, 176, 0.6);
-  box-shadow: 0 1px 4px rgba(74, 55, 40, 0.04);
+  background: rgba(255, 217, 221, 0.34);
 }
 
 .lesson-select-row-title {
-  color: #4a4a4a;
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.35;
+  color: $form-text;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
 }
 
 .lesson-select-row-status {
   margin-top: 4px;
-  color: rgba(74, 74, 74, 0.56);
+  color: $form-subtle;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
+  line-height: 18px;
 }
 
 .select-check {
@@ -303,56 +503,507 @@
   height: 6px;
   flex-shrink: 0;
   margin-right: 4px;
-  border-left: 3px solid #4a3728;
-  border-bottom: 3px solid #4a3728;
+  border-left: 3px solid $form-primary;
+  border-bottom: 3px solid $form-primary;
   transform: rotate(-45deg);
 }
 
 .select-empty {
   padding: 24px;
-  color: #8c7e73;
+  color: $form-subtle;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .lesson-select-footer {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   gap: 12px;
+  max-width: 640px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
   padding: 12px 0 0;
   background: transparent;
 }
 
-.select-cancel-button,
-.select-confirm-button {
+.error-view {
+  margin-top: -4px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  color: $form-danger;
+  background: #ffdad6;
+  font-size: 14px;
+  text-align: center;
+}
+
+.date-picker-mask,
+.time-picker-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  margin: 0;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: 800;
+  padding: 16px;
+  background: rgba(50, 48, 49, 0.42);
+  backdrop-filter: blur(4px);
+}
+
+.date-picker-dialog,
+.time-picker-dialog {
+  overflow: hidden;
+  border-radius: 28px;
+  background: $form-bg;
+  box-shadow: 0 20px 50px rgba(157, 63, 81, 0.16);
+}
+
+.date-picker-dialog {
+  width: 90vw;
+  max-width: 390px;
+}
+
+.date-picker-dialog-year {
+  max-width: 384px;
+}
+
+.date-picker-dialog-input {
+  max-width: 342px;
+  border-radius: 34px;
+  background: $form-card;
+}
+
+.date-picker-header {
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid rgba(219, 192, 194, 0.5);
+}
+
+.date-picker-dialog-input .date-picker-header {
+  padding: 32px 32px 16px;
+}
+
+.date-picker-label {
+  display: block;
+  color: $form-muted;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
   line-height: 1;
 }
 
-.select-cancel-button {
-  color: #c8a165;
-  border: 1px solid #c8a165;
-  background: transparent;
+.date-picker-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
 }
 
-.select-confirm-button {
-  color: #fff;
-  background: #c8a165;
+.date-picker-dialog-year .date-picker-title-row {
+  align-items: center;
+  margin-top: 8px;
 }
 
-.error-view {
-  margin: -8px 0 0;
-  padding: 12px 16px;
-  border-radius: 18px;
-  color: #a95743;
-  background: #f1e7e4;
+.date-picker-dialog-input .date-picker-title-row {
+  align-items: center;
+  margin-top: 42px;
+}
+
+.date-picker-title {
+  min-width: 0;
+  color: $form-text;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.date-picker-dialog-input .date-picker-title {
+  font-size: 40px;
+}
+
+.date-picker-edit-button,
+.date-picker-nav-button,
+.date-picker-month-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: $form-muted;
+}
+
+.date-picker-edit-button {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.date-picker-subheader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: auto;
+  padding: 16px 24px 0;
+  border-bottom: 0;
+}
+
+.date-picker-dialog-year .date-picker-subheader {
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(219, 192, 194, 0.5);
+}
+
+.date-picker-month-button {
+  gap: 8px;
   font-size: 14px;
+  font-weight: 600;
+}
+
+.date-picker-month-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.date-picker-nav-button {
+  width: 24px;
+  height: 24px;
+}
+
+.date-picker-calendar {
+  padding: 0 16px 10px;
+}
+
+.date-picker-weekdays,
+.date-picker-day-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.date-picker-weekdays {
+  margin: 0 0 8px;
+  color: $form-subtle;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 44px;
   text-align: center;
+}
+
+.date-picker-day {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: $form-text;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.date-picker-day-empty {
+  pointer-events: none;
+}
+
+.date-picker-day-active {
+  color: #ffffff;
+  background: $form-primary;
+  border-color: $form-primary;
+}
+
+.date-picker-day-highlighted {
+  color: $form-primary;
+  border-color: $form-primary;
+}
+
+.date-picker-day-disabled {
+  color: rgba(85, 66, 68, 0.32);
+}
+
+.date-picker-year-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
+  padding: 24px 32px;
+  border-bottom: 1px solid rgba(219, 192, 194, 0.5);
+  text-align: center;
+}
+
+.date-picker-year {
+  display: flex;
+  min-width: 76px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  border-radius: 999px;
+  color: $form-text;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.date-picker-year-active {
+  color: #ffffff;
+  background: $form-primary;
+  font-weight: 700;
+}
+
+.date-picker-year-disabled {
+  color: rgba(85, 66, 68, 0.45);
+}
+
+.date-picker-input-panel {
+  padding: 32px 38px 40px;
+}
+
+.date-input-field {
+  position: relative;
+  height: 74px;
+  padding: 0 20px;
+  border: 2px solid $form-primary-container;
+  border-radius: 24px;
+}
+
+.date-input-label {
+  position: absolute;
+  left: 24px;
+  top: -13px;
+  padding: 0 8px;
+  color: $form-primary;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.date-input-field input {
+  width: 100%;
+  height: 70px;
+  min-height: 70px;
+  border: 0;
+  color: $form-text;
+  background: transparent;
+  font-size: 20px;
+  line-height: 70px;
+}
+
+.date-input-error {
+  display: block;
+  margin: 10px 0 0 34px;
+  color: $form-danger;
+  font-size: 14px;
+}
+
+.date-picker-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+  padding: 16px 24px 24px;
+}
+
+.date-picker-dialog-year .date-picker-footer {
+  gap: 32px;
+  padding: 24px;
+}
+
+.date-picker-dialog-input .date-picker-footer {
+  gap: 40px;
+  padding: 0 40px 32px 32px;
+}
+
+.date-picker-action {
+  color: $form-primary;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.time-picker-dialog {
+  width: 340px;
+  max-width: 100%;
+}
+
+.time-picker-label {
+  display: block;
+  padding: 24px 24px 8px;
+  color: $form-muted;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.time-picker-display-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+}
+
+.time-display-block {
+  display: flex;
+  height: 80px;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  color: $form-text;
+  background: $form-card;
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.time-display-block text {
+  white-space: nowrap;
+}
+
+.time-display-block-active {
+  color: #ffffff;
+  background: $form-primary;
+}
+
+.time-display-separator {
+  color: $form-text;
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.time-picker-dial {
+  position: relative;
+  width: 64vw;
+  height: 64vw;
+  max-width: 240px;
+  max-height: 240px;
+  margin: 32px auto;
+  border-radius: 50%;
+  background: rgba(255, 217, 221, 0.38);
+}
+
+.time-picker-dial-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 10;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $form-primary;
+  transform: translate(-50%, -50%);
+}
+
+.time-picker-inner-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54.1667%;
+  height: 54.1667%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.time-picker-hand {
+  position: absolute;
+  z-index: 5;
+  height: 2px;
+  border-radius: 999px;
+  background: $form-primary;
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.time-picker-node {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: $form-text;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+}
+
+.time-picker-node-inner {
+  width: 28px;
+  height: 28px;
+  color: $form-muted;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.time-picker-node-active {
+  z-index: 8;
+  width: 48px;
+  height: 48px;
+  color: #ffffff;
+  background: $form-primary;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 1;
+}
+
+.time-picker-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+}
+
+.time-picker-keyboard {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  color: $form-muted;
+}
+
+.time-picker-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.time-picker-action {
+  color: $form-primary;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+@media (max-width: 360px) {
+  .lesson-change-page,
+  .lesson-select-page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .change-section {
+    padding: 20px 16px;
+    border-radius: 28px;
+  }
+
+  .current-lesson-card,
+  .lesson-list-panel {
+    border-radius: 28px;
+  }
+
+  .change-subtitle {
+    margin-left: 0;
+  }
+
+  .change-actions,
+  .lesson-select-footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .time-button {
+    padding: 0 8px;
+  }
 }
