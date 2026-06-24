@@ -36,6 +36,17 @@ describe('lesson flow helpers', () => {
     expect(needsLessonBackfill(lesson, now.getTime())).toBe(false)
   })
 
+  it('labels checked-in lessons as checked in', () => {
+    const lesson = makeLesson({
+      status: 'completed',
+      attendanceStatus: 'checked_in'
+    })
+
+    expect(lessonAttendanceStatus(lesson)).toBe('checked_in')
+    expect(isLessonActionable(lesson)).toBe(false)
+    expect(lessonDisplayStatus(lesson)).toBe('已打卡')
+  })
+
   it('treats rescheduled source lessons as non-actionable', () => {
     const lesson = makeLesson({
       status: 'rescheduled'

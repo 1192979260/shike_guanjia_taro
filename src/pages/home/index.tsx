@@ -13,9 +13,10 @@ import { useDataSyncStore } from '@/store/data-sync-store'
 import { useThemeStore } from '@/store/theme-store'
 import { money } from '@/utils/format'
 import { formatDate, formatTimeRange, toTimestamp } from '@/utils/date'
-import { isLessonActionable, isLessonToday, lessonDisplayStatus } from '@/utils/lesson-flow'
+import { isLessonActionable, isLessonCheckedIn, isLessonToday, lessonDisplayStatus } from '@/utils/lesson-flow'
 import { childClassCardThemeStyle, childMarkerColor } from '@/utils/child-theme'
 import { classIconName } from '@/utils/class-icons'
+import { filterScheduleLessons, isClassSchedulable, isLessonVisibleInSchedule, scheduleChildMarkersForDay } from '@/utils/schedule-visibility'
 import './index.scss'
 
 const fatherAvatar = require('../../assets/images/father.png') as string
@@ -28,6 +29,7 @@ const tabSubtitles = ['今日课程总览', '未来 3 天课程安排', '班级�
 
 export default function HomePage() {
   const [tab, setTab] = useState(0)
+  const [scheduleRefreshKey, setScheduleRefreshKey] = useState(0)
   const customNavClearance = useCustomNavClearance()
   const restoreSession = useAuthStore((state) => state.restoreSession)
   const isInitialized = useAuthStore((state) => state.isInitialized)
@@ -63,7 +65,7 @@ export default function HomePage() {
       return
     }
     if (activeTab === 1) {
-      await Promise.all([loadChildren(), loadClasses(), loadHomeLessons(), loadUpcomingLessons(2, selectedChildId), syncTheme()])
+      await Promise.all([loadChildren(), loadClasses(), loadHomeLessons(), loadUpcomingLessons(2, selectedChildId), initReminder(), syncReminder(), syncTheme()])
       return
     }
     if (activeTab === 2) {
@@ -102,6 +104,11 @@ export default function HomePage() {
     })
   })
 
+  const switchHomeTab = (index: number) => {
+    if (index === 1) setScheduleRefreshKey((value) => value + 1)
+    setTab(index)
+  }
+
   if (!isInitialized || !isLoggedIn) {
     return <RouteLoading text='Loading' />
   }
@@ -117,14 +124,14 @@ export default function HomePage() {
           <Image className='lesson-header-avatar-image' src={headerAvatar} mode='aspectFill' />
         </View>
       ) : undefined}
-      style={{ '--home-nav-clearance': `${customNavClearance}px`, paddingTop: `${customNavClearance + 12}px` } as React.CSSProperties}
+      style={{ '--home-nav-clearance': `${customNavClearance}px`, paddingTop: 0 } as React.CSSProperties}
     >
       <View className='tab-panels'>
         <View className={`tab-panel ${tab === 0 ? 'tab-panel-active' : ''}`}>
           <DashboardTab />
         </View>
         <View className={`tab-panel ${tab === 1 ? 'tab-panel-active' : ''}`}>
-          <ScheduleTab active={tab === 1} />
+          <ScheduleTab key={scheduleRefreshKey} active={tab === 1} />
         </View>
         <View className={`tab-panel ${tab === 2 ? 'tab-panel-active' : ''}`}>
           <ClassesTab />
@@ -138,7 +145,7 @@ export default function HomePage() {
       </View>
       <View className='bottom-tabs'>
         {tabs.map((item, index) => (
-          <View key={item} className={`bottom-tab ${tab === index ? 'bottom-tab-active' : ''}`} onClick={() => setTab(index)}>
+          <View key={item} className={`bottom-tab ${tab === index ? 'bottom-tab-active' : ''}`} onClick={() => switchHomeTab(index)}>
             <Icon name={tabIcons[index]} size={20} className='tab-icon' />
             <Text>{item}</Text>
           </View>
@@ -163,21 +170,13 @@ function DashboardTab() {
   const accountLabel = parentAccountLabel(user, family?.members)
   const headerName = selectedChild ? `${selectedChild.name}家长` : accountLabel
   const avatar = parentAvatarImage(user, family?.members)
-  const visibleTodayLessons = todayLessons.filter((lesson) => {
-    if (!selectedChildId) return true
-    const cls = classes.find((item) => item.id === lesson.classId)
-    return cls?.childId === selectedChildId
-  })
+  const visibleTodayLessons = filterScheduleLessons(todayLessons, classes, selectedChildId)
   const visibleNeedsBackfillLessons = needsBackfillLessons.filter((lesson) => {
     if (!selectedChildId) return true
     const cls = classes.find((item) => item.id === lesson.classId)
     return cls?.childId === selectedChildId
   })
-  const visibleUpcomingLessons = upcomingLessons.filter((lesson) => {
-    if (!selectedChildId) return true
-    const cls = classes.find((item) => item.id === lesson.classId)
-    return cls?.childId === selectedChildId
-  })
+  const visibleUpcomingLessons = filterScheduleLessons(upcomingLessons, classes, selectedChildId)
   const now = Date.now()
   const scheduledTodayLessons = visibleTodayLessons.filter((item) => isLessonActionable(item))
   const nextLesson = scheduledTodayLessons.find((item) => lessonEndTime(item) >= now)
@@ -222,17 +221,13 @@ function DashboardTab() {
       <View className='chip-row home-filter-row'>
         <SoftChip label='全部宝贝' active={!selectedChildId} onClick={() => setChildFilter(undefined)} />
         {children.map((child) => <SoftChip key={child.id} label={child.name} active={selectedChildId === child.id} onClick={() => setChildFilter(child.id)} />)}
-        <SoftChip label='添加' onClick={() => Taro.navigateTo({ url: '/pages/add-child/index' })} />
+        <SoftChip label='+' onClick={() => Taro.navigateTo({ url: '/pages/add-child/index' })} />
       </View>
       <View className='home-section-heading'>
         <Text className='today-label'>今日旅程</Text>
       </View>
       <StickerCard className='today-card' style={childClassCardThemeStyle(nextLessonChild)} onClick={openTodayLesson}>
-        {nextLessonClass && (
-          <View className='today-star'>
-            <Icon name={classIconName(nextLessonClass.icon)} size={34} />
-          </View>
-        )}
+        
         <View className='today-main'>
           <Text className='today-title'>{nextLessonTitle}</Text>
           <Text className='today-meta'>{nextLessonMeta}</Text>
@@ -285,10 +280,31 @@ function HomeUpcomingTimeline({ lessons }: { lessons: Lesson[] }) {
 function HomeUpcomingLessonCard({ lesson }: { lesson: Lesson }) {
   const classes = useClassStore((state) => state.classes)
   const children = useChildStore((state) => state.children)
+  const reminderSettings = useReminderStore((state) => state.settings)
+  const subscribedLessonIds = useReminderStore((state) => state.subscribedLessonIds)
+  const subscribeLessonReminders = useReminderStore((state) => state.subscribeLessonReminders)
+  const [subscribingLessonId, setSubscribingLessonId] = useState<string>()
   const cls = classes.find((item) => item.id === lesson.classId)
   const child = cls ? children.find((item) => item.id === cls.childId) : undefined
   const title = cls?.courseName ?? cls?.className ?? '课程'
   const meta = [formatTimeRange(lesson.scheduledDate, lesson.scheduledEndDate), cls?.institutionName].filter(Boolean).join(' · ')
+  const isSubscribed = subscribedLessonIds.includes(lesson.id)
+  const canSubscribe = isClassSchedulable(cls) && isLessonActionable(lesson) && toTimestamp(lesson.scheduledDate) > Date.now()
+  const subscribeLesson = async (event: { stopPropagation: () => void }) => {
+    event.stopPropagation()
+    if (isSubscribed) return
+    if (!reminderSettings.enabled) {
+      Taro.showToast({ title: '请先启用提醒', icon: 'none' })
+      return
+    }
+    setSubscribingLessonId(lesson.id)
+    try {
+      const ok = await subscribeLessonReminders([lesson])
+      if (ok) Taro.showToast({ title: '已订阅提醒', icon: 'none' })
+    } finally {
+      setSubscribingLessonId(undefined)
+    }
+  }
   return (
     <View className='home-upcoming-card' style={childClassCardThemeStyle(child)} onClick={() => Taro.navigateTo({ url: `/pages/class-detail/index?classId=${lesson.classId}&lessonId=${lesson.id}` })}>
       <View className='home-upcoming-icon'>
@@ -298,6 +314,13 @@ function HomeUpcomingLessonCard({ lesson }: { lesson: Lesson }) {
         <Text className='home-upcoming-title'>{title}</Text>
         <Text className='home-upcoming-meta'>{meta}</Text>
       </View>
+      {isSubscribed
+        ? <Text className='lesson-reminder-status lesson-reminder-status-on'>已订阅</Text>
+        : canSubscribe && (
+          <Button className='lesson-card-reminder-button' loading={subscribingLessonId === lesson.id} onClick={subscribeLesson}>
+            订阅
+          </Button>
+        )}
     </View>
   )
 }
@@ -331,9 +354,7 @@ function ScheduleTab({ active }: { active: boolean }) {
   const visibleLessons = useMemo(() => {
     return lessons.filter((lesson) => {
       if (!isSameLocalDay(lesson.scheduledDate, selectedDate)) return false
-      if (!selectedChildId) return true
-      const cls = classes.find((item) => item.id === lesson.classId)
-      return cls?.childId === selectedChildId
+      return isLessonVisibleInSchedule(lesson, classes, selectedChildId)
     })
   }, [classes, lessons, selectedChildId, selectedDate])
   const nextLesson = visibleLessons.find((lesson) => lessonEndTime(lesson) >= Date.now())
@@ -359,7 +380,7 @@ function ScheduleTab({ active }: { active: boolean }) {
       <ScrollView className='schedule-date-strip' scrollX scrollWithAnimation scrollLeft={dateStripScrollLeft}>
         {dateStripDays.map((day) => {
           const isActive = isSameLocalDate(day, selectedDate)
-          const childMarkers = lessonChildMarkersForDay(day, lessons, classes, children, selectedChildId)
+          const childMarkers = scheduleChildMarkersForDay(day, lessons, classes, children, selectedChildId)
           return (
             <View id={`schedule-date-${localDateKey(day)}`} key={localDateKey(day)} className={`schedule-date-card ${isActive ? 'schedule-date-card-active' : ''}`} onClick={() => setSelectedDate(startOfLocalDay(day))}>
               <Text className='schedule-date-weekday'>{weekdayText(day)}</Text>
@@ -395,9 +416,9 @@ function ClassesTab() {
   const clearCourseFilter = useClassStore((state) => state.clearCourseFilter)
   const uniqueCourses = useClassStore((state) => state.uniqueCourses)
   const filteredClasses = useClassStore((state) => state.filteredClasses)
-  const activeCount = useClassStore((state) => state.activeClasses)().length
   const classes = filteredClasses()
   const activeClasses = classes.filter((cls) => cls.status === 'active' || cls.status === 'paused')
+  const activeCount = activeClasses.length
   const endedClasses = classes.filter((cls) => cls.status === 'ended')
   const hasAnyClass = useClassStore((state) => state.classes).length > 0
   const [menuClass, setMenuClass] = useState<TrainingClass>()
@@ -467,10 +488,30 @@ function ClassEmptyState() {
 }
 
 function ClassListCard({ cls, child, onOpen, onMore }: { cls: TrainingClass; child?: Child; onOpen: () => void; onMore: () => void }) {
+  const pauseClass = useClassStore((state) => state.pauseClass)
+  const resumeClass = useClassStore((state) => state.resumeClass)
   const usedPercent = cls.totalHours > 0 ? (cls.usedHours / cls.totalHours) * 100 : 0
   const perLesson = cls.totalHours > 0 ? cls.totalFee / cls.totalHours : 0
+  const canTogglePause = cls.status === 'active' || cls.status === 'paused'
+  const primaryActionText = cls.status === 'paused' ? '恢复' : cls.status === 'ended' ? '查看' : '暂停'
+  const primaryActionIcon = cls.status === 'paused' ? 'circle-play' : cls.status === 'ended' ? 'eye' : 'circle-pause'
+  const togglePause = async (event: { stopPropagation: () => void }) => {
+    event.stopPropagation()
+    if (!canTogglePause) {
+      onOpen()
+      return
+    }
+    if (cls.status === 'paused') {
+      await resumeClass(cls.id)
+      Taro.showToast({ title: '已恢复课程', icon: 'none' })
+      return
+    }
+    await pauseClass(cls.id)
+    Taro.showToast({ title: '已暂停课程', icon: 'none' })
+  }
   return (
     <StickerCard className={`class-list-card class-list-card-${cls.status}`} style={childClassCardThemeStyle(child)}>
+      {cls.status === 'paused' && <Text className='class-paused-badge'>已暂停</Text>}
       <View className='class-card-top' onClick={onOpen}>
         <View className='class-course-icon'>
           <Icon name={classIconName(cls.icon)} size={24} />
@@ -489,9 +530,9 @@ function ClassListCard({ cls, child, onOpen, onMore }: { cls: TrainingClass; chi
       </View>
       <Text className='class-card-price'>客单价 {money(perLesson)}/课</Text>
       <View className='class-card-actions'>
-        <Button className='checkin-button' onClick={onOpen}>
-          <Icon name='check-circle' size={18} className='mini-check-icon' />
-          <Text>打卡</Text>
+        <Button className='checkin-button' onClick={togglePause}>
+          <Icon name={primaryActionIcon} size={18} className='mini-check-icon' />
+          <Text>{primaryActionText}</Text>
         </Button>
         <View className='more-button' onClick={onMore}>
           <Icon name='ellipsis' size={20} />
@@ -888,20 +929,6 @@ function parentAccountLabel(user: User | undefined, members: FamilyMember[] | un
   return parentRelation(user, members) === 'father' ? '宝爸' : '宝妈'
 }
 
-function lessonChildMarkersForDay(day: Date, lessons: Lesson[], classes: TrainingClass[], children: Child[], selectedChildId?: string): Array<{ childId: string; color: string }> {
-  const markers: Array<{ childId: string; color: string }> = []
-  lessons.forEach((lesson) => {
-    if (!isSameLocalDay(lesson.scheduledDate, day)) return
-    const cls = classes.find((item) => item.id === lesson.classId)
-    if (!cls) return
-    if (selectedChildId && cls.childId !== selectedChildId) return
-    const child = children.find((item) => item.id === cls.childId)
-    if (markers.some((item) => item.childId === cls.childId)) return
-    markers.push({ childId: cls.childId, color: childMarkerColor(child) })
-  })
-  return markers.slice(0, 4)
-}
-
 function lessonEndTime(lesson: Lesson): number {
   return toTimestamp(lesson.scheduledEndDate ?? lesson.scheduledDate)
 }
@@ -909,11 +936,32 @@ function lessonEndTime(lesson: Lesson): number {
 function LessonRow({ lesson, isNext }: { lesson: Lesson; isNext?: boolean }) {
   const classes = useClassStore((state) => state.classes)
   const children = useChildStore((state) => state.children)
+  const reminderSettings = useReminderStore((state) => state.settings)
+  const subscribedLessonIds = useReminderStore((state) => state.subscribedLessonIds)
+  const subscribeLessonReminders = useReminderStore((state) => state.subscribeLessonReminders)
+  const [subscribingLessonId, setSubscribingLessonId] = useState<string>()
   const cls = classes.find((item) => item.id === lesson.classId)
   const childIndex = cls ? children.findIndex((child) => child.id === cls.childId) : -1
   const child = childIndex >= 0 ? children[childIndex] : undefined
   const displayState = lessonScheduleDisplayState(lesson)
   const title = cls?.courseName ?? '课程'
+  const isSubscribed = subscribedLessonIds.includes(lesson.id)
+  const isBeforeStart = isClassSchedulable(cls) && isLessonActionable(lesson) && toTimestamp(lesson.scheduledDate) > Date.now()
+  const subscribeLesson = async (event: { stopPropagation: () => void }) => {
+    event.stopPropagation()
+    if (isSubscribed) return
+    if (!reminderSettings.enabled) {
+      Taro.showToast({ title: '请先启用提醒', icon: 'none' })
+      return
+    }
+    setSubscribingLessonId(lesson.id)
+    try {
+      const ok = await subscribeLessonReminders([lesson])
+      if (ok) Taro.showToast({ title: '已订阅提醒', icon: 'none' })
+    } finally {
+      setSubscribingLessonId(undefined)
+    }
+  }
   return (
     <StickerCard className={`schedule-lesson-card schedule-lesson-card-${displayState} ${isNext ? 'schedule-lesson-card-next' : ''}`} style={childClassCardThemeStyle(child)} onClick={() => Taro.navigateTo({ url: `/pages/class-detail/index?classId=${lesson.classId}&lessonId=${lesson.id}` })}>
       {isNext && <Text className='schedule-next-badge'>下一节</Text>}
@@ -930,28 +978,45 @@ function LessonRow({ lesson, isNext }: { lesson: Lesson; isNext?: boolean }) {
         </View>
         <Text className={`schedule-status-pill ${lessonStatusClassName(lesson, displayState)}`}>{lessonStatusText(lesson, displayState)}</Text>
       </View>
-      {child && (
-        <View className='schedule-child-row'>
-          <Image className='schedule-child-avatar' src={childAvatarImage(child)} mode='aspectFill' />
-          <Text className='schedule-child-name'>{child.name}</Text>
+      {isBeforeStart && (
+        <View className='lesson-reminder-row'>
+          {child && (
+            <View className='schedule-child-row'>
+              <Image className='schedule-child-avatar' src={childAvatarImage(child)} mode='aspectFill' />
+              <Text className='schedule-child-name'>{child.name}</Text>
+            </View>
+          )}
+          <Text className={`lesson-reminder-status ${isSubscribed ? 'lesson-reminder-status-on' : ''}`}>
+            {isSubscribed ? '已订阅提醒' : '未订阅提醒'}
+          </Text>
+          {!isSubscribed && (
+            <Button className='lesson-card-reminder-button' loading={subscribingLessonId === lesson.id} onClick={subscribeLesson}>
+              订阅提醒
+            </Button>
+          )}
         </View>
       )}
     </StickerCard>
   )
 }
 
-function lessonScheduleDisplayState(lesson: Lesson): 'today-active' | 'today-ended' | 'upcoming' {
+type LessonScheduleDisplayState = 'checked-in' | 'today-active' | 'today-ended' | 'upcoming'
+
+function lessonScheduleDisplayState(lesson: Lesson): LessonScheduleDisplayState {
+  if (isLessonCheckedIn(lesson)) return 'checked-in'
   if (!isLessonToday(lesson)) return 'upcoming'
   return lessonEndTime(lesson) >= Date.now() ? 'today-active' : 'today-ended'
 }
 
-function lessonStatusText(lesson: Lesson, displayState: 'today-active' | 'today-ended' | 'upcoming'): string {
+function lessonStatusText(lesson: Lesson, displayState: LessonScheduleDisplayState): string {
+  if (displayState === 'checked-in') return '已打卡'
   if (displayState === 'today-ended') return '今日已结束'
   if (displayState === 'today-active') return '今日课程'
   return lessonDisplayStatus(lesson)
 }
 
-function lessonStatusClassName(lesson: Lesson, displayState: 'today-active' | 'today-ended' | 'upcoming'): string {
+function lessonStatusClassName(lesson: Lesson, displayState: LessonScheduleDisplayState): string {
+  if (displayState === 'checked-in') return 'lesson-checked-in'
   if (displayState === 'today-ended') return 'lesson-today-ended'
   if (displayState === 'today-active') return 'lesson-today-active'
   return `lesson-${lesson.status}`

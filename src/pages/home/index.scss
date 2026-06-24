@@ -519,6 +519,7 @@
 }
 
 .lesson-completed { color: $success; background: rgba(111, 139, 98, 0.16); }
+.lesson-checked-in { color: #3f6f40; background: rgba(111, 139, 98, 0.2); }
 .lesson-leave { color: $accent; background: rgba(192, 142, 58, 0.18); }
 .lesson-cancelled,
 .lesson-rescheduled { color: $text-secondary; background: rgba(125, 107, 88, 0.14); }
@@ -1867,11 +1868,11 @@
 
 .page-header {
   position: sticky;
-  top: var(--home-nav-clearance, 0px);
+  top: 0;
   z-index: 10;
   align-items: center;
   margin: 0 -20px 16px;
-  padding: 12px 20px;
+  padding: calc(var(--home-nav-clearance, 0px) + 0px) 20px 12px;
   background: rgba(255, 248, 249, 0.96);
 }
 
@@ -1882,7 +1883,7 @@
   justify-content: space-between;
   gap: 14px;
   margin: 0 -20px 10px;
-  padding: 12px 20px 14px;
+  padding: calc(var(--home-nav-clearance, 0px) + 0px) 20px 14px;
   background: rgba(255, 248, 249, 0.98);
 }
 
@@ -1972,14 +1973,14 @@
 
 .home-top-bar {
   position: sticky;
-  top: var(--home-nav-clearance, 0px);
+  top: 0;
   z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   margin: 0 -20px 18px;
-  padding: 12px 20px;
+  padding: calc(var(--home-nav-clearance, 0px) + 0px) 20px 12px;
   background: rgba(255, 248, 249, 0.96);
 }
 
@@ -2376,6 +2377,52 @@
   background: rgba(255, 217, 221, 0.68);
 }
 
+.lesson-card-reminder-button {
+  display: inline-flex;
+  min-width: 64px;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 16px;
+  color: #7e273a;
+  background: rgba(157, 63, 81, 0.12);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.lesson-card-reminder-button::after {
+  border: 0;
+}
+
+.lesson-card-reminder-button.button-hover,
+.lesson-card-reminder-button:active {
+  transform: scale(0.98);
+}
+
+.lesson-reminder-status {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0 10px;
+  border-radius: 14px;
+  color: #8e7f7f;
+  background: rgba(142, 127, 127, 0.1);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.lesson-reminder-status-on {
+  color: #3f6f40;
+  background: rgba(111, 139, 98, 0.18);
+}
+
 .home-upcoming-empty {
   display: flex;
   align-items: center;
@@ -2507,6 +2554,7 @@
 }
 
 .classes-page .class-list-card {
+  position: relative;
   margin-top: 24px;
   padding: 16px;
   border: 2px solid var(--class-theme-border, #dfa083);
@@ -2514,6 +2562,22 @@
   background:
     linear-gradient(135deg, var(--class-theme-soft, #fbeee8) 0%, #ffffff 46%, #ffffff 100%);
   box-shadow: 0 12px 24px -4px var(--class-theme-shadow, rgba(190, 107, 69, 0.16));
+}
+
+.classes-page .class-paused-badge {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  z-index: 1;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #ffffff;
+  background: #c08e3a;
+  box-shadow: 0 4px 8px rgba(192, 142, 58, 0.18);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 14px;
+  transform: rotate(6deg);
 }
 
 .classes-page .class-card-top {
@@ -2930,6 +2994,11 @@
   background: #ffffff;
 }
 
+.home-shell-tab-1 .schedule-lesson-card-checked-in {
+  border-color: rgba(111, 139, 98, 0.24);
+  background: #ffffff;
+}
+
 /* Corrected lessons.html schedule layout. */
 .home-shell-tab-1 .schedule-page {
   padding-top: 2px;
@@ -3117,6 +3186,14 @@
   border: 2px solid #ff8c9e;
 }
 
+.lesson-reminder-row {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .schedule-next-badge {
   position: absolute;
   top: -12px;
@@ -3251,6 +3328,10 @@
   opacity: 0.8;
 }
 
+.home-shell-tab-1 .schedule-lesson-card-checked-in {
+  opacity: 0.82;
+}
+
 /* Child-color themed course cards. */
 .home-page .today-card,
 .home-lesson-row,
@@ -3318,6 +3399,11 @@
   background: var(--class-theme-tint, #f4d4c4);
 }
 
+.schedule-status-pill.lesson-checked-in {
+  color: #3f6f40;
+  background: rgba(111, 139, 98, 0.2);
+}
+
 .home-shell-tab-1 .schedule-lesson-card-next {
   border-color: var(--class-theme-main, #be6b45);
   box-shadow: 0 12px 24px -6px var(--class-theme-shadow, rgba(190, 107, 69, 0.16));
@@ -3335,10 +3421,10 @@
 /* Profile page fidelity pass based on ui/user.html. */
 .home-shell-tab-4 .page-header {
   position: sticky;
-  top: var(--home-nav-clearance, 0px);
+  top: 0;
   z-index: 12;
   margin: 0 -20px 12px;
-  padding: 12px 20px 14px;
+  padding: calc(var(--home-nav-clearance, 0px) + 0px) 20px 14px;
   background: rgba(255, 248, 249, 0.98);
 }
 

@@ -8,6 +8,7 @@ export const storageKeys = {
   familyId: 'family_id',
   onboardingDone: 'onboarding_done',
   reminderSettings: 'reminder_settings',
+  reminderSubscribedLessonIds: 'reminder_subscribed_lesson_ids',
   themeSkin: 'theme_skin',
   localChildren: 'local_children',
   localClasses: 'local_classes',
@@ -63,6 +64,15 @@ export const cachedReminderSettings = (): ReminderSettings =>
 
 export const cacheReminderSettings = (settings: ReminderSettings): void => {
   setJson(storageKeys.reminderSettings, settings)
+}
+
+export const cachedReminderSubscribedLessonIds = (): string[] => {
+  const ids = getJson<string[]>(storageKeys.reminderSubscribedLessonIds)
+  return Array.isArray(ids) ? ids.filter((id) => typeof id === 'string') : []
+}
+
+export const cacheReminderSubscribedLessonIds = (ids: string[]): void => {
+  setJson(storageKeys.reminderSubscribedLessonIds, Array.from(new Set(ids)))
 }
 
 export const cachedThemeSkin = (): ThemeSkin =>

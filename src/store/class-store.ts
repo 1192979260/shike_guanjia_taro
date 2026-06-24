@@ -4,6 +4,7 @@ import { classService, type ClassPayload } from '@/services/class-service'
 import { classIconName } from '@/utils/class-icons'
 import { toTimestamp } from '@/utils/date'
 import { useDataSyncStore } from './data-sync-store'
+import { useLessonStore } from './lesson-store'
 
 interface ClassState {
   classes: TrainingClass[]
@@ -119,6 +120,7 @@ export const useClassStore = create<ClassState>((set, get) => ({
     try {
       await classService.deleteClass(classId)
       set({ classes: get().classes.filter((cls) => cls.id !== classId), isLoading: false })
+      useLessonStore.getState().removeClassLessons(classId)
       useDataSyncStore.getState().markDataDirty()
     } catch (error) {
       set({ error: error instanceof Error ? error.message : '删除班级失败', isLoading: false })

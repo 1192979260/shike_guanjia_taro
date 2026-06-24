@@ -57,7 +57,7 @@ export const isLessonUpcomingWithin = (lesson: Lesson, days: number, now = new D
 }
 
 export const lessonDisplayStatus = (lesson: Lesson): string => {
-  if (isLessonCheckedIn(lesson)) return '已上课'
+  if (isLessonCheckedIn(lesson)) return '已打卡'
   if (isLessonOnLeave(lesson)) return '已请假'
   if (isLessonCancelled(lesson)) return '已取消'
   if (needsLessonBackfill(lesson)) return '待补打卡'

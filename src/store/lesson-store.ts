@@ -3,7 +3,7 @@ import type { Lesson, LessonStatus } from '@/models'
 import { attendanceService } from '@/services/attendance-service'
 import { lessonService } from '@/services/lesson-service'
 import { addDays, endOfDay, startOfToday, toIso, toTimestamp } from '@/utils/date'
-import { isLessonActionable, isLessonUpcomingWithin, needsLessonBackfill } from '@/utils/lesson-flow'
+import { isLessonActionable, isLessonCheckedIn, isLessonUpcomingWithin, needsLessonBackfill } from '@/utils/lesson-flow'
 import { useDataSyncStore } from './data-sync-store'
 
 interface LessonState {
@@ -28,6 +28,7 @@ interface LessonState {
   updateLesson: (lessonId: string, data: { scheduledDate?: string; scheduledEndDate?: string; status?: LessonStatus; notes?: string | null }) => Promise<Lesson | undefined>
   deleteLesson: (lessonId: string) => Promise<boolean>
   upsertLesson: (lesson: Lesson) => void
+  removeClassLessons: (classId: string) => void
 }
 
 const sortLessons = (items: Lesson[]) =>
@@ -98,7 +99,8 @@ export const useLessonStore = create<LessonState>((set, get) => ({
     set({ isLoading: true, error: undefined })
     try {
       const lessons = await lessonService.getUpcomingLessons(days, childId, classId)
-      const merged = mergeLessons(get().lessons, lessons)
+      const scopedLessons = replaceUpcomingLessons(get().lessons, lessons, days, classId)
+      const merged = mergeLessons(scopedLessons, lessons)
       set({ lessons: sortLessons(merged), ...rederive(sortLessons(merged)), isLoading: false })
     } catch (error) {
       set({ error: error instanceof Error ? error.message : '加载课表失败', isLoading: false })
@@ -134,12 +136,18 @@ export const useLessonStore = create<LessonState>((set, get) => ({
   async checkinLesson(lessonId, options) {
     set({ isLoading: true, error: undefined })
     try {
-      if (options?.backdated) {
+      const targetLesson = get().lessons.find((lesson) => lesson.id === lessonId)
+      if (targetLesson && isLessonCheckedIn(targetLesson)) {
+        set({ isLoading: false })
+        return true
+      }
+      const shouldBackfill = options?.backdated || (targetLesson ? needsLessonBackfill(targetLesson) : false)
+      if (shouldBackfill) {
         await attendanceService.backfillCheckIn({
           lessonId,
-          actualStartTime: options.actualStartTime,
-          actualEndTime: options.actualEndTime,
-          notes: options.notes,
+          actualStartTime: options?.actualStartTime ?? targetLesson?.scheduledDate,
+          actualEndTime: options?.actualEndTime ?? targetLesson?.scheduledEndDate ?? targetLesson?.scheduledDate,
+          notes: options?.notes ?? '补打卡',
           type: 'backdated'
         })
       } else {
@@ -224,6 +232,11 @@ export const useLessonStore = create<LessonState>((set, get) => ({
     const others = get().lessons.filter((item) => item.id !== lesson.id)
     const lessons = sortLessons([...others, lesson])
     set({ lessons, ...rederive(lessons) })
+  },
+
+  removeClassLessons(classId) {
+    const lessons = get().lessons.filter((item) => item.classId !== classId)
+    set({ lessons, ...rederive(lessons) })
   }
 }))
 
@@ -232,4 +245,13 @@ function mergeLessons(existing: Lesson[], incoming: Lesson[]): Lesson[] {
   const byId = new Map<string, Lesson>(existing.map((item) => [item.id, item]))
   for (const item of incoming) byId.set(item.id, item)
   return [...byId.values()]
+}
+
+function replaceUpcomingLessons(existing: Lesson[], incoming: Lesson[], days: number, classId?: string): Lesson[] {
+  const incomingIds = new Set(incoming.map((item) => item.id))
+  return existing.filter((lesson) => {
+    if (classId && lesson.classId !== classId) return true
+    return !isLessonUpcomingWithin(lesson, days)
+      || incomingIds.has(lesson.id)
+  })
 }

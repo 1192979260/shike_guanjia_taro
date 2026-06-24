@@ -272,6 +272,32 @@
   line-height: 1;
 }
 
+.lesson-reminder-button[disabled] {
+  color: #8e7f7f;
+  background: rgba(142, 127, 127, 0.1);
+  opacity: 1;
+}
+
+.class-reminder-card {
+  margin-top: -12px;
+}
+
+.class-reminder-row {
+  align-items: center;
+}
+
+.class-reminder-button {
+  min-width: 86px;
+}
+
+.class-reminder-progress {
+  margin-top: 4px;
+  color: #9d3f51;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
 .map-button::after,
 .lesson-reminder-button::after,
 .undo-change-button::after,
@@ -483,6 +509,20 @@
 .secondary-bottom-button:active,
 .primary-bottom-button:active {
   transform: scale(0.96);
+}
+
+.secondary-bottom-button[disabled],
+.primary-bottom-button[disabled] {
+  color: #8e7f7f;
+  border-color: #e7ddde;
+  background: #f3eced;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.secondary-bottom-button[disabled]:active,
+.primary-bottom-button[disabled]:active {
+  transform: none;
 }
 
 .detail-icon,

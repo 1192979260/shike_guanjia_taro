@@ -2,12 +2,15 @@ import { useEffect, useMemo, useState } from 'react'
 import Taro, { useRouter } from '@tarojs/taro'
 import { Button, Input, Picker, Text, View } from '@tarojs/components'
 import { DatePickerModal, ErrorView, Icon, PageShell, SoftChip, StickerCard, TimePickerModal } from '@/components'
-import { defaultRecurringRule, type LessonTimeSlot, type TrainingClass } from '@/models'
+import { defaultRecurringRule, type Lesson, type LessonTimeSlot, type TrainingClass } from '@/models'
 import { classService, type ClassPayload } from '@/services/class-service'
+import { lessonService } from '@/services/lesson-service'
 import { useChildStore } from '@/store/child-store'
 import { useClassStore } from '@/store/class-store'
+import { useReminderStore } from '@/store/reminder-store'
 import { CLASS_ICON_OPTIONS, DEFAULT_CLASS_ICON, classIconLabel, classIconName, classIconPickerStyle } from '@/utils/class-icons'
-import { parseLocalDateTime, toLocalIso, todayInputValue } from '@/utils/date'
+import { parseLocalDateTime, toLocalIso, todayInputValue, toTimestamp } from '@/utils/date'
+import { isLessonActionable } from '@/utils/lesson-flow'
 import './index.scss'
 
 const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
@@ -46,6 +49,10 @@ const firstMatchingLessonTime = (dateValue: string, slots: LessonTimeSlot[]) => 
   }
   return toLocalIso(combineDateAndSlot(dateValue, sortedSlots[0]))
 }
+const nearestSubscribableLesson = (lessons: Lesson[]) =>
+  lessons
+    .filter((lesson) => isLessonActionable(lesson) && toTimestamp(lesson.scheduledDate) > Date.now())
+    .sort((a, b) => toTimestamp(a.scheduledDate) - toTimestamp(b.scheduledDate))[0]
 
 export default function ClassFormPage() {
   const router = useRouter()
@@ -58,6 +65,7 @@ export default function ClassFormPage() {
   const updateClass = useClassStore((state) => state.updateClass)
   const updateScheduleRule = useClassStore((state) => state.updateScheduleRule)
   const renewClass = useClassStore((state) => state.renewClass)
+  const subscribeLessonReminders = useReminderStore((state) => state.subscribeLessonReminders)
   const [initial, setInitial] = useState<TrainingClass | undefined>(classes.find((item) => item.id === classId))
   const [childId, setChildId] = useState('')
   const [institutionName, setInstitutionName] = useState('')
@@ -75,6 +83,7 @@ export default function ClassFormPage() {
   const [timeSlots, setTimeSlots] = useState<Record<number, LessonTimeSlot>>({ 6: defaultSlot(6) })
   const [timePickerTarget, setTimePickerTarget] = useState<{ day: number; pickStart: boolean }>()
   const [error, setError] = useState<string>()
+  const isRenew = mode === 'renew'
   const title = mode === 'edit' ? '编辑班级' : mode === 'renew' ? '续班' : '新建班级'
   const childIndex = useMemo(() => Math.max(0, children.findIndex((child) => child.id === childId)), [children, childId])
   const timePickerSlot = timePickerTarget ? timeSlots[timePickerTarget.day] ?? defaultSlot(timePickerTarget.day) : undefined
@@ -228,6 +237,8 @@ export default function ClassFormPage() {
       }
     }
     try {
+      let createdClassId: string | undefined
+      let createdNearestLesson: Lesson | undefined
       if (mode === 'renew' && classId) {
         await renewClass(classId, Number(totalHours), Number(totalFee))
       } else if (mode === 'edit' && classId) {
@@ -244,9 +255,27 @@ export default function ClassFormPage() {
           })
         }
       } else {
-        await addClass(payload)
+        const created = await addClass(payload)
+        createdClassId = created.id
+        const createdLessons = await lessonService.getClassLessons(created.id).catch(() => [])
+        createdNearestLesson = nearestSubscribableLesson(createdLessons)
       }
       Taro.showToast({ title: '太棒了！课程已开启', icon: 'none' })
+      if (createdClassId && createdNearestLesson) {
+        const confirmed = await Taro.showModal({
+          title: '开启上课提醒',
+          content: '是否需要为这个班最近一节课订阅微信提醒？',
+          confirmText: '订阅提醒',
+          cancelText: '稍后再说'
+        })
+        if (confirmed.confirm) {
+          const ok = await subscribeLessonReminders([createdNearestLesson])
+          Taro.showToast({
+            title: ok ? '已订阅最近一节课提醒' : useReminderStore.getState().error ?? '订阅提醒失败',
+            icon: 'none'
+          })
+        }
+      }
       Taro.navigateBack()
     } catch (err) {
       setError(err instanceof Error ? err.message : '保存班级失败')
@@ -258,7 +287,15 @@ export default function ClassFormPage() {
       <ErrorView text={error} />
       <StickerCard className='form-section form-section-basic'>
         <SectionHeader icon='school' title='基本信息' />
-        {children.length > 0 && (
+        {children.length > 0 && (isRenew ? (
+          <View className='form-field picker-field form-field-lifted form-field-disabled with-label'>
+            <Text className='floating-label'>所属宝贝</Text>
+            <View className='field-icon field-icon-child'>
+              <Icon name='baby' size={18} />
+            </View>
+            <Text>{children[childIndex]?.name ?? '请选择宝贝'}</Text>
+          </View>
+        ) : (
           <Picker mode='selector' range={children.map((child) => child.name)} value={childIndex} onChange={(event) => setChildId(children[Number(event.detail.value)]?.id)}>
             <View className='form-field picker-field form-field-lifted with-label'>
               <Text className='floating-label'>所属宝贝</Text>
@@ -269,10 +306,12 @@ export default function ClassFormPage() {
               <Icon name='chevron-down' size={16} className='select-arrow' />
             </View>
           </Picker>
-        )}
-        <Field icon='building' label='机构名称' value={institutionName} setValue={setInstitutionName} />
-        <Field icon='palette' label='课程名称' value={courseName} setValue={setCourseName} />
-        <View className='icon-picker-field' onClick={() => setIconPickerOpen(true)}>
+        ))}
+        <Field icon='building' label='机构名称' value={institutionName} setValue={setInstitutionName} disabled={isRenew} />
+        <Field icon='palette' label='课程名称' value={courseName} setValue={setCourseName} disabled={isRenew} />
+        <View className={`icon-picker-field ${isRenew ? 'icon-picker-field-disabled' : ''}`} onClick={() => {
+          if (!isRenew) setIconPickerOpen(true)
+        }}>
           <Text className='floating-label'>课程图标</Text>
           <View className='selected-class-icon' style={classIconPickerStyle(icon)}>
             <Icon name={classIconName(icon)} size={22} />
@@ -281,10 +320,10 @@ export default function ClassFormPage() {
             <Text className='icon-picker-title'>{classIconLabel(icon)}</Text>
             <Text className='icon-picker-subtitle'>选择一个和课程匹配的图标</Text>
           </View>
-          <Icon name='chevron-right' size={18} className='select-arrow' />
+          {!isRenew && <Icon name='chevron-right' size={18} className='select-arrow' />}
         </View>
-        <Field icon='person' label='老师姓名（选填）' value={teacherName} setValue={setTeacherName} />
-        <Field icon='phone' label='老师电话（选填）' value={teacherPhone} setValue={setTeacherPhone} type='number' />
+        <Field icon='person' label='老师姓名（选填）' value={teacherName} setValue={setTeacherName} disabled={isRenew} />
+        <Field icon='phone' label='老师电话（选填）' value={teacherPhone} setValue={setTeacherPhone} type='number' disabled={isRenew} />
       </StickerCard>
       <StickerCard className='form-section form-section-budget'>
         <SectionHeader icon='fee' title='课时与费用' />
@@ -293,61 +332,63 @@ export default function ClassFormPage() {
           <Field icon='yen' label='总费用' value={totalFee} setValue={setTotalFee} type='digit' compact />
         </View>
         {mode !== 'renew' && <Field icon='history' label='历史已消耗课时' value={historicalUsedHours} setValue={setHistoricalUsedHours} type='number' />}
-        <Text className='form-note'>仅用于初始化剩余课时，不生成本月课次，也不计入本月消费。补打卡请按实际上课日期录入。</Text>
+        <Text className='form-note'>{isRenew ? '续班只更新课时与费用，孩子、机构、课程和固定排课保持不变。' : '仅用于初始化剩余课时，不生成本月课次，也不计入本月消费。补打卡请按实际上课日期录入。'}</Text>
       </StickerCard>
-      <StickerCard className='form-section form-section-schedule'>
-        <SectionHeader icon='repeat' title='开课与排课' />
-        <View className='date-row' onClick={() => setDatePickerOpen(true)}>
-          <View className='sticker-icon sticker-icon-sage'>
-            <Icon name='calendar-days' size={22} className='line-icon' />
-          </View>
-          <View>
-            <Text className='date-title'>第一节课日期</Text>
-            <Text className='date-value'>{displayDate(startDate)}</Text>
-          </View>
-          <Icon name='chevron-right' size={18} className='chevron-icon' />
-        </View>
-        <View className='weekday-row'>
-          {weekdays.map((day, index) => (
-            <SoftChip key={day} label={day} active={daysOfWeek.includes(index)} onClick={() => toggleDay(index)} />
-          ))}
-        </View>
-        {daysOfWeek.map((day) => {
-          const slot = timeSlots[day] ?? defaultSlot(day)
-          return (
-            <View key={day} className='time-slot-card'>
-              <View className='time-slot-title-row'>
-                <Icon name='clock-3' size={18} className='time-slot-icon' />
-                <Text className='time-slot-title'>{weekdays[day]}</Text>
-              </View>
-              <View className='two-column'>
-                <View className='time-button' onClick={() => openTimePicker(day, true)}>
-                  <Text>开始</Text>
-                  <Text>{slotStartText(slot)}</Text>
-                </View>
-                <View className='time-button' onClick={() => openTimePicker(day, false)}>
-                  <Text>结束</Text>
-                  <Text>{slotEndText(slot)}</Text>
-                </View>
-              </View>
+      {!isRenew && (
+        <StickerCard className='form-section form-section-schedule'>
+          <SectionHeader icon='repeat' title='开课与排课' />
+          <View className='date-row' onClick={() => setDatePickerOpen(true)}>
+            <View className='sticker-icon sticker-icon-sage'>
+              <Icon name='calendar-days' size={22} className='line-icon' />
             </View>
-          )
-        })}
-        <Button className='add-time-button' onClick={addNextWeekdaySlot}>
-          <Icon name='plus' size={16} className='button-plus' />
-          <Text>添加上课时间点</Text>
-        </Button>
-      </StickerCard>
+            <View>
+              <Text className='date-title'>第一节课日期</Text>
+              <Text className='date-value'>{displayDate(startDate)}</Text>
+            </View>
+            <Icon name='chevron-right' size={18} className='chevron-icon' />
+          </View>
+          <View className='weekday-row'>
+            {weekdays.map((day, index) => (
+              <SoftChip key={day} label={day} active={daysOfWeek.includes(index)} onClick={() => toggleDay(index)} />
+            ))}
+          </View>
+          {daysOfWeek.map((day) => {
+            const slot = timeSlots[day] ?? defaultSlot(day)
+            return (
+              <View key={day} className='time-slot-card'>
+                <View className='time-slot-title-row'>
+                  <Icon name='clock-3' size={18} className='time-slot-icon' />
+                  <Text className='time-slot-title'>{weekdays[day]}</Text>
+                </View>
+                <View className='two-column'>
+                  <View className='time-button' onClick={() => openTimePicker(day, true)}>
+                    <Text>开始</Text>
+                    <Text>{slotStartText(slot)}</Text>
+                  </View>
+                  <View className='time-button' onClick={() => openTimePicker(day, false)}>
+                    <Text>结束</Text>
+                    <Text>{slotEndText(slot)}</Text>
+                  </View>
+                </View>
+              </View>
+            )
+          })}
+          <Button className='add-time-button' onClick={addNextWeekdaySlot}>
+            <Icon name='plus' size={16} className='button-plus' />
+            <Text>添加上课时间点</Text>
+          </Button>
+        </StickerCard>
+      )}
       <Button className='submit-class-button' onClick={submit}>
         <Icon name='sparkles' size={18} className='sparkle-icon' />
-        <Text>完成并开启课程</Text>
+        <Text>{isRenew ? '确认续班' : '完成并开启课程'}</Text>
       </Button>
       <View className='submit-note'>
         <Icon name='badge-check' size={18} className='verified-icon' />
-        <Text>开启后，系统将自动为课程计划预留日历入口</Text>
+        <Text>{isRenew ? '确认后，系统将按原排课规则同步续班后的课程计划' : '开启后，系统将自动为课程计划预留日历入口'}</Text>
       </View>
-      <DatePickerModal open={datePickerOpen} value={startDate} onChange={setStartDate} onClose={() => setDatePickerOpen(false)} />
-      {iconPickerOpen && (
+      {!isRenew && <DatePickerModal open={datePickerOpen} value={startDate} onChange={setStartDate} onClose={() => setDatePickerOpen(false)} />}
+      {!isRenew && iconPickerOpen && (
         <View className='class-icon-modal-scrim' onClick={() => setIconPickerOpen(false)}>
           <View className='class-icon-modal' onClick={(event) => event.stopPropagation()}>
             <View className='class-icon-modal-header'>
@@ -385,13 +426,15 @@ export default function ClassFormPage() {
           </View>
         </View>
       )}
-      <TimePickerModal
-        open={Boolean(timePickerTarget && timePickerSlot)}
-        hour={timePickerTarget?.pickStart ? timePickerSlot?.startHour ?? 10 : timePickerSlot?.endHour ?? 12}
-        minute={timePickerTarget?.pickStart ? timePickerSlot?.startMinute ?? 30 : timePickerSlot?.endMinute ?? 0}
-        onConfirm={confirmTimePicker}
-        onClose={closeTimePicker}
-      />
+      {!isRenew && (
+        <TimePickerModal
+          open={Boolean(timePickerTarget && timePickerSlot)}
+          hour={timePickerTarget?.pickStart ? timePickerSlot?.startHour ?? 10 : timePickerSlot?.endHour ?? 12}
+          minute={timePickerTarget?.pickStart ? timePickerSlot?.startMinute ?? 30 : timePickerSlot?.endMinute ?? 0}
+          onConfirm={confirmTimePicker}
+          onClose={closeTimePicker}
+        />
+      )}
     </PageShell>
   )
 }
@@ -411,12 +454,12 @@ function SectionHeader({ icon, title }: { icon: string; title: string }) {
   )
 }
 
-function Field({ icon, label, value, setValue, type = 'text', compact = false }: { icon: string; label: string; value: string; setValue: (value: string) => void; type?: 'text' | 'number' | 'digit'; compact?: boolean }) {
+function Field({ icon, label, value, setValue, type = 'text', compact = false, disabled = false }: { icon: string; label: string; value: string; setValue: (value: string) => void; type?: 'text' | 'number' | 'digit'; compact?: boolean; disabled?: boolean }) {
   const [focused, setFocused] = useState(false)
   const lifted = focused || value.length > 0
 
   return (
-    <View className={`form-field ${compact ? 'form-field-compact' : ''} ${focused ? 'form-field-active' : ''} ${lifted ? 'form-field-lifted' : ''}`}>
+    <View className={`form-field ${compact ? 'form-field-compact' : ''} ${focused && !disabled ? 'form-field-active' : ''} ${lifted ? 'form-field-lifted' : ''} ${disabled ? 'form-field-disabled' : ''}`}>
       {lifted && <Text className='floating-label'>{label}</Text>}
       <View className={`field-icon field-icon-${icon}`}>
         <Icon
@@ -445,9 +488,14 @@ function Field({ icon, label, value, setValue, type = 'text', compact = false }:
         type={type}
         placeholder={lifted ? '' : label}
         placeholderClass='field-placeholder'
-        onFocus={() => setFocused(true)}
+        disabled={disabled}
+        onFocus={() => {
+          if (!disabled) setFocused(true)
+        }}
         onBlur={() => setFocused(false)}
-        onInput={(event) => setValue(event.detail.value)}
+        onInput={(event) => {
+          if (!disabled) setValue(event.detail.value)
+        }}
       />
     </View>
   )

@@ -10,7 +10,7 @@ export const percent = (used: number, total: number): number => {
 export const lessonStatusText = (status: LessonStatus): string => {
   const map: Record<LessonStatus, string> = {
     scheduled: '待上课',
-    completed: '已上课',
+    completed: '已打卡',
     leave: '已请假',
     rescheduled: '已调课',
     cancelled: '已取消'

@@ -45,9 +45,11 @@ export default function ClassDetailPage() {
   const deleteLesson = useLessonStore((state) => state.deleteLesson)
   const initReminder = useReminderStore((state) => state.init)
   const syncReminder = useReminderStore((state) => state.syncFromServer)
+  const reminderSettings = useReminderStore((state) => state.settings)
   const subscribeLessonReminders = useReminderStore((state) => state.subscribeLessonReminders)
   const isSubscribingReminder = useReminderStore((state) => state.isSubscribing)
   const reminderError = useReminderStore((state) => state.error)
+  const subscribedLessonIds = useReminderStore((state) => state.subscribedLessonIds)
   const refreshVersion = useDataSyncStore((state) => state.refreshVersion)
   const [cls, setCls] = useState<TrainingClass | undefined>(classes.find((item) => item.id === classId))
   const [changeRecords, setChangeRecords] = useState<LessonChangeRecord[]>([])
@@ -61,6 +63,13 @@ export default function ClassDetailPage() {
     () => sortedLessons.filter((lesson) => isLessonActionable(lesson)),
     [sortedLessons]
   )
+  const classReminderLessons = useMemo(() => {
+    const subscribedIds = new Set(subscribedLessonIds)
+    return scheduledLessons.filter((lesson) => {
+      if (subscribedIds.has(lesson.id)) return false
+      return toTimestamp(lesson.scheduledDate) > Date.now()
+    })
+  }, [scheduledLessons, subscribedLessonIds])
   const nextLesson = useMemo(
     () => scheduledLessons.find((lesson) => toTimestamp(lesson.scheduledEndDate ?? lesson.scheduledDate) >= Date.now()),
     [scheduledLessons]
@@ -142,10 +151,10 @@ export default function ClassDetailPage() {
     }
   }
 
-  const subscribePrimaryLesson = async (lesson: Lesson) => {
-    const ok = await subscribeLessonReminders([lesson])
+  const subscribeClassLessons = async () => {
+    const ok = await subscribeLessonReminders(classReminderLessons)
     if (ok) {
-      Taro.showToast({ title: '已开启本课提醒', icon: 'none' })
+      Taro.showToast({ title: '已登记 1 节课', icon: 'none' })
     }
   }
 
@@ -191,11 +200,12 @@ export default function ClassDetailPage() {
 
   const usedPercent = percent(cls.usedHours, cls.totalHours)
   const perLessonValue = cls.totalHours > 0 ? cls.totalFee / cls.totalHours : 0
-  const requestedLesson = lessonId ? scheduledLessons.find((lesson) => lesson.id === lessonId) : undefined
+  const requestedLesson = lessonId ? sortedLessons.find((lesson) => lesson.id === lessonId) : undefined
   const shouldWaitForRequestedLesson = Boolean(lessonId) && !requestedLesson && (isLessonLoading || classLessons.length === 0)
   const primaryLesson = shouldWaitForRequestedLesson
     ? undefined
     : requestedLesson ?? latestOverdueLesson ?? nextLesson ?? scheduledLessons[0]
+  const isPrimaryLessonCheckedIn = primaryLesson ? isLessonCheckedIn(primaryLesson) : false
   const isPrimaryLessonOverdue = primaryLesson
     ? needsLessonBackfill(primaryLesson)
     : false
@@ -205,6 +215,7 @@ export default function ClassDetailPage() {
       Taro.showToast({ title: '暂无可打卡课次', icon: 'none' })
       return
     }
+    if (isPrimaryLessonCheckedIn) return
     if (toTimestamp(primaryLesson.scheduledDate) > Date.now()) {
       Taro.showToast({ title: '课程未开始', icon: 'none' })
       return
@@ -267,14 +278,38 @@ export default function ClassDetailPage() {
             <Icon name='calendar-check' size={22} className='detail-icon detail-icon-calendar' />
           </View>
           <View className='info-copy'>
-            <Text className='info-title'>{isPrimaryLessonOverdue ? '待补打卡课次' : '下次上课时间'}</Text>
+            <Text className='info-title'>{isPrimaryLessonCheckedIn ? '已打卡课次' : isPrimaryLessonOverdue ? '待补打卡课次' : '下次上课时间'}</Text>
             <Text className='info-value'>{lessonTimeText(primaryLesson)}</Text>
           </View>
-          {primaryLesson && (
-            <Button className='lesson-reminder-button' loading={isSubscribingReminder} onClick={() => subscribePrimaryLesson(primaryLesson)}>
-              提醒我
-            </Button>
-          )}
+        </View>
+      </View>
+
+      <View className='info-card class-reminder-card'>
+        <View className='info-row class-reminder-row'>
+          <View className='info-icon class-reminder-icon'>
+            <Icon name='bell-ring' size={22} className='detail-icon detail-icon-calendar' />
+          </View>
+          <View className='info-copy'>
+            <Text className='info-title'>本班提醒</Text>
+            <Text className='info-value'>
+              {reminderSettings.enabled
+                ? classReminderLessons.length > 0
+                  ? `还有 ${classReminderLessons.length} 节课未登记提醒`
+                  : '本班可提醒课次已登记'
+                : '请先在提醒设置中启用提醒'}
+            </Text>
+            {classReminderLessons.length > 1 && (
+              <Text className='class-reminder-progress'>每次点击订阅下一节课</Text>
+            )}
+          </View>
+          <Button
+            className='lesson-reminder-button class-reminder-button'
+            loading={isSubscribingReminder}
+            disabled={!reminderSettings.enabled || classReminderLessons.length === 0}
+            onClick={subscribeClassLessons}
+          >
+            {classReminderLessons.length > 1 ? '订阅下一节' : '订阅提醒'}
+          </Button>
         </View>
       </View>
 
@@ -320,13 +355,13 @@ export default function ClassDetailPage() {
       </View>
 
       <View className='bottom-actions'>
-        <Button className='secondary-bottom-button' onClick={() => Taro.navigateTo({ url: `/pages/lesson-change/index?classId=${cls.id}${primaryLesson ? `&lessonId=${primaryLesson.id}` : ''}` })}>
+        <Button className='secondary-bottom-button' disabled={isPrimaryLessonCheckedIn} onClick={() => Taro.navigateTo({ url: `/pages/lesson-change/index?classId=${cls.id}${primaryLesson ? `&lessonId=${primaryLesson.id}` : ''}` })}>
           <Icon name='calendar-days' size={18} className='detail-icon detail-icon-calendar-small' />
           <Text>调课</Text>
         </Button>
-        <Button className='primary-bottom-button' onClick={handleCheckin}>
+        <Button className='primary-bottom-button' disabled={isPrimaryLessonCheckedIn} onClick={handleCheckin}>
           <Icon name='badge-check' size={18} className='detail-icon detail-icon-check' />
-          <Text>{isPrimaryLessonOverdue ? '去补打卡' : '上课打卡'}</Text>
+          <Text>{isPrimaryLessonCheckedIn ? '已打卡' : isPrimaryLessonOverdue ? '去补打卡' : '上课打卡'}</Text>
         </Button>
       </View>
     </View>

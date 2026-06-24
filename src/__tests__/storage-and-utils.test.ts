@@ -2,7 +2,15 @@ import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { defaultReminderSettings } from '@/models'
 import { lessonStatusText, percent } from '@/utils/format'
 import { hasCompletedOnboardingData, routeAfterLoginUrl, shouldOpenHomePage } from '@/utils/onboarding'
-import { cacheReminderSettings, cachedReminderSettings, clearSession, saveSession, storageKeys } from '@/utils/storage'
+import {
+  cachedReminderSettings,
+  cachedReminderSubscribedLessonIds,
+  cacheReminderSettings,
+  cacheReminderSubscribedLessonIds,
+  clearSession,
+  saveSession,
+  storageKeys
+} from '@/utils/storage'
 
 const storage = new Map<string, unknown>()
 
@@ -35,11 +43,17 @@ describe('storage helpers', () => {
     cacheReminderSettings(settings)
     expect(cachedReminderSettings().advanceMinutes).toBe(120)
   })
+
+  it('caches reminder subscribed lesson ids without duplicates', () => {
+    expect(cachedReminderSubscribedLessonIds()).toEqual([])
+    cacheReminderSubscribedLessonIds(['lesson-1', 'lesson-1', 'lesson-2'])
+    expect(cachedReminderSubscribedLessonIds()).toEqual(['lesson-1', 'lesson-2'])
+  })
 })
 
 describe('format helpers', () => {
   it('formats known enum strings and percentages', () => {
-    expect(lessonStatusText('completed')).toBe('已上课')
+    expect(lessonStatusText('completed')).toBe('已打卡')
     expect(percent(3, 10)).toBe(30)
     expect(percent(3, 0)).toBe(0)
   })

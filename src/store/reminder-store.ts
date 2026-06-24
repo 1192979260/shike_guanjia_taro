@@ -1,7 +1,12 @@
 import { create } from 'zustand'
 import type { Lesson, ReminderSettings } from '@/models'
 import { reminderService } from '@/services/reminder-service'
-import { cachedReminderSettings, cacheReminderSettings } from '@/utils/storage'
+import {
+  cachedReminderSettings,
+  cachedReminderSubscribedLessonIds,
+  cacheReminderSettings,
+  cacheReminderSubscribedLessonIds
+} from '@/utils/storage'
 import { toLocalIso, toTimestamp } from '@/utils/date'
 import { isLessonActionable } from '@/utils/lesson-flow'
 
@@ -10,6 +15,8 @@ interface ReminderState {
   isLoading: boolean
   isSaving: boolean
   isSubscribing: boolean
+  subscriptionTotal: number
+  subscriptionCompleted: number
   initialized: boolean
   error?: string
   subscribedLessonIds: string[]
@@ -24,11 +31,17 @@ export const useReminderStore = create<ReminderState>((set, get) => ({
   isLoading: false,
   isSaving: false,
   isSubscribing: false,
+  subscriptionTotal: 0,
+  subscriptionCompleted: 0,
   initialized: false,
-  subscribedLessonIds: [],
+  subscribedLessonIds: cachedReminderSubscribedLessonIds(),
 
   init() {
-    set({ settings: cachedReminderSettings(), initialized: true })
+    set({
+      settings: cachedReminderSettings(),
+      subscribedLessonIds: cachedReminderSubscribedLessonIds(),
+      initialized: true
+    })
   },
 
   async syncFromServer() {
@@ -57,35 +70,55 @@ export const useReminderStore = create<ReminderState>((set, get) => ({
 
   async subscribeLessonReminders(lessons) {
     const settings = get().settings
-    const targetLessons = lessons.filter((lesson) => isLessonActionable(lesson))
+    const knownSubscribedIds = new Set([...cachedReminderSubscribedLessonIds(), ...get().subscribedLessonIds])
+    const seenIds = new Set<string>()
+    const targetLessons = lessons.filter((lesson) => {
+      if (!isLessonActionable(lesson)) return false
+      if (knownSubscribedIds.has(lesson.id)) return false
+      if (seenIds.has(lesson.id)) return false
+      seenIds.add(lesson.id)
+      return true
+    })
     if (!settings.enabled) {
       set({ error: '请先启用提醒' })
       return false
     }
     if (targetLessons.length === 0) {
-      set({ error: '暂无可订阅提醒的待上课课次' })
+      set({ error: lessons.length > 0 ? '这些课次已登记过提醒' : '暂无可订阅提醒的待上课课次' })
       return false
     }
 
     set({ isSubscribing: true, error: undefined })
+    const sortedLessons = [...targetLessons].sort(
+      (a, b) => toTimestamp(a.scheduledDate) - toTimestamp(b.scheduledDate)
+    )
+    const subscribedLessonIds: string[] = []
+    set({
+      subscriptionTotal: sortedLessons.length,
+      subscriptionCompleted: 0,
+      subscribedLessonIds: Array.from(knownSubscribedIds)
+    })
     try {
+      const lesson = sortedLessons[0]
       await reminderService.requestLessonReminderSubscribe()
-      const nearestLesson = [...targetLessons].sort(
-        (a, b) => toTimestamp(a.scheduledDate) - toTimestamp(b.scheduledDate)
-      )[0]
       const result = await reminderService.registerLessonReminders({
         advanceMinutes: settings.advanceMinutes,
-        lessonIds: [nearestLesson.id],
-        page: '/pages/home/index'
+        lessonIds: [lesson.id],
+        page: `/pages/class-detail/index?classId=${lesson.classId}&lessonId=${lesson.id}`
       })
+      subscribedLessonIds.push(...result.subscribedLessonIds)
+      const nextCachedIds = Array.from(new Set([...cachedReminderSubscribedLessonIds(), ...subscribedLessonIds]))
+      cacheReminderSubscribedLessonIds(nextCachedIds)
       set({
-        subscribedLessonIds: result.subscribedLessonIds,
+        subscribedLessonIds: nextCachedIds,
+        subscriptionCompleted: subscribedLessonIds.length,
         isSubscribing: false
       })
       return true
     } catch (error) {
+      const message = error instanceof Error ? error.message : '订阅上课提醒失败'
       set({
-        error: error instanceof Error ? error.message : '订阅上课提醒失败',
+        error: message,
         isSubscribing: false
       })
       return false
