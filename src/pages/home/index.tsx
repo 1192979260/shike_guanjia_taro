@@ -19,10 +19,10 @@ import { classIconName } from '@/utils/class-icons'
 import { filterScheduleLessons, isClassSchedulable, isLessonVisibleInSchedule, scheduleChildMarkersForDay } from '@/utils/schedule-visibility'
 import './index.scss'
 
-const fatherAvatar = require('../../assets/images/father.png') as string
-const motherAvatar = require('../../assets/images/mother.png') as string
-const boyAvatar = require('../../assets/images/boy.png') as string
-const girlAvatar = require('../../assets/images/girl.png') as string
+const fatherAvatar = require('../../assets/images/father.jpg') as string
+const motherAvatar = require('../../assets/images/mother.jpg') as string
+const boyAvatar = require('../../assets/images/boy.jpg') as string
+const girlAvatar = require('../../assets/images/girl.jpg') as string
 const tabs = ['首页', '课表', '班级', '统计', '我的']
 const tabIcons = ['house', 'calendar-days', 'library', 'chart-column', 'user-round']
 const tabSubtitles = ['今日课程总览', '未来 3 天课程安排', '班级与课时进度', '培训开支统计', '家庭与账号设置']

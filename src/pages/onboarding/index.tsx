@@ -7,9 +7,9 @@ import { useChildStore } from '@/store/child-store'
 import { routeAfterLoginUrl } from '@/utils/onboarding'
 import './index.scss'
 
-const guide1 = require('../../assets/images/guide1.png') as string
-const guide2 = require('../../assets/images/guide2.png') as string
-const guide3 = require('../../assets/images/guide3.png') as string
+const guide1 = require('../../assets/images/guide1.jpg') as string
+const guide2 = require('../../assets/images/guide2.jpg') as string
+const guide3 = require('../../assets/images/guide3.jpg') as string
 
 const steps = [
   {

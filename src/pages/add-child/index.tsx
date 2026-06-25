@@ -7,8 +7,8 @@ import { useChildStore } from '@/store/child-store'
 import { CHILD_COLOR_OPTIONS, DEFAULT_CHILD_COLOR } from '@/utils/child-theme'
 import './index.scss'
 
-const boyAvatar = require('../../assets/images/boy.png') as string
-const girlAvatar = require('../../assets/images/girl.png') as string
+const boyAvatar = require('../../assets/images/boy.jpg') as string
+const girlAvatar = require('../../assets/images/girl.jpg') as string
 const genderOptions: Array<{ label: string; value: ChildGender; icon: string }> = [
   { label: '小王子', value: 'male', icon: 'mars' },
   { label: '小公主', value: 'female', icon: 'venus' }

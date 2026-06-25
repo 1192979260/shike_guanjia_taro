@@ -12,7 +12,7 @@ import { routeAfterLoginUrl } from '@/utils/onboarding'
 import { relationLabel } from '@/utils/format'
 import './index.scss'
 
-const assistantAvatar = require('../../assets/images/home-avatar.png') as string
+const assistantAvatar = require('../../assets/images/home-avatar.jpg') as string
 
 const rawErrorMessage = (error: unknown, fallback: string): string => {
   if (typeof (error as { errMsg?: unknown } | undefined)?.errMsg === 'string') {
