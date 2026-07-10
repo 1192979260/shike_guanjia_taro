@@ -522,7 +522,8 @@
 .lesson-checked-in { color: #3f6f40; background: rgba(111, 139, 98, 0.2); }
 .lesson-leave { color: $accent; background: rgba(192, 142, 58, 0.18); }
 .lesson-cancelled,
-.lesson-rescheduled { color: $text-secondary; background: rgba(125, 107, 88, 0.14); }
+.lesson-rescheduled,
+.lesson-postponed { color: $text-secondary; background: rgba(125, 107, 88, 0.14); }
 .lesson-scheduled { color: $primary; background: rgba(198, 107, 61, 0.14); }
 .lesson-today-active { color: #8d4e2f; background: rgba(244, 191, 117, 0.28); }
 .lesson-today-ended { color: rgba(125, 107, 88, 0.9); background: rgba(139, 122, 98, 0.12); }

@@ -12,7 +12,7 @@ import { formatTimeRange, isoFromDateAndTime, parseLocalDateTime, toTimestamp } 
 import { isLessonActionable, lessonDisplayStatus } from '@/utils/lesson-flow'
 import './index.scss'
 
-type ChangeType = 'leave' | 'reschedule'
+type ChangeType = 'leave' | 'reschedule' | 'postpone'
 
 const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
 const reasons = ['孩子原因', '老师原因', '机构调课', '节假日', '其他']
@@ -155,25 +155,32 @@ export default function LessonChangePage() {
       Taro.showToast({ title: '请选择原课次', icon: 'none' })
       return
     }
-    if (newEnd <= newStart) {
+    if (changeType !== 'postpone' && newEnd <= newStart) {
       Taro.showToast({ title: '结束时间必须晚于开始时间', icon: 'none' })
       return
     }
 
-    const scheduledDate = isoFromDateAndTime(newDate, newStart)
-    const scheduledEndDate = isoFromDateAndTime(newDate, newEnd)
     setSaving(true)
     try {
       if (changeType === 'leave') {
+        const scheduledDate = isoFromDateAndTime(newDate, newStart)
+        const scheduledEndDate = isoFromDateAndTime(newDate, newEnd)
         await lessonChangeService.requestLessonLeave(selectedLesson.id, {
           scheduledDate,
           scheduledEndDate,
           reason: `${reason}${description.trim() ? ` · ${description.trim()}` : ''}`
         })
-      } else {
+      } else if (changeType === 'reschedule') {
+        const scheduledDate = isoFromDateAndTime(newDate, newStart)
+        const scheduledEndDate = isoFromDateAndTime(newDate, newEnd)
         await lessonChangeService.rescheduleLesson(selectedLesson.id, {
           scheduledDate,
           scheduledEndDate,
+          reason,
+          description: description.trim() || null
+        })
+      } else {
+        await lessonChangeService.postponeLesson(selectedLesson.id, {
           reason,
           description: description.trim() || null
         })
@@ -241,7 +248,7 @@ export default function LessonChangePage() {
           </View>
           <Text className='change-page-title'>课次变更</Text>
         </View>
-        <Text className='change-subtitle'>请假或临时调课后，新课次会参与提醒和打卡。</Text>
+        <Text className='change-subtitle'>请假、临时调课或顺延后，新课次会参与提醒和打卡。</Text>
       </View>
 
       <ErrorView text={error} />
@@ -279,6 +286,7 @@ export default function LessonChangePage() {
         <View className='chip-row'>
           <SoftChip label='孩子请假' active={changeType === 'leave'} onClick={() => setChangeType('leave')} />
           <SoftChip label='临时调课' active={changeType === 'reschedule'} onClick={() => setChangeType('reschedule')} />
+          <SoftChip label='课时顺延' active={changeType === 'postpone'} onClick={() => setChangeType('postpone')} />
         </View>
       </View>
 
@@ -296,34 +304,36 @@ export default function LessonChangePage() {
         </View>
       </View>
 
-      <View className='change-section time-section'>
-        <View className='change-section-header'>
-          <View className='change-section-icon'>
-            <Icon name='repeat' size={20} />
+      {changeType !== 'postpone' && (
+        <View className='change-section time-section'>
+          <View className='change-section-header'>
+            <View className='change-section-icon'>
+              <Icon name='repeat' size={20} />
+            </View>
+            <Text className='change-label'>新上课时段</Text>
           </View>
-          <Text className='change-label'>新上课时段</Text>
+          <View className='date-row lesson-change-date-row' onClick={() => setDatePickerOpen(true)}>
+            <View className='sticker-icon sticker-icon-sage'>
+              <Icon name='calendar-days' size={22} className='line-icon' />
+            </View>
+            <View>
+              <Text className='date-title'>新上课日期</Text>
+              <Text className='date-value'>{displayDate(newDate)}</Text>
+            </View>
+            <Icon name='chevron-right' size={18} className='chevron-icon' />
+          </View>
+          <View className='two-column'>
+            <View className='time-button' onClick={() => setTimePickerTarget('start')}>
+              <Text>开始</Text>
+              <Text>{newStart}</Text>
+            </View>
+            <View className='time-button' onClick={() => setTimePickerTarget('end')}>
+              <Text>结束</Text>
+              <Text>{newEnd}</Text>
+            </View>
+          </View>
         </View>
-        <View className='date-row lesson-change-date-row' onClick={() => setDatePickerOpen(true)}>
-          <View className='sticker-icon sticker-icon-sage'>
-            <Icon name='calendar-days' size={22} className='line-icon' />
-          </View>
-          <View>
-            <Text className='date-title'>新上课日期</Text>
-            <Text className='date-value'>{displayDate(newDate)}</Text>
-          </View>
-          <Icon name='chevron-right' size={18} className='chevron-icon' />
-        </View>
-        <View className='two-column'>
-          <View className='time-button' onClick={() => setTimePickerTarget('start')}>
-            <Text>开始</Text>
-            <Text>{newStart}</Text>
-          </View>
-          <View className='time-button' onClick={() => setTimePickerTarget('end')}>
-            <Text>结束</Text>
-            <Text>{newEnd}</Text>
-          </View>
-        </View>
-      </View>
+      )}
 
       <View className='change-section change-section-description'>
         <View className='change-section-header'>

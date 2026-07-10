@@ -13,7 +13,8 @@ export const lessonStatusText = (status: LessonStatus): string => {
     completed: '已打卡',
     leave: '已请假',
     rescheduled: '已调课',
-    cancelled: '已取消'
+    cancelled: '已取消',
+    postponed: '已顺延'
   }
   return map[status]
 }

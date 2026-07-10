@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Lesson } from '@/models'
 import { isLessonActionable, isLessonUpcomingWithin, lessonAttendanceStatus, lessonChangeStatus, lessonDisplayStatus, needsLessonBackfill } from '@/utils/lesson-flow'
+import { lessonChangeTypeText } from '@/utils/lesson-change'
 import { parseLocalDateTime, toLocalIso } from '@/utils/date'
 
 const now = new Date(2026, 5, 17, 10, 0, 0)
@@ -57,6 +58,19 @@ describe('lesson flow helpers', () => {
     expect(needsLessonBackfill(lesson, now.getTime())).toBe(false)
   })
 
+  it('treats postponed lessons as non-actionable and non-deducting', () => {
+    const lesson = makeLesson({
+      status: 'postponed'
+    })
+
+    expect(lessonChangeStatus(lesson)).toBe('postponed')
+    expect(lessonAttendanceStatus(lesson)).toBe('pending')
+    expect(isLessonActionable(lesson)).toBe(false)
+    expect(needsLessonBackfill(lesson, now.getTime())).toBe(false)
+    expect(lessonDisplayStatus(lesson)).toBe('已顺延')
+    expect(lessonChangeTypeText(lesson.status, 'postpone')).toBe('课时顺延')
+  })
+
   it('only includes future actionable lessons in the upcoming window', () => {
     const lesson = makeLesson({
       scheduledDate: toLocalIso(new Date(2026, 5, 18, 9, 0, 0)),
@@ -65,6 +79,7 @@ describe('lesson flow helpers', () => {
 
     expect(isLessonUpcomingWithin(lesson, 3, now)).toBe(true)
     expect(isLessonUpcomingWithin(makeLesson({ status: 'cancelled' }), 3, now)).toBe(false)
+    expect(isLessonUpcomingWithin(makeLesson({ status: 'postponed' }), 3, now)).toBe(false)
   })
 
   it('roundtrips local lesson strings without shifting the wall clock time', () => {

@@ -29,6 +29,13 @@ const changeMetaTimeText = (scheduledDate: string, scheduledEndDate?: string | n
   return `${date.getMonth() + 1}月${date.getDate()}日（${weekdays[date.getDay()]}） ${formatTimeRange(scheduledDate, scheduledEndDate)}`
 }
 
+const fallbackChangeType = (lesson: Lesson): LessonChangeRecord['type'] => {
+  const status = lessonChangeStatus(lesson)
+  if (status === 'leave') return 'leave'
+  if (status === 'postponed') return 'postpone'
+  return 'reschedule'
+}
+
 export default function ClassDetailPage() {
   const router = useRouter()
   const customNavTop = useCustomNavTop()
@@ -88,7 +95,7 @@ export default function ClassDetailPage() {
           lessonId: lesson.id,
           classId: lesson.classId,
           childId: cls?.childId ?? '',
-          type: meta?.type ?? (lessonChangeStatus(lesson) === 'leave' ? 'leave' : 'reschedule'),
+          type: meta?.type ?? fallbackChangeType(lesson),
           reason: meta?.reason ?? lesson.leaveReason ?? undefined,
           description: meta?.description,
           originalScheduledDate: meta?.originalScheduledDate ?? lesson.scheduledDate,
@@ -357,7 +364,7 @@ export default function ClassDetailPage() {
       <View className='bottom-actions'>
         <Button className='secondary-bottom-button' disabled={isPrimaryLessonCheckedIn} onClick={() => Taro.navigateTo({ url: `/pages/lesson-change/index?classId=${cls.id}${primaryLesson ? `&lessonId=${primaryLesson.id}` : ''}` })}>
           <Icon name='calendar-days' size={18} className='detail-icon detail-icon-calendar-small' />
-          <Text>调课</Text>
+          <Text>课次变更</Text>
         </Button>
         <Button className='primary-bottom-button' disabled={isPrimaryLessonCheckedIn} onClick={handleCheckin}>
           <Icon name='badge-check' size={18} className='detail-icon detail-icon-check' />

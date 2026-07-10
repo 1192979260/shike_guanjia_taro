@@ -2,10 +2,10 @@ import { toLocalIso } from '@/utils/date'
 
 export type ClassStatus = 'active' | 'paused' | 'ended'
 export type RecurringRuleType = 'weekly' | 'monthly' | 'custom'
-export type LessonStatus = 'scheduled' | 'completed' | 'leave' | 'rescheduled' | 'cancelled'
+export type LessonStatus = 'scheduled' | 'completed' | 'leave' | 'rescheduled' | 'cancelled' | 'postponed'
 export type LessonSourceType = 'generated' | 'manual_makeup'
 export type LessonAttendanceStatus = 'pending' | 'checked_in' | 'missed_needs_makeup_checkin'
-export type LessonChangeStatus = 'normal' | 'leave' | 'rescheduled' | 'cancelled'
+export type LessonChangeStatus = 'normal' | 'leave' | 'rescheduled' | 'cancelled' | 'postponed'
 export type AttendanceType = 'checkin' | 'early_attempt' | 'backdated'
 export type LeaveStatus = 'approved' | 'cancelled'
 export type FamilyRelation = 'mother' | 'father'
@@ -119,7 +119,7 @@ export interface LessonChangeRecord {
   lessonId: string
   classId: string
   childId: string
-  type: 'leave' | 'reschedule' | 'cancel' | 'revoke'
+  type: 'leave' | 'reschedule' | 'cancel' | 'revoke' | 'postpone'
   source?: 'student' | 'teacher' | 'institution' | 'holiday' | 'other'
   reason?: string | null
   description?: string | null

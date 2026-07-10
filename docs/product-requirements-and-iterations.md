@@ -40,7 +40,7 @@
 - 自动排课与手动补课
 - 今日课程与未来 3 天课表
 - 课次打卡与补打卡
-- 请假与调课
+- 请假、调课与顺延
 - 课次变更记录
 - 家庭共享
 - 费用统计
@@ -86,9 +86,9 @@
 
 - `Lesson`：由固定排课规则自动生成，或手动新增补课课次
 - 关键字段：
-  - `status`：`scheduled`、`completed`、`leave`、`rescheduled`、`cancelled`
+  - `status`：`scheduled`、`completed`、`leave`、`rescheduled`、`cancelled`、`postponed`
   - `attendanceStatus`：`pending`、`checked_in`、`missed_needs_makeup_checkin`
-  - `changeStatus`：`normal`、`leave`、`rescheduled`、`cancelled`
+  - `changeStatus`：`normal`、`leave`、`rescheduled`、`cancelled`、`postponed`
   - `sourceType`：`generated`、`manual_makeup`
   - `isMakeup`：是否补课
   - `originLessonId`：是否由原课次派生
@@ -130,11 +130,13 @@
 - 打卡后课次变为已完成，班级已消耗课时增加，剩余课时减少
 - 误打卡可撤销，撤销后恢复课次状态并返还课时
 
-### 5.5 请假与调课
+### 5.5 请假、调课与顺延
 
 - 请假只允许作用于可操作课次
 - 请假后原课次变为 `leave`
 - 调课只处理单次课，不修改固定排课规则
+- 顺延只允许作用于可操作课次；顺延后原课次变为 `postponed`，不扣课时，后端按固定排课规则在最后一次课后自动追加 1 节补课课次
+- 顺延接口为 `POST /api/lessons/{lessonId}/postpone`，请求体 `{ reason?: string | null, description?: string | null }`
 - 后端支持课次变更记录与撤销
 
 ### 5.6 课表展示
@@ -164,7 +166,7 @@
 - `pages/onboarding/index`：新手引导
 - `pages/home/index`：主页面，内部包含 5 个 Tab
 - `pages/class-detail/index`：班级详情与主操作页
-- `pages/lesson-change/index`：单次课请假 / 调课
+- `pages/lesson-change/index`：单次课请假 / 调课 / 顺延
 - `pages/class-form/index`：新建 / 编辑 / 续班
 - `pages/add-child/index`：新增孩子
 - `pages/family-sharing/index`：家庭成员共享
@@ -310,6 +312,7 @@
 
 - 请假
 - 调课
+- 课时顺延
 - 选择原课次
 - 选择新日期与时间
 - 记录原因与说明
@@ -317,7 +320,7 @@
 业务意图：
 
 - 编辑班级只改长期排课规则
-- 课次变更页只改单次课
+- 课次变更页只改单次课；顺延的新课次时间由后端按固定排课规则自动计算
 
 ### 8.7 家庭共享页
 
@@ -358,7 +361,7 @@
 - 孩子：增删改查
 - 班级：增删改查、暂停、恢复、结束、续班、重生成课次
 - 课次：范围查询、今日、首页聚合、未来课程、手动新增、详情、编辑、删除
-- 请假与调课：请假、调课、变更历史、撤销
+- 请假、调课与顺延：请假、调课、顺延、变更历史、撤销
 - 考勤：打卡、补打卡、撤销、补打卡候选列表、考勤统计
 - 停课：设置停课区间、清除停课
 - 提醒：提醒设置、登记提醒、扫描发送到期提醒
@@ -380,7 +383,7 @@
 ## 10. 当前产品亮点
 
 - 家庭场景清晰，围绕“孩子-班级-课次-费用”链路组织
-- 数据模型比较完整，已覆盖请假、调课、补课、补打卡等复杂课时场景
+- 数据模型比较完整，已覆盖请假、调课、顺延、补课、补打卡等复杂课时场景
 - 前后端有较强的兼容处理，能适应接口逐步演进
 - 费用统计不是简单流水，而是和课时消耗直接绑定
 - 已有家庭共享、提醒、主题偏好等中长期能力基础
@@ -443,7 +446,7 @@
 1. 丰富课表视图
    - 增加周视图/月视图
    - 增加按孩子、按班级、按机构筛选
-   - 标记请假、调课、补课、待补打卡状态
+   - 标记请假、调课、顺延、补课、待补打卡状态
 
 2. 丰富孩子档案
    - 支持头像

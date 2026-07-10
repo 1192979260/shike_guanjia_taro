@@ -23,5 +23,12 @@ export const lessonChangeService = {
       reason: data.reason,
       description: data.description
     })
+  },
+
+  postponeLesson(lessonId: string, data: { reason?: string | null; description?: string | null }) {
+    return apiClient.post<LessonChangeRecord>(`/api/lessons/${lessonId}/postpone`, {
+      reason: data.reason,
+      description: data.description
+    })
   }
 }

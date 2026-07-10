@@ -3,7 +3,7 @@ import type { LessonChangeRecord, LessonStatus } from '@/models'
 const changeNotePrefix = 'lesson-change:'
 
 export interface LessonChangeMeta {
-  type: 'leave' | 'reschedule'
+  type: 'leave' | 'reschedule' | 'postpone'
   reason: string
   description?: string
   originalScheduledDate: string
@@ -27,6 +27,7 @@ export const parseLessonChangeNote = (value?: string | null): LessonChangeMeta |
 export const lessonChangeTypeText = (status: LessonStatus, type?: LessonChangeMeta['type']) => {
   if (type === 'leave' || status === 'leave') return '孩子请假'
   if (type === 'reschedule' || status === 'rescheduled') return '临时调课'
+  if (type === 'postpone' || status === 'postponed') return '课时顺延'
   if (status === 'cancelled') return '已取消'
   return '课次变更'
 }
