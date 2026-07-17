@@ -6,8 +6,8 @@
   min-height: 100vh;
   padding: 72rpx 40rpx 54rpx;
   overflow: hidden;
-  color: #4A3F3F;
-  background: radial-gradient(circle at 50% 20%, #ffeef0 0%, #fff8f9 100%);
+  color: #4C392F;
+  background: #F7EBDC;
   font-family: 'Be Vietnam Pro', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
@@ -17,7 +17,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.4;
+  display: none;
 }
 
 .floating-icon {
@@ -31,34 +31,34 @@
 .floating-cloud {
   top: 78rpx;
   left: 78rpx;
-  color: #ff8c9e;
+  color: #C66F45;
 }
 
 .floating-star {
   top: 318rpx;
   right: 74rpx;
-  color: #fdc39b;
+  color: #DDB17E;
   animation-delay: 1s;
 }
 
 .floating-edit {
   top: 50%;
   left: 32rpx;
-  color: #e39ba7;
+  color: #B98C72;
   animation-delay: 2s;
 }
 
 .floating-sun {
   right: 62rpx;
   bottom: 25%;
-  color: rgba(255, 140, 158, 0.62);
+  color: rgba(72, 45, 29, 0.62);
   animation-delay: 0.5s;
 }
 
 .floating-draw {
   bottom: 312rpx;
   left: 92rpx;
-  color: rgba(253, 195, 155, 0.72);
+  color: rgba(221, 177, 126, 0.72);
   animation-delay: 1.5s;
 }
 
@@ -99,7 +99,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: rgba(255, 140, 158, 0.1);
+  background: rgba(72, 45, 29, 0.1);
   filter: blur(48rpx);
   transform: scale(1.45);
 }
@@ -120,7 +120,7 @@
   overflow: hidden;
   border: 18rpx solid rgba(255, 255, 255, 0.7);
   border-radius: 999px;
-  box-shadow: 0 24rpx 64rpx rgba(255, 140, 158, 0.18);
+  box-shadow: 0 24rpx 64rpx rgba(72, 45, 29, 0.18);
 }
 
 .assistant-badge {
@@ -134,9 +134,9 @@
   height: 62rpx;
   border: 6rpx solid rgba(255, 255, 255, 0.92);
   border-radius: 999px;
-  color: #ffffff;
-  background: #ff8c9e;
-  box-shadow: 0 12rpx 28rpx rgba(157, 63, 81, 0.22);
+  color: #FFF9EF;
+  background: #C66F45;
+  box-shadow: 0 12rpx 28rpx rgba(113, 56, 32, 0.22);
 }
 
 .brand-copy {
@@ -149,7 +149,7 @@
 }
 
 .brand-title {
-  color: #9d3f51;
+  color: #8F452A;
   font-family: 'Plus Jakarta Sans', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-size: 72rpx;
   font-weight: 700;
@@ -160,7 +160,7 @@
 .brand-subtitle {
   max-width: 520rpx;
   margin: 10rpx auto 0;
-  color: #8E7F7F;
+  color: #8A7462;
   font-size: 28rpx;
   font-weight: 400;
   line-height: 1.32;
@@ -171,10 +171,10 @@
   max-width: 670rpx;
   margin: 46rpx auto 0;
   padding: 40rpx;
-  border: 2rpx solid rgba(157, 63, 81, 0.05);
+  border: 2rpx solid rgba(113, 56, 32, 0.05);
   border-radius: 48rpx;
-  background: #ffffff;
-  box-shadow: 0 24rpx 48rpx rgba(255, 140, 158, 0.12);
+  background: #FFF9EF;
+  box-shadow: 0 24rpx 48rpx rgba(72, 45, 29, 0.12);
 }
 
 .auth-card-register {
@@ -192,7 +192,7 @@
 }
 
 .form-title {
-  color: #9d3f51;
+  color: #8F452A;
   font-family: 'Plus Jakarta Sans', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-size: 40rpx;
   font-weight: 700;
@@ -221,16 +221,16 @@
   height: 96rpx;
   min-height: 96rpx;
   padding: 0 32rpx 0 96rpx;
-  border: 2rpx solid rgba(219, 192, 194, 0.55);
+  border: 2rpx solid rgba(216, 192, 164, 0.55);
   border-radius: 32rpx;
-  background: #f9f2f3;
+  background: #F2E4D2;
   transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
 .auth-field-active {
-  border-color: #ff8c9e;
-  background: #fff6f7;
-  box-shadow: 0 0 0 8rpx rgba(255, 140, 158, 0.1);
+  border-color: #C66F45;
+  background: #FFF4E4;
+  box-shadow: 0 0 0 8rpx rgba(72, 45, 29, 0.1);
 }
 
 .auth-field-with-action {
@@ -243,15 +243,15 @@
   left: 48rpx;
   z-index: 1;
   padding: 0 16rpx;
-  color: #554244;
-  background: #ffffff;
+  color: #786354;
+  background: #FFF9EF;
   font-size: 26rpx;
   font-weight: 600;
   line-height: 40rpx;
 }
 
 .auth-field-active .floating-label {
-  color: #9d3f51;
+  color: #8F452A;
 }
 
 .auth-field-icon {
@@ -263,7 +263,7 @@
   flex-shrink: 0;
   width: 40rpx;
   height: 40rpx;
-  color: #9d3f51;
+  color: #8F452A;
 }
 
 .auth-input {
@@ -272,7 +272,7 @@
   min-height: 92rpx;
   padding: 0;
   border: 0;
-  color: #1d1b1c;
+  color: #38251B;
   background: transparent;
   font-size: 32rpx;
   font-weight: 400;
@@ -280,7 +280,7 @@
 }
 
 .auth-input-placeholder {
-  color: #887274;
+  color: #8A725E;
   font-size: 32rpx;
   font-weight: 400;
 }
@@ -296,13 +296,13 @@
   width: 72rpx;
   height: 72rpx;
   border-radius: 999px;
-  color: #887274;
+  color: #8A725E;
   transform: translateY(-50%);
 }
 
 .eye-button:active {
-  color: #9d3f51;
-  background: rgba(255, 140, 158, 0.1);
+  color: #8F452A;
+  background: rgba(72, 45, 29, 0.1);
 }
 
 .role-field {
@@ -311,14 +311,14 @@
   gap: 20rpx;
   min-height: 96rpx;
   padding: 16rpx 20rpx 16rpx 28rpx;
-  border: 2rpx solid rgba(219, 192, 194, 0.55);
+  border: 2rpx solid rgba(216, 192, 164, 0.55);
   border-radius: 32rpx;
-  background: #f9f2f3;
+  background: #F2E4D2;
 }
 
 .role-field-label {
   flex-shrink: 0;
-  color: #554244;
+  color: #786354;
   font-size: 28rpx;
   font-weight: 700;
 }
@@ -339,7 +339,7 @@
   height: 64rpx;
   border: 2rpx solid transparent;
   border-radius: 999px;
-  color: #887274;
+  color: #8A725E;
   background: rgba(255, 255, 255, 0.58);
   font-size: 28rpx;
   font-weight: 700;
@@ -347,9 +347,9 @@
 }
 
 .role-option-active {
-  border-color: rgba(157, 63, 81, 0.16);
-  color: #9d3f51;
-  background: #ffffff;
+  border-color: rgba(113, 56, 32, 0.16);
+  color: #8F452A;
+  background: #FFF9EF;
 }
 
 .role-field-locked,
@@ -366,8 +366,8 @@
   min-width: 160rpx;
   padding: 0 24rpx;
   border-radius: 999px;
-  color: #9d3f51;
-  background: #ffffff;
+  color: #8F452A;
+  background: #FFF9EF;
   font-size: 28rpx;
   font-weight: 700;
 }
@@ -386,9 +386,9 @@
   height: 112rpx;
   margin-top: 28rpx;
   border-radius: 999px;
-  color: #ffffff;
-  background: #9d3f51;
-  box-shadow: 0 16rpx 48rpx -12rpx rgba(157, 63, 81, 0.5);
+  color: #FFF9EF;
+  background: #8F452A;
+  box-shadow: 0 16rpx 48rpx -12rpx rgba(113, 56, 32, 0.5);
   font-family: 'Plus Jakarta Sans', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-size: 36rpx;
   font-weight: 600;
@@ -412,7 +412,7 @@
 .submit-icon {
   flex-shrink: 0;
   margin-right: 20rpx;
-  color: #ffffff;
+  color: #FFF9EF;
 }
 
 .mode-row {
@@ -420,14 +420,14 @@
   align-items: center;
   justify-content: center;
   margin-top: 26rpx;
-  color: #8E7F7F;
+  color: #8A7462;
   font-size: 26rpx;
   font-weight: 600;
 }
 
 .mode-link {
   margin-left: 8rpx;
-  color: #9d3f51;
+  color: #8F452A;
   font-weight: 800;
 }
 
@@ -443,8 +443,8 @@
   padding: 36rpx;
   border: 2rpx solid rgba(255, 255, 255, 0.42);
   border-radius: 48rpx;
-  background: rgba(249, 242, 243, 0.62);
-  box-shadow: 0 12rpx 40rpx rgba(255, 140, 158, 0.1);
+  background: rgba(255, 248, 234, 0.62);
+  box-shadow: 0 12rpx 40rpx rgba(72, 45, 29, 0.1);
   backdrop-filter: blur(20rpx);
 }
 
@@ -466,21 +466,21 @@
   width: 40rpx;
   height: 40rpx;
   margin-top: 4rpx;
-  border: 2rpx solid #ffb2bc;
+  border: 2rpx solid #D69A71;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.45);
 }
 
 .check-box-checked {
-  border-color: #9d3f51;
-  background: #9d3f51;
+  border-color: #8F452A;
+  background: #8F452A;
 }
 
 .check-mark {
   width: 16rpx;
   height: 9rpx;
-  border-left: 4rpx solid #ffffff;
-  border-bottom: 4rpx solid #ffffff;
+  border-left: 4rpx solid #FFF9EF;
+  border-bottom: 4rpx solid #FFF9EF;
   transform: rotate(-45deg) translate(1rpx, -1rpx);
   transform-origin: center;
 }
@@ -488,7 +488,7 @@
 .agreement-copy {
   flex: 1;
   margin-left: 24rpx;
-  color: #8E7F7F;
+  color: #8A7462;
   font-size: 24rpx;
   font-weight: 500;
   line-height: 1.62;
@@ -500,7 +500,7 @@
 }
 
 .agreement-link {
-  color: #9d3f51;
+  color: #8F452A;
   font-weight: 600;
 }
 

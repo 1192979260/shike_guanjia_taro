@@ -18,51 +18,51 @@ interface ChildCardTheme {
 const CHILD_CARD_THEME_MAP: Record<ChildThemeColor, ChildCardTheme> = {
   '#BE6B45': {
     main: '#BE6B45',
-    tint: '#F4D4C4',
-    soft: '#FBEEE8',
-    border: '#DFA083',
-    text: '#71351F',
-    shadow: 'rgba(190, 107, 69, 0.16)'
+    tint: '#E9C2AC',
+    soft: '#F9E9DD',
+    border: '#D18A66',
+    text: '#713A25',
+    shadow: 'rgba(89, 49, 29, 0.16)'
   },
   '#C49A42': {
     main: '#C49A42',
-    tint: '#F3E0AE',
-    soft: '#FBF3DA',
-    border: '#E0BF68',
-    text: '#6F4E12',
-    shadow: 'rgba(196, 154, 66, 0.16)'
+    tint: '#EAD8A9',
+    soft: '#F8EFD8',
+    border: '#D7B466',
+    text: '#684C18',
+    shadow: 'rgba(94, 68, 22, 0.15)'
   },
   '#91A185': {
     main: '#91A185',
-    tint: '#DCE4D6',
-    soft: '#F0F4ED',
-    border: '#B6C3AD',
-    text: '#4B5E43',
-    shadow: 'rgba(145, 161, 133, 0.18)'
+    tint: '#D8DFCF',
+    soft: '#EDF1E9',
+    border: '#ADB9A2',
+    text: '#46553F',
+    shadow: 'rgba(61, 78, 55, 0.15)'
   },
   '#6F7F62': {
     main: '#6F7F62',
-    tint: '#D5DECD',
-    soft: '#EDF2E8',
-    border: '#A5B49A',
-    text: '#3F4D36',
-    shadow: 'rgba(111, 127, 98, 0.18)'
+    tint: '#CDD6C5',
+    soft: '#E8EEE3',
+    border: '#99A88D',
+    text: '#3D4935',
+    shadow: 'rgba(54, 68, 47, 0.15)'
   },
   '#9B8170': {
     main: '#9B8170',
-    tint: '#E2D3C9',
-    soft: '#F4EDE8',
-    border: '#C3A998',
-    text: '#604736',
-    shadow: 'rgba(155, 129, 112, 0.16)'
+    tint: '#DDCFC5',
+    soft: '#F1E9E3',
+    border: '#B8A08F',
+    text: '#574239',
+    shadow: 'rgba(80, 60, 50, 0.15)'
   },
   '#8A7A68': {
     main: '#8A7A68',
-    tint: '#DCD2C4',
-    soft: '#F1ECE4',
-    border: '#BBAA96',
-    text: '#554636',
-    shadow: 'rgba(138, 122, 104, 0.16)'
+    tint: '#D8CCBD',
+    soft: '#EFE7DB',
+    border: '#AA9985',
+    text: '#504238',
+    shadow: 'rgba(72, 59, 47, 0.15)'
   }
 }
 

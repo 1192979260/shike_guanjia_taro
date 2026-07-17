@@ -55,7 +55,7 @@ export function StickerCard({
   style,
   onClick
 }: PropsWithChildren<{ className?: string; style?: React.CSSProperties; onClick?: () => void }>) {
-  return <View className={`sticker-card ${className}`} style={style} onClick={onClick}>{children}</View>
+  return <View className={`sticker-card ${onClick ? 'sticker-card-interactive' : ''} ${className}`.trim()} style={style} onClick={onClick}>{children}</View>
 }
 
 export function SectionTitle({ title, note }: { title: string; note?: string }) {

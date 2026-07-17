@@ -20,7 +20,7 @@
   height: 48px;
   border-radius: 18px;
   color: var(--text-inverse, #{$text-inverse});
-  background: linear-gradient(135deg, var(--primary, #{$primary}), var(--accent, #{$accent}));
+  background: var(--primary, #{$primary});
 }
 
 .theme-preview-title,

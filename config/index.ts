@@ -22,7 +22,12 @@ export default defineConfig<'webpack5'>(async (merge) => {
       'process.env.TARO_APP_LESSON_REMINDER_TEMPLATE_ID': JSON.stringify(process.env.TARO_APP_LESSON_REMINDER_TEMPLATE_ID || 'pluT-ikzv-p5mBwXhcWIApzQqe4eyYQVyKlhha0h1b4')
     },
     framework: 'react',
-    compiler: 'webpack5',
+    compiler: {
+      type: 'webpack5',
+      prebundle: {
+        enable: false
+      }
+    },
     alias: {
       '@': require('path').resolve(__dirname, '..', 'src')
     },

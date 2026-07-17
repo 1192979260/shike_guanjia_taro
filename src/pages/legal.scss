@@ -1,7 +1,7 @@
 .legal-page {
   min-height: 100vh;
-  color: #1d1b1c;
-  background: #fff8f9;
+  color: #38251B;
+  background: #F7EBDC;
   font-family: 'Be Vietnam Pro', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
@@ -17,7 +17,7 @@
   box-sizing: border-box;
   height: 128rpx;
   padding: 16rpx 40rpx;
-  background: #fff8f9;
+  background: #F7EBDC;
 }
 
 .legal-topbar::after {
@@ -26,7 +26,7 @@
   bottom: -24rpx;
   left: 0;
   height: 24rpx;
-  background: linear-gradient(180deg, #fff8f9 0%, rgba(255, 248, 249, 0) 100%);
+  background: #F7EBDC;
   content: '';
   pointer-events: none;
 }
@@ -49,16 +49,16 @@
   height: 80rpx;
   flex-shrink: 0;
   border-radius: 999px;
-  color: #9d3f51;
+  color: #8F452A;
 }
 
 .privacy-back-button {
-  background: #f9f2f3;
+  background: #F2E4D2;
 }
 
 .legal-topbar-title {
   display: block;
-  color: #9d3f51;
+  color: #8F452A;
   font-family: 'Plus Jakarta Sans', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-size: 44rpx;
   font-weight: 600;
@@ -66,7 +66,7 @@
 }
 
 .legal-topbar-icon {
-  color: #ff8c9e;
+  color: #C66F45;
 }
 
 .legal-topbar-spacer {
@@ -101,17 +101,17 @@
   height: 144rpx;
   margin-bottom: 28rpx;
   border-radius: 999px;
-  color: #9d3f51;
-  background: rgba(255, 140, 158, 0.1);
+  color: #8F452A;
+  background: rgba(72, 45, 29, 0.1);
 }
 
 .privacy-hero-icon {
-  background: #ffd9dd;
+  background: #E8C6A4;
 }
 
 .legal-brand {
   display: block;
-  color: #1d1b1c;
+  color: #38251B;
   font-family: 'Plus Jakarta Sans', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-size: 48rpx;
   font-weight: 700;
@@ -122,7 +122,7 @@
 .privacy-copyright {
   display: block;
   margin-top: 10rpx;
-  color: #554244;
+  color: #786354;
   font-size: 24rpx;
   font-weight: 500;
   line-height: 1.45;
@@ -133,10 +133,10 @@
   position: relative;
   margin-bottom: 48rpx;
   overflow: hidden;
-  border: 2rpx solid rgba(219, 192, 194, 0.3);
+  border: 2rpx solid rgba(216, 192, 164, 0.3);
   border-radius: 24rpx;
-  background: #ffffff;
-  box-shadow: 0 8rpx 40rpx rgba(255, 140, 158, 0.12);
+  background: #FFF9EF;
+  box-shadow: 0 8rpx 40rpx rgba(72, 45, 29, 0.12);
 }
 
 .service-card {
@@ -155,13 +155,13 @@
 .legal-orb-primary {
   top: -96rpx;
   right: -96rpx;
-  background: #ff8c9e;
+  background: #C66F45;
 }
 
 .legal-orb-secondary {
   left: -96rpx;
   bottom: -96rpx;
-  background: #fdc39b;
+  background: #DDB17E;
 }
 
 .service-content,
@@ -173,7 +173,7 @@
 .service-intro {
   display: block;
   margin-bottom: 48rpx;
-  color: #4A3F3F;
+  color: #4C392F;
   font-size: 32rpx;
   font-weight: 400;
   line-height: 1.55;
@@ -194,12 +194,12 @@
   width: 16rpx;
   height: 48rpx;
   border-radius: 999px;
-  background: #9d3f51;
+  background: #8F452A;
 }
 
 .service-title {
   display: block;
-  color: #9d3f51;
+  color: #8F452A;
   font-family: 'Plus Jakarta Sans', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-size: 36rpx;
   font-weight: 600;
@@ -212,7 +212,7 @@
 
 .service-body {
   display: block;
-  color: #554244;
+  color: #786354;
   font-size: 28rpx;
   line-height: 1.62;
 }
@@ -228,7 +228,7 @@
   justify-content: center;
   margin-top: 64rpx;
   padding: 32rpx 0 0;
-  border-top: 2rpx solid rgba(219, 192, 194, 0.2);
+  border-top: 2rpx solid rgba(216, 192, 164, 0.2);
 }
 
 .service-confirm-row {
@@ -250,7 +250,7 @@
 }
 
 .service-confirm-copy {
-  color: #554244;
+  color: #786354;
   font-size: 28rpx;
   font-weight: 600;
 }
@@ -262,9 +262,9 @@
   justify-content: center;
   height: 96rpx;
   border-radius: 999px;
-  color: #ffffff;
-  background: #9d3f51;
-  box-shadow: 0 8rpx 20rpx rgba(157, 63, 81, 0.24);
+  color: #FFF9EF;
+  background: #8F452A;
+  box-shadow: 0 8rpx 20rpx rgba(113, 56, 32, 0.24);
   font-size: 28rpx;
   font-weight: 600;
   line-height: 1;
@@ -282,7 +282,7 @@
 .legal-footer {
   display: block;
   padding-bottom: 64rpx;
-  color: #8E7F7F;
+  color: #8A7462;
   font-size: 24rpx;
   line-height: 1.55;
   text-align: center;
@@ -293,14 +293,14 @@
 }
 
 .legal-footer-link {
-  color: #9d3f51;
+  color: #8F452A;
 }
 
 .privacy-hero-copy {
   display: block;
   max-width: 640rpx;
   margin: 0 auto;
-  color: #554244;
+  color: #786354;
   font-size: 32rpx;
   line-height: 1.55;
 }
@@ -327,23 +327,23 @@
 }
 
 .privacy-icon-box.primary {
-  color: #782235;
-  background: #ff8c9e;
+  color: #6C321F;
+  background: #C66F45;
 }
 
 .privacy-icon-box.secondary {
-  color: #794e2e;
-  background: #fdc39b;
+  color: #74452C;
+  background: #DDB17E;
 }
 
 .privacy-icon-box.tertiary {
-  color: #67313c;
-  background: #e39ba7;
+  color: #5A392D;
+  background: #B98C72;
 }
 
 .privacy-card-title {
   display: block;
-  color: #9d3f51;
+  color: #8F452A;
   font-family: 'Plus Jakarta Sans', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-size: 36rpx;
   font-weight: 600;
@@ -353,14 +353,14 @@
 .privacy-body,
 .privacy-muted {
   display: block;
-  color: #554244;
+  color: #786354;
   font-size: 28rpx;
   line-height: 1.58;
 }
 
 .privacy-muted {
   margin-top: 28rpx;
-  color: #8E7F7F;
+  color: #8A7462;
   font-size: 26rpx;
   font-style: italic;
 }
@@ -379,7 +379,7 @@
 .privacy-check {
   flex-shrink: 0;
   margin-top: 4rpx;
-  color: #ff8c9e;
+  color: #C66F45;
 }
 
 .privacy-list-copy {
@@ -389,13 +389,13 @@
 .privacy-list-title,
 .privacy-list-text {
   display: inline;
-  color: #554244;
+  color: #786354;
   font-size: 28rpx;
   line-height: 1.55;
 }
 
 .privacy-list-title {
-  color: #4A3F3F;
+  color: #4C392F;
   font-weight: 700;
 }
 
@@ -408,21 +408,21 @@
 
 .usage-box {
   padding: 32rpx;
-  border: 2rpx solid rgba(219, 192, 194, 0.3);
+  border: 2rpx solid rgba(216, 192, 164, 0.3);
   border-radius: 16rpx;
-  background: #fff8f9;
+  background: #F7EBDC;
 }
 
 .usage-icon {
   display: block;
   margin-bottom: 8rpx;
-  color: #805434;
+  color: #74452C;
 }
 
 .usage-title {
   display: block;
   margin-top: 6rpx;
-  color: #4A3F3F;
+  color: #4C392F;
   font-size: 28rpx;
   font-weight: 600;
 }
@@ -430,7 +430,7 @@
 .usage-copy {
   display: block;
   margin-top: 8rpx;
-  color: #554244;
+  color: #786354;
   font-size: 24rpx;
   line-height: 1.45;
 }
@@ -441,16 +441,13 @@
   margin: 28rpx 0;
   overflow: hidden;
   border-radius: 24rpx;
-  background:
-    radial-gradient(circle at 25% 18%, rgba(255, 217, 221, 0.95), transparent 32%),
-    radial-gradient(circle at 76% 30%, rgba(253, 195, 155, 0.9), transparent 34%),
-    linear-gradient(135deg, #9d3f51 0%, #ff8c9e 46%, #fdc39b 100%);
+  background: #8F452A;
 }
 
 .privacy-visual::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 32%, rgba(0, 0, 0, 0.48) 100%);
+  background: rgba(56, 37, 27, 0.28);
   content: '';
 }
 
@@ -466,7 +463,7 @@
   height: 132rpx;
   border: 4rpx solid rgba(255, 255, 255, 0.62);
   border-radius: 40rpx;
-  color: #ffffff;
+  color: #FFF9EF;
   background: rgba(255, 255, 255, 0.18);
   transform: translateX(-50%);
 }
@@ -477,7 +474,7 @@
   right: 32rpx;
   bottom: 28rpx;
   z-index: 1;
-  color: #ffffff;
+  color: #FFF9EF;
   font-size: 24rpx;
   font-weight: 500;
 }
@@ -496,12 +493,12 @@
   flex-shrink: 0;
   width: 8rpx;
   border-radius: 999px;
-  background: #ff8c9e;
+  background: #C66F45;
 }
 
 .protect-title {
   display: block;
-  color: #4A3F3F;
+  color: #4C392F;
   font-size: 28rpx;
   font-weight: 600;
 }
@@ -509,16 +506,16 @@
 .protect-copy {
   display: block;
   margin-top: 6rpx;
-  color: #554244;
+  color: #786354;
   font-size: 26rpx;
   line-height: 1.5;
 }
 
 .privacy-contact {
   padding: 48rpx;
-  border: 4rpx dashed #ffb2bc;
+  border: 4rpx dashed #D69A71;
   border-radius: 24rpx;
-  background: rgba(255, 217, 221, 0.2);
+  background: rgba(232, 198, 164, 0.2);
   text-align: center;
 }
 
@@ -529,14 +526,14 @@
 }
 
 .privacy-contact-title {
-  color: #7e273a;
+  color: #6C321F;
   font-size: 28rpx;
   font-weight: 600;
 }
 
 .privacy-contact-copy {
   margin-top: 8rpx;
-  color: #7e273a;
+  color: #6C321F;
   font-size: 24rpx;
   line-height: 1.45;
 }
@@ -549,12 +546,12 @@
 
 .privacy-contact-icon {
   margin-right: 8rpx;
-  color: #ffffff;
+  color: #FFF9EF;
 }
 
 .privacy-copyright {
   padding: 64rpx 0;
-  color: #8E7F7F;
+  color: #8A7462;
   font-size: 24rpx;
   line-height: 1.55;
   text-align: center;
@@ -572,8 +569,8 @@
   height: 160rpx;
   padding: 0 16rpx 20rpx;
   border-radius: 24rpx 24rpx 0 0;
-  background: #ffffff;
-  box-shadow: 0 -8rpx 40rpx rgba(255, 140, 158, 0.12);
+  background: #FFF9EF;
+  box-shadow: 0 -8rpx 40rpx rgba(72, 45, 29, 0.12);
 }
 
 .privacy-tab {
@@ -597,8 +594,8 @@
   min-width: 132rpx;
   padding: 12rpx 28rpx;
   border-radius: 999px;
-  color: #782235;
-  background: #ff8c9e;
+  color: #6C321F;
+  background: #C66F45;
 }
 
 .privacy-tab-active text {

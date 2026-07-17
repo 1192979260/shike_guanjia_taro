@@ -647,7 +647,7 @@ function StatsTab() {
       </View>
       <StickerCard className='stats-total-card' style={childClassCardThemeStyle(selectedChild)}>
         <View className='stats-medal'>
-          <Text className='stats-yuan-icon'>¥</Text>
+          <Icon name='wallet-cards' size={34} className='stats-yuan-icon' />
         </View>
         <View>
           <Text className='stats-total-value'>{formatMoney(totalPaid)}</Text>

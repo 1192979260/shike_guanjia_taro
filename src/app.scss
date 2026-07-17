@@ -5,51 +5,80 @@ page {
   color: var(--text-primary, #{$text-primary});
   background: var(--page-bg, #{$sand});
   font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 .app-theme {
   min-height: 100vh;
-  --primary: #BE6B45;
-  --accent: #C49A42;
-  --sage: #91A185;
-  --moss: #6F7F62;
-  --sand: #E8DCC7;
-  --surface: #F8F0E2;
-  --text-primary: #332A22;
-  --text-secondary: #8A7A68;
-  --text-inverse: #FFFFFF;
-  --border: rgba(139, 122, 98, 0.26);
-  --page-bg: var(--sand);
-  --card-bg: rgba(248, 240, 226, 0.9);
-  --field-bg: rgba(248, 240, 226, 0.72);
+  --primary: #B9653D;
+  --primary-deep: #713820;
+  --accent: #D2A36A;
+  --sage: #8F9B7A;
+  --moss: #64725B;
+  --sand: #EAD8C2;
+  --surface: #FFF8EA;
+  --surface-raised: #FFFDF6;
+  --text-primary: #38251B;
+  --text-secondary: #806A58;
+  --text-inverse: #FFF9EF;
+  --danger: #A64E3A;
+  --success: #687F61;
+  --border: rgba(111, 74, 48, 0.18);
+  --shadow-color: rgba(72, 45, 29, 0.12);
+  --shadow-soft: 0 8px 20px rgba(72, 45, 29, 0.08);
+  --shadow-card: 0 14px 30px rgba(72, 45, 29, 0.12);
+  --surface-highlight: rgba(255, 253, 246, 0.9);
+  --surface-depth: rgba(111, 74, 48, 0.12);
+  --shadow-float: inset 0 1px 0 var(--surface-highlight), inset 0 -1px 0 var(--surface-depth), 0 3px 0 rgba(111, 74, 48, 0.08), 0 14px 26px rgba(72, 45, 29, 0.16);
+  --shadow-float-soft: inset 0 1px 0 var(--surface-highlight), inset 0 -1px 0 rgba(111, 74, 48, 0.08), 0 2px 0 rgba(111, 74, 48, 0.07), 0 8px 16px rgba(72, 45, 29, 0.12);
+  --shadow-button: inset 0 1px 0 rgba(255, 249, 239, 0.46), inset 0 -1px 0 rgba(56, 37, 27, 0.14), 0 4px 0 var(--primary-deep), 0 10px 18px rgba(72, 45, 29, 0.2);
+  --shadow-button-pressed: inset 0 1px 0 rgba(255, 249, 239, 0.28), inset 0 -1px 0 rgba(56, 37, 27, 0.12), 0 1px 0 var(--primary-deep), 0 4px 8px rgba(72, 45, 29, 0.16);
+  --shadow-control: inset 0 1px 0 rgba(255, 253, 246, 0.94), inset 0 -1px 0 rgba(111, 74, 48, 0.12), 0 3px 0 rgba(111, 74, 48, 0.1), 0 8px 16px rgba(72, 45, 29, 0.13);
+  --shadow-control-pressed: inset 0 1px 0 rgba(255, 253, 246, 0.72), 0 1px 0 rgba(111, 74, 48, 0.1), 0 3px 7px rgba(72, 45, 29, 0.12);
+  --font-display: 'STSong', 'Songti SC', 'Noto Serif CJK SC', serif;
+  --page-bg: #F7EBDC;
+  --card-bg: rgba(255, 248, 234, 0.96);
+  --field-bg: rgba(244, 230, 211, 0.82);
 }
 
 .app-theme-fresh {
-  --primary: #4F9E8E;
-  --accent: #7BB7A5;
-  --sage: #A7D8C9;
-  --moss: #47766B;
-  --sand: #E6F4EE;
-  --surface: #F2FBF6;
-  --text-primary: #263E38;
-  --text-secondary: #6B8780;
-  --border: rgba(79, 158, 142, 0.24);
-  --card-bg: rgba(242, 251, 246, 0.94);
-  --field-bg: rgba(242, 251, 246, 0.78);
+  --primary: #5E8C7D;
+  --primary-deep: #355E53;
+  --accent: #A7BE9C;
+  --sage: #B8CBB0;
+  --moss: #557365;
+  --sand: #E1EBE2;
+  --surface: #F5F8EF;
+  --surface-raised: #FCFDF8;
+  --text-primary: #2C4039;
+  --text-secondary: #6A7F76;
+  --border: rgba(67, 107, 94, 0.18);
+  --shadow-color: rgba(43, 74, 64, 0.11);
+  --surface-highlight: rgba(252, 253, 248, 0.92);
+  --surface-depth: rgba(53, 94, 83, 0.11);
+  --page-bg: #EEF4EA;
+  --card-bg: rgba(245, 248, 239, 0.96);
+  --field-bg: rgba(229, 238, 226, 0.84);
 }
 
 .app-theme-classic {
-  --primary: #3F3428;
-  --accent: #B08B6E;
-  --sage: #9B8170;
+  --primary: #604838;
+  --primary-deep: #35271F;
+  --accent: #B99372;
+  --sage: #9A897A;
   --moss: #5D5147;
-  --sand: #EEE5D5;
-  --surface: #F8F0E2;
-  --text-primary: #2F2924;
-  --text-secondary: #76695D;
-  --border: rgba(63, 52, 40, 0.24);
-  --card-bg: rgba(248, 240, 226, 0.94);
-  --field-bg: rgba(248, 240, 226, 0.8);
+  --sand: #E6DBCB;
+  --surface: #F7EFE2;
+  --surface-raised: #FCF8F1;
+  --text-primary: #302720;
+  --text-secondary: #746558;
+  --border: rgba(63, 52, 40, 0.18);
+  --shadow-color: rgba(47, 35, 27, 0.12);
+  --surface-highlight: rgba(252, 248, 241, 0.9);
+  --surface-depth: rgba(53, 39, 31, 0.12);
+  --page-bg: #EEE4D5;
+  --card-bg: rgba(247, 239, 226, 0.96);
+  --field-bg: rgba(235, 223, 206, 0.84);
 }
 
 view,
@@ -68,9 +97,12 @@ button {
   gap: 8px;
   padding: 0 16px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 18px;
   color: var(--text-inverse, #{$text-inverse});
   background: var(--primary, #{$primary});
+  box-shadow: var(--shadow-button);
+  transform: translateY(0);
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 160ms ease, opacity 160ms ease;
   line-height: 1;
   text-align: center;
   vertical-align: middle;
@@ -94,9 +126,156 @@ textarea {
   min-height: 48px;
   padding: 0 16px;
   border: 1px solid var(--border, rgba(139, 122, 98, 0.34));
-  border-radius: 24px;
+  border-radius: 18px;
   color: var(--text-primary, #{$text-primary});
   background: var(--field-bg, rgba(248, 240, 226, 0.72));
+}
+
+button[disabled],
+button[aria-disabled='true'] {
+  color: rgba(56, 37, 27, 0.38);
+  background: rgba(128, 106, 88, 0.14);
+  box-shadow: none;
+  transform: none;
+}
+
+.app-theme.app-theme button {
+  box-shadow: var(--shadow-button);
+  transform: translateY(0);
+}
+
+.app-theme.app-theme button.button-hover,
+.app-theme.app-theme button:active {
+  box-shadow: var(--shadow-button-pressed);
+  transform: translateY(3px) scale(0.99);
+}
+
+.app-theme.app-theme button[disabled],
+.app-theme.app-theme button[aria-disabled='true'],
+.app-theme.app-theme button[disabled]:active,
+.app-theme.app-theme button[aria-disabled='true']:active {
+  box-shadow: none;
+  transform: none;
+}
+
+.app-theme.app-theme .auth-card,
+.app-theme.app-theme .assistant-card,
+.app-theme.app-theme .agreement-card,
+.app-theme.app-theme .onboarding-art-card,
+.app-theme.app-theme .sticker-card,
+.app-theme.app-theme .service-card,
+.app-theme.app-theme .service-confirm-panel,
+.app-theme.app-theme .privacy-card,
+.app-theme.app-theme .progress-card,
+.app-theme.app-theme .info-card,
+.app-theme.app-theme .fee-card,
+.app-theme.app-theme .change-card,
+.app-theme.app-theme .current-lesson-card,
+.app-theme.app-theme .lesson-list-panel,
+.app-theme.app-theme .form-section,
+.app-theme.app-theme .export-card,
+.app-theme.app-theme .theme-preview-card,
+.app-theme.app-theme .date-picker-dialog,
+.app-theme.app-theme .time-picker-dialog,
+.app-theme.app-theme .class-icon-sheet {
+  border-color: var(--border, rgba(111, 74, 48, 0.18));
+  box-shadow: var(--shadow-float);
+}
+
+.app-theme.app-theme .soft-chip,
+.app-theme.app-theme .page-back-button,
+.app-theme.app-theme .eye-button,
+.app-theme.app-theme .more-button,
+.app-theme.app-theme .schedule-month-button,
+.app-theme.app-theme .schedule-date-card,
+.app-theme.app-theme .sheet-option,
+.app-theme.app-theme .role-option,
+.app-theme.app-theme .add-child-gender-option,
+.app-theme.app-theme .add-child-color-option,
+.app-theme.app-theme .time-button,
+.app-theme.app-theme .date-picker-edit-button,
+.app-theme.app-theme .date-picker-nav-button,
+.app-theme.app-theme .date-picker-month-button,
+.app-theme.app-theme .icon-picker-field,
+.app-theme.app-theme .bottom-tab {
+  box-shadow: var(--shadow-control);
+  transform: translateY(0);
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.app-theme.app-theme .page-back-button,
+.app-theme.app-theme .eye-button,
+.app-theme.app-theme .schedule-month-button,
+.app-theme.app-theme .date-picker-edit-button,
+.app-theme.app-theme .date-picker-nav-button,
+.app-theme.app-theme .date-picker-month-button {
+  border: 1px solid var(--border, rgba(111, 74, 48, 0.18));
+  background: var(--surface-raised, #FFFDF6);
+}
+
+.app-theme.app-theme .soft-chip-active,
+.app-theme.app-theme .schedule-date-card-active {
+  box-shadow: var(--shadow-button);
+}
+
+.app-theme.app-theme .role-option-active,
+.app-theme.app-theme .add-child-gender-option-active,
+.app-theme.app-theme .bottom-tab-active {
+  box-shadow: var(--shadow-control);
+}
+
+.app-theme.app-theme .soft-chip:active,
+.app-theme.app-theme .page-back-button:active,
+.app-theme.app-theme .eye-button:active,
+.app-theme.app-theme .more-button:active,
+.app-theme.app-theme .schedule-month-button:active,
+.app-theme.app-theme .schedule-date-card:active,
+.app-theme.app-theme .sheet-option:active,
+.app-theme.app-theme .role-option:active,
+.app-theme.app-theme .add-child-gender-option:active,
+.app-theme.app-theme .add-child-color-option:active,
+.app-theme.app-theme .time-button:active,
+.app-theme.app-theme .date-picker-edit-button:active,
+.app-theme.app-theme .date-picker-nav-button:active,
+.app-theme.app-theme .date-picker-month-button:active,
+.app-theme.app-theme .icon-picker-field:active,
+.app-theme.app-theme .bottom-tab:active {
+  box-shadow: var(--shadow-control-pressed);
+  transform: translateY(2px) scale(0.99);
+}
+
+.app-theme.app-theme .outline-button,
+.app-theme.app-theme .secondary-bottom-button,
+.app-theme.app-theme .change-cancel-button,
+.app-theme.app-theme .select-cancel-button,
+.app-theme.app-theme .add-time-button,
+.app-theme.app-theme .logout-button,
+.app-theme.app-theme .undo-change-button,
+.app-theme.app-theme .map-button {
+  box-shadow: var(--shadow-control);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-theme button,
+  .app-theme .sticker-card-interactive,
+  .app-theme .soft-chip,
+  .app-theme .page-back-button,
+  .app-theme .eye-button,
+  .app-theme .more-button,
+  .app-theme .schedule-month-button,
+  .app-theme .schedule-date-card,
+  .app-theme .sheet-option,
+  .app-theme .role-option,
+  .app-theme .add-child-gender-option,
+  .app-theme .add-child-color-option,
+  .app-theme .time-button,
+  .app-theme .date-picker-edit-button,
+  .app-theme .date-picker-nav-button,
+  .app-theme .date-picker-month-button,
+  .app-theme .icon-picker-field,
+  .app-theme .bottom-tab {
+    transition: none;
+  }
 }
 
 textarea {

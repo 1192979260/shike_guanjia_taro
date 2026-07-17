@@ -4,8 +4,8 @@
   min-height: 100vh;
   box-sizing: border-box;
   padding: 0 20px 128px;
-  color: #1d1b1c;
-  background: #fff8f9;
+  color: #38251B;
+  background: #F7EBDC;
   font-family: 'Be Vietnam Pro', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
@@ -20,7 +20,7 @@
   gap: 12px;
   margin: 0 -20px;
   padding: 16px 20px 14px;
-  background: rgba(255, 248, 249, 0.94);
+  background: rgba(247, 235, 220, 0.94);
 }
 
 .back-button,
@@ -31,7 +31,7 @@
   width: 40px;
   height: 40px;
   margin: 0;
-  color: #9d3f51;
+  color: #8F452A;
 }
 
 .back-button {
@@ -41,14 +41,14 @@
 .more-button {
   justify-self: end;
   border-radius: 999px;
-  background: #ffd9dd;
-  box-shadow: 0 4px 14px rgba(157, 63, 81, 0.12);
+  background: #E8C6A4;
+  box-shadow: 0 4px 14px rgba(113, 56, 32, 0.12);
 }
 
 .detail-title {
   display: block;
   overflow: hidden;
-  color: #9d3f51;
+  color: #8F452A;
   font-family: 'Plus Jakarta Sans', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
   font-size: 22px;
   font-weight: 700;
@@ -64,8 +64,8 @@
 .change-card {
   box-sizing: border-box;
   border-radius: 24px;
-  background: #ffffff;
-  box-shadow: 0 4px 20px rgba(255, 140, 158, 0.12);
+  background: #FFF9EF;
+  box-shadow: 0 4px 20px rgba(72, 45, 29, 0.12);
 }
 
 .progress-card {
@@ -83,7 +83,7 @@
   width: 112px;
   height: 112px;
   border-radius: 36px;
-  background: rgba(157, 63, 81, 0.06);
+  background: rgba(113, 56, 32, 0.06);
   transform: rotate(14deg);
 }
 
@@ -109,8 +109,8 @@
   width: 52px;
   height: 52px;
   border-radius: 16px;
-  color: #7e273a;
-  background: #ffd9dd;
+  color: #6C321F;
+  background: #E8C6A4;
 }
 
 .progress-copy {
@@ -135,7 +135,7 @@
 }
 
 .progress-label {
-  color: #8e7f7f;
+  color: #8A7462;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.35;
@@ -149,7 +149,7 @@
 }
 
 .progress-value {
-  color: #9d3f51;
+  color: #8F452A;
   font-family: 'Plus Jakarta Sans', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
   font-size: 34px;
   font-weight: 800;
@@ -160,7 +160,7 @@
 .progress-slash,
 .progress-total,
 .progress-unit {
-  color: #8e7f7f;
+  color: #8A7462;
   line-height: 1.1;
 }
 
@@ -182,14 +182,14 @@
   margin-top: 18px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(157, 63, 81, 0.1);
+  background: rgba(113, 56, 32, 0.1);
 }
 
 .progress-fill {
   height: 100%;
   min-width: 8px;
   border-radius: inherit;
-  background: #ff8c9e;
+  background: #C66F45;
   transition: width 0.8s ease-out;
 }
 
@@ -228,7 +228,7 @@
   height: 48px;
   border-radius: 16px;
   color: #653d1f;
-  background: #ffdcc5;
+  background: #EDD0AE;
 }
 
 .info-copy {
@@ -237,7 +237,7 @@
 }
 
 .info-title {
-  color: #4a3f3f;
+  color: #4C392F;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.35;
@@ -245,7 +245,7 @@
 
 .info-value {
   margin-top: 4px;
-  color: #4a3f3f;
+  color: #4C392F;
   font-size: 15px;
   font-weight: 500;
   line-height: 1.45;
@@ -265,15 +265,15 @@
   margin: 4px 0 0;
   padding: 0 12px;
   border-radius: 17px;
-  color: #7e273a;
-  background: rgba(157, 63, 81, 0.1);
+  color: #6C321F;
+  background: rgba(113, 56, 32, 0.1);
   font-size: 13px;
   font-weight: 700;
   line-height: 1;
 }
 
 .lesson-reminder-button[disabled] {
-  color: #8e7f7f;
+  color: #8A7462;
   background: rgba(142, 127, 127, 0.1);
   opacity: 1;
 }
@@ -292,7 +292,7 @@
 
 .class-reminder-progress {
   margin-top: 4px;
-  color: #9d3f51;
+  color: #8F452A;
   font-size: 12px;
   font-weight: 700;
   line-height: 1.35;
@@ -308,7 +308,7 @@
 
 .section-heading {
   margin: 0 4px 12px;
-  color: #4a3f3f;
+  color: #4C392F;
   font-family: 'Plus Jakarta Sans', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
   font-size: 18px;
   font-weight: 700;
@@ -321,8 +321,8 @@
   align-items: start;
   margin-bottom: 28px;
   padding: 18px 16px;
-  border: 1px solid #ffd9dd;
-  background: rgba(157, 63, 81, 0.05);
+  border: 1px solid #E8C6A4;
+  background: rgba(113, 56, 32, 0.05);
 }
 
 .fee-item:first-child {
@@ -335,7 +335,7 @@
 }
 
 .fee-label {
-  color: #8e7f7f;
+  color: #8A7462;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.35;
@@ -343,7 +343,7 @@
 
 .fee-value {
   margin-top: 8px;
-  color: #9d3f51;
+  color: #8F452A;
   font-family: 'Plus Jakarta Sans', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
   font-size: 18px;
   font-weight: 700;
@@ -352,7 +352,7 @@
 }
 
 .fee-item:last-child .fee-value {
-  color: #4a3f3f;
+  color: #4C392F;
   font-size: 15px;
   font-weight: 600;
 }
@@ -360,7 +360,7 @@
 .fee-divider {
   width: 1px;
   height: 56px;
-  background: #dbc0c2;
+  background: #D8C0A4;
 }
 
 .change-card {
@@ -371,7 +371,7 @@
 
 .muted-text {
   padding: 18px 0;
-  color: #8e7f7f;
+  color: #8A7462;
   font-size: 14px;
   font-weight: 500;
 }
@@ -385,7 +385,7 @@
 }
 
 .change-row + .change-row {
-  border-top: 1px solid #f3eced;
+  border-top: 1px solid #F0E0CC;
 }
 
 .change-row-icon {
@@ -401,7 +401,7 @@
 }
 
 .change-title {
-  color: #4a3f3f;
+  color: #4C392F;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.35;
@@ -409,7 +409,7 @@
 
 .change-note {
   margin-top: 3px;
-  color: #8e7f7f;
+  color: #8A7462;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.35;
@@ -423,7 +423,7 @@
   min-height: 34px;
   margin: 0;
   padding: 0;
-  color: #9d3f51;
+  color: #8F452A;
   background: transparent;
   font-size: 14px;
   font-weight: 700;
@@ -434,8 +434,8 @@
   flex-shrink: 0;
   padding: 4px 9px;
   border-radius: 999px;
-  color: #9d3f51;
-  background: rgba(157, 63, 81, 0.1);
+  color: #8F452A;
+  background: rgba(113, 56, 32, 0.1);
   font-size: 12px;
   font-weight: 700;
   line-height: 1.2;
@@ -449,8 +449,8 @@
 .lesson-cancelled,
 .lesson-rescheduled,
 .lesson-postponed {
-  color: #8e7f7f;
-  background: #f3eced;
+  color: #8A7462;
+  background: #F0E0CC;
 }
 
 .error-view {
@@ -458,7 +458,7 @@
   padding: 12px 16px;
   border-radius: 18px;
   color: #93000a;
-  background: #ffdad6;
+  background: #F3D2C7;
   font-size: 14px;
   text-align: center;
 }
@@ -475,7 +475,7 @@
   box-sizing: border-box;
   padding: 10px 20px 34px;
   background: rgba(255, 255, 255, 0.86);
-  box-shadow: 0 -4px 20px rgba(255, 140, 158, 0.08);
+  box-shadow: 0 -4px 20px rgba(72, 45, 29, 0.08);
   backdrop-filter: blur(16px);
 }
 
@@ -496,15 +496,15 @@
 }
 
 .secondary-bottom-button {
-  color: #9d3f51;
-  border: 2px solid #ffd9dd;
-  background: #ffffff;
+  color: #8F452A;
+  border: 2px solid #E8C6A4;
+  background: #FFF9EF;
 }
 
 .primary-bottom-button {
-  color: #782235;
-  background: #ff8c9e;
-  box-shadow: 0 8px 18px rgba(157, 63, 81, 0.16);
+  color: #6C321F;
+  background: #C66F45;
+  box-shadow: 0 8px 18px rgba(113, 56, 32, 0.16);
 }
 
 .secondary-bottom-button:active,
@@ -514,9 +514,9 @@
 
 .secondary-bottom-button[disabled],
 .primary-bottom-button[disabled] {
-  color: #8e7f7f;
+  color: #8A7462;
   border-color: #e7ddde;
-  background: #f3eced;
+  background: #F0E0CC;
   box-shadow: none;
   opacity: 1;
 }

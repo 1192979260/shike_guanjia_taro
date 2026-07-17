@@ -3,7 +3,7 @@
 .add-child-page {
   min-height: 100vh;
   padding-bottom: calc(104px + env(safe-area-inset-bottom));
-  background: #fff8f9;
+  background: #F7EBDC;
 }
 
 .add-child-page .page-header {
@@ -15,7 +15,7 @@
   align-items: center;
   margin: -22px -20px 24px;
   padding: 16px 20px;
-  background: rgba(255, 248, 249, 0.96);
+  background: rgba(247, 235, 220, 0.96);
 }
 
 .add-child-page .page-header::before {
@@ -24,7 +24,7 @@
   right: 0;
   top: var(--custom-nav-top-negative, 0px);
   height: var(--custom-nav-top, 0px);
-  background: rgba(255, 248, 249, 0.96);
+  background: rgba(247, 235, 220, 0.96);
   content: '';
 }
 
@@ -32,7 +32,7 @@
   position: static;
   width: 36px;
   height: 36px;
-  color: #9d3f51;
+  color: #8F452A;
   background: transparent;
 }
 
@@ -42,7 +42,7 @@
 }
 
 .add-child-page .page-title {
-  color: #9d3f51;
+  color: #8F452A;
   font-size: 22px;
   font-weight: 700;
   line-height: 28px;
@@ -59,10 +59,10 @@
   position: relative;
   width: 128px;
   height: 128px;
-  border: 4px solid #ffffff;
+  border: 4px solid #FFF9EF;
   border-radius: 32px;
-  background: #f9f2f3;
-  box-shadow: 0 12px 24px rgba(255, 140, 158, 0.12);
+  background: #F2E4D2;
+  box-shadow: 0 12px 24px rgba(72, 45, 29, 0.12);
   overflow: visible;
 }
 
@@ -82,15 +82,15 @@
   align-items: center;
   justify-content: center;
   border-radius: 18px;
-  color: #ffffff;
-  background: #ff8c9e;
-  box-shadow: 0 12px 24px rgba(255, 140, 158, 0.18);
+  color: #FFF9EF;
+  background: #C66F45;
+  box-shadow: 0 12px 24px rgba(72, 45, 29, 0.18);
 }
 
 .add-child-avatar-note {
   display: block;
   margin-top: 16px;
-  color: #554244;
+  color: #786354;
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
@@ -108,7 +108,7 @@
 
 .add-child-page .field-label {
   margin: 0 0 8px 4px;
-  color: #554244;
+  color: #786354;
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
@@ -121,14 +121,14 @@
   gap: 12px;
   min-height: 58px;
   padding: 0 16px;
-  border: 1px solid #dbc0c2;
+  border: 1px solid #D8C0A4;
   border-radius: 20px;
-  background: #ffffff;
-  box-shadow: 0 12px 24px rgba(255, 140, 158, 0.12);
+  background: #FFF9EF;
+  box-shadow: 0 12px 24px rgba(72, 45, 29, 0.12);
 }
 
 .add-child-field-icon {
-  color: #ff8c9e;
+  color: #C66F45;
 }
 
 .add-child-input {
@@ -136,7 +136,7 @@
   padding: 0;
   border: 0;
   border-radius: 0;
-  color: #1d1b1c;
+  color: #38251B;
   background: transparent;
   font-size: 16px;
   font-weight: 500;
@@ -150,7 +150,7 @@
 }
 
 .add-child-age-unit {
-  color: #554244;
+  color: #786354;
   font-size: 14px;
   font-weight: 700;
 }
@@ -167,11 +167,11 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border: 1px solid #dbc0c2;
+  border: 1px solid #D8C0A4;
   border-radius: 20px;
-  color: #554244;
-  background: #ffffff;
-  box-shadow: 0 10px 20px rgba(255, 140, 158, 0.08);
+  color: #786354;
+  background: #FFF9EF;
+  box-shadow: 0 10px 20px rgba(72, 45, 29, 0.08);
   font-size: 14px;
   font-weight: 700;
   transition: transform 160ms ease, background 200ms ease, border-color 200ms ease;
@@ -184,8 +184,8 @@
 
 .add-child-gender-option-active {
   border-color: transparent;
-  color: #ffffff;
-  background: #ff8c9e;
+  color: #FFF9EF;
+  background: #C66F45;
 }
 
 .add-child-gender-icon {
@@ -203,15 +203,15 @@
   min-height: 46px;
   align-items: center;
   justify-content: center;
-  border: 1px solid #dbc0c2;
+  border: 1px solid #D8C0A4;
   border-radius: 18px;
-  background: #ffffff;
-  box-shadow: 0 8px 18px rgba(255, 140, 158, 0.08);
+  background: #FFF9EF;
+  box-shadow: 0 8px 18px rgba(72, 45, 29, 0.08);
   transition: transform 160ms ease, border-color 200ms ease;
 }
 
 .add-child-color-option-active {
-  border-color: #9d3f51;
+  border-color: #8F452A;
 }
 
 .add-child-color-swatch {
@@ -232,7 +232,7 @@
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 32px;
-  background: #ffdcc5;
+  background: #EDD0AE;
 }
 
 .add-child-tip::after {
@@ -250,7 +250,7 @@
 .add-child-tip-icon {
   position: relative;
   z-index: 1;
-  color: #805434;
+  color: #74452C;
 }
 
 .add-child-tip-copy {
@@ -264,7 +264,7 @@
 }
 
 .add-child-tip-title {
-  color: #794e2e;
+  color: #74452C;
   font-size: 18px;
   font-weight: 800;
   line-height: 24px;
@@ -289,9 +289,9 @@
   min-height: 56px;
   margin-top: 32px;
   border-radius: 28px;
-  color: #ffffff;
-  background: #ff8c9e;
-  box-shadow: 0 12px 28px rgba(157, 63, 81, 0.18);
+  color: #FFF9EF;
+  background: #C66F45;
+  box-shadow: 0 12px 28px rgba(113, 56, 32, 0.18);
   font-size: 18px;
   font-weight: 800;
   line-height: 24px;
@@ -302,5 +302,5 @@
 }
 
 .add-child-submit-icon {
-  color: #ffffff;
+  color: #FFF9EF;
 }
